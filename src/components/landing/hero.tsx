@@ -29,7 +29,7 @@ export function Hero() {
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
               Swasthya Setu – Your Portable Health Record Wallet
             </h1>
-            <p className="max-w-[700px] mx-auto text-primary-foreground/80 md:text-xl">
+            <p className="max-w-[700px] mx-auto text-primary md:text-xl">
               Empowering migrant workers with secure, portable, and accessible health records.
             </p>
           </div>
