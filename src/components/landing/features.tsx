@@ -3,27 +3,27 @@ import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck } from 'lucide-react'
 
 const features = [
   {
-    icon: <QrCode className="w-8 h-8 text-primary" />,
+    icon: <QrCode className="w-8 h-8 text-blue-500" />,
     title: 'Health ID (QR Code / Aadhaar linked)',
     description: 'Each worker gets a unique QR code card or digital wallet pass for instant access to their health records.',
   },
   {
-    icon: <WifiOff className="w-8 h-8 text-primary" />,
+    icon: <WifiOff className="w-8 h-8 text-red-500" />,
     title: 'Offline & Low Bandwidth Support',
     description: 'Works as a Progressive Web App (PWA) with local encrypted storage, and syncs when connection is available.',
   },
   {
-    icon: <Languages className="w-8 h-8 text-primary" />,
+    icon: <Languages className="w-8 h-8 text-green-500" />,
     title: 'Multi-Language & Voice Support',
     description: 'Interfaces in Hindi, Bengali, Oriya, Bhojpuri, with voice assistance to bridge literacy gaps.',
   },
   {
-    icon: <GitMerge className="w-8 h-8 text-primary" />,
+    icon: <GitMerge className="w-8 h-8 text-yellow-500" />,
     title: 'Interoperability with ABDM',
     description: 'FHIR compliant, seamlessly integrates with the Ayushman Bharat Digital Health Mission ecosystem.',
   },
   {
-    icon: <ShieldCheck className="w-8 h-8 text-primary" />,
+    icon: <ShieldCheck className="w-8 h-8 text-purple-500" />,
     title: 'Privacy & Security',
     description: 'Robust role-based access control for doctors, employers, and NGOs, ensuring data privacy and security.',
   },
@@ -31,7 +31,7 @@ const features = [
 
 export function Features() {
   return (
-    <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-[hsl(260,20%,15%)]">
+    <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
