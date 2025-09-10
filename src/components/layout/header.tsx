@@ -13,6 +13,7 @@ const navLinks = [
   { href: '#integration', label: 'Integration' },
   { href: '#about', label: 'About' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
+  { href: '/chat', label: 'Chatbot' },
 ];
 
 export function Header() {
