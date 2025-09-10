@@ -18,6 +18,9 @@ export function Hero() {
               <p className="max-w-[600px] text-foreground/80 md:text-xl">
                 Empowering migrant workers with secure, portable, and accessible health records.
               </p>
+              <p className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl text-primary pt-2">
+                मजदूरों का साथी, स्वास्थ्य का प्रहरी।
+              </p>
             </div>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
               <Button asChild size="lg">
