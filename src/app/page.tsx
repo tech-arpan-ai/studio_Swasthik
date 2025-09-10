@@ -5,6 +5,7 @@ import { Features } from '@/components/landing/features';
 import { Integration } from '@/components/landing/integration';
 import { About } from '@/components/landing/about';
 import { HealthSchemes } from '@/components/landing/health-schemes';
+import { DashboardPreview } from '@/components/landing/dashboard-preview';
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Features />
+        <DashboardPreview />
         <HealthSchemes />
         <Integration />
         <About />
