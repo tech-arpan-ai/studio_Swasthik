@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-image",
-      "description": "Illustration of a migrant worker holding a health QR code card.",
-      "imageUrl": "https://picsum.photos/seed/health-qr/800/600",
-      "imageHint": "worker health QR card"
+      "description": "A migrant worker in Kerala, India.",
+      "imageUrl": "https://picsum.photos/seed/kerala-worker/800/600",
+      "imageHint": "migrant worker kerala"
     },
     {
       "id": "about-image",
