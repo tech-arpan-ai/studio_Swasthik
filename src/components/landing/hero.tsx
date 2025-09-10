@@ -23,7 +23,7 @@ export function Hero() {
       <div className="container px-4 md:px-6 z-10">
         <div className="flex flex-col justify-center items-center space-y-6">
           <div className="space-y-4 animate-fade-in-up">
-            <p className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-primary-foreground/90">
+            <p className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-primary">
               मजदूरों का साथी, स्वास्थ्य का प्रहरी।
             </p>
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
