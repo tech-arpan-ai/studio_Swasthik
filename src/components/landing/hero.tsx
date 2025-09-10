@@ -13,7 +13,7 @@ export function Hero() {
         <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-4 animate-fade-in-up">
-               <p className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-primary">
+               <p className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-primary">
                 मजदूरों का साथी, स्वास्थ्य का प्रहरी।
               </p>
               <h1 className="text-2xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none font-headline">
