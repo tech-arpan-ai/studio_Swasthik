@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Illustration of a migrant worker holding a health QR code card.",
+      "imageUrl": "https://picsum.photos/seed/health-qr/800/600",
+      "imageHint": "worker health QR card"
+    },
+    {
+      "id": "about-image",
+      "description": "A doctor consulting with a patient in a rural Indian setting.",
+      "imageUrl": "https://picsum.photos/seed/doctor-patient-india/600/400",
+      "imageHint": "doctor patient India"
+    }
+  ]
 }
