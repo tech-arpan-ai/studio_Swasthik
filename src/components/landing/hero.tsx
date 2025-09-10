@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 export function Hero() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-image');
@@ -11,15 +12,15 @@ export function Hero() {
       <div className="container px-4 md:px-6">
         <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
           <div className="flex flex-col justify-center space-y-4">
-            <div className="space-y-2">
-              <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+            <div className="space-y-4 animate-fade-in-up">
+               <p className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-primary">
+                मजदूरों का साथी, स्वास्थ्य का प्रहरी।
+              </p>
+              <h1 className="text-2xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none font-headline">
                 Swasthya Setu – Your Portable Health Record Wallet
               </h1>
               <p className="max-w-[600px] text-foreground/80 md:text-xl">
                 Empowering migrant workers with secure, portable, and accessible health records.
-              </p>
-              <p className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl text-primary pt-2">
-                मजदूरों का साथी, स्वास्थ्य का प्रहरी।
               </p>
             </div>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
