@@ -15,7 +15,6 @@ const navLinks = [
   { href: '#integration', label: 'Integration' },
   { href: '#about', label: 'About' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
-  { href: '/chat', label: 'Chatbot' },
 ];
 
 export function Header() {
@@ -68,6 +67,13 @@ export function Header() {
                     {link.label}
                   </Link>
                 ))}
+                 <Link
+                    href={'/chat'}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-foreground"
+                  >
+                    SATHI AI
+                  </Link>
               </div>
             </div>
           </SheetContent>
@@ -114,6 +120,9 @@ export function Header() {
           <Button variant="ghost" size="icon">
             <Mic className="h-[1.2rem] w-[1.2rem]" />
             <span className="sr-only">Voice assistance</span>
+          </Button>
+          <Button asChild className="hidden sm:flex" variant="secondary">
+            <Link href="/chat">SATHI AI</Link>
           </Button>
           <Button asChild className="hidden sm:flex">
             <Link href="/doctor-login">Doctor Login</Link>
