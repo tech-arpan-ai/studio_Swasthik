@@ -11,6 +11,7 @@ import { Logo } from '@/components/logo';
 
 const navLinks = [
   { href: '#features', label: 'Features' },
+  { href: '#health-schemes', label: 'Schemes' },
   { href: '#integration', label: 'Integration' },
   { href: '#about', label: 'About' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
