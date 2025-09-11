@@ -8,7 +8,7 @@ export function Hero() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-image');
 
   return (
-    <section className="relative w-full py-20 md:py-32 lg:py-40 flex items-center justify-center text-center text-white">
+    <section className="relative w-full pt-20 md:pt-32 lg:pt-40 flex items-center justify-center text-center text-white">
       {heroImage && (
          <Image
             src={heroImage.imageUrl}
@@ -42,6 +42,9 @@ export function Hero() {
             </Button>
           </div>
         </div>
+      </div>
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] -mb-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-[calc(100%+1.3px)] h-[150px] fill-secondary"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z"></path></svg>
       </div>
     </section>
   );

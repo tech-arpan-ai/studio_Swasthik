@@ -43,7 +43,7 @@ export function Features() {
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-12">
           {features.map((feature, index) => (
-            <Card key={index} className="transition-all hover:shadow-lg hover:-translate-y-1">
+            <Card key={index} className="transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30">
               <CardHeader className="gap-4">
                 {feature.icon}
                 <div className="space-y-1">
