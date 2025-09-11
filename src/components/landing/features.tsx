@@ -3,7 +3,7 @@ import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck } from 'lucide-react'
 
 const features = [
   {
-    icon: <QrCode className="w-8 h-8 text-blue-500" />,
+    icon: <QrCode className="w-8 h-8 text-primary" />,
     title: 'Health ID (QR Code / Aadhaar linked)',
     description: 'Each worker gets a unique QR code card or digital wallet pass for instant access to their health records.',
   },
@@ -13,12 +13,12 @@ const features = [
     description: 'Works as a Progressive Web App (PWA) with local encrypted storage, and syncs when connection is available.',
   },
   {
-    icon: <Languages className="w-8 h-8 text-green-500" />,
+    icon: <Languages className="w-8 h-8 text-accent" />,
     title: 'Multi-Language & Voice Support',
     description: 'Interfaces in Hindi, Bengali, Oriya, Bhojpuri, with voice assistance to bridge literacy gaps.',
   },
   {
-    icon: <GitMerge className="w-8 h-8 text-yellow-500" />,
+    icon: <GitMerge className="w-8 h-8 text-blue-500" />,
     title: 'Interoperability with ABDM',
     description: 'FHIR compliant, seamlessly integrates with the Ayushman Bharat Digital Health Mission ecosystem.',
   },
