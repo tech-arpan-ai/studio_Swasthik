@@ -23,6 +23,7 @@ type Clinic = {
     lat: number;
     lng: number;
     hotspotScore: number;
+    image: string;
 }
 
 interface InteractiveMapProps {
@@ -112,9 +113,16 @@ export default function InteractiveMap({ clinics, mapRef }: InteractiveMapProps)
 
       // Add Markers to the dedicated layer group
       clinicsToDisplay.forEach(clinic => {
+        const popupContent = `
+          <div style="font-family: sans-serif; text-align: center;">
+            <img src="${clinic.image}" alt="${clinic.name}" style="width: 100%; height: auto; border-radius: 4px; margin-bottom: 8px;" />
+            <strong style="font-size: 14px;">${clinic.name}</strong>
+          </div>
+        `;
+
         L.marker([clinic.lat, clinic.lng])
           .addTo(markerLayerRef.current!)
-          .bindPopup(`<strong>${clinic.name}</strong>`);
+          .bindPopup(popupContent);
       });
 
       // Cleanup function to remove layers
