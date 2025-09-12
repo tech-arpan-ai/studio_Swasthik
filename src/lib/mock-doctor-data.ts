@@ -9,25 +9,9 @@ export type Doctor = {
 // Mock Doctor Data - This would be a database in a real app.
 export const mockDoctorStore = new Map<string, Doctor>();
 
-// Pre-populate with a test doctor for convenience
-const testDoctor: Doctor = {
-    id: 'doc-001',
-    fullName: 'Dr. Sharma',
-    email: 'sharma@example.com',
-    passwordHash: 'password123' // This is not a real hash, for demo purposes only
-};
-mockDoctorStore.set(testDoctor.email, testDoctor);
-
-
-// Helper function to find a doctor by email
-export function findDoctorByEmail(email: string): Doctor | undefined {
-    return mockDoctorStore.get(email);
-}
-
-// Helper function to add a new doctor
+// Function to add a new doctor
 export function addDoctor(doctorData: Omit<Doctor, 'id' | 'passwordHash'> & { password: string }): Doctor {
-    const existingDoctor = findDoctorByEmail(doctorData.email);
-    if (existingDoctor) {
+    if (mockDoctorStore.has(doctorData.email)) {
         throw new Error('A doctor with this email already exists.');
     }
     
@@ -35,9 +19,23 @@ export function addDoctor(doctorData: Omit<Doctor, 'id' | 'passwordHash'> & { pa
         id: `doc-${Date.now()}`,
         fullName: doctorData.fullName,
         email: doctorData.email,
-        passwordHash: doctorData.password // Again, plain text for demo only. Use bcrypt in production.
+        passwordHash: doctorData.password // In a real app, use bcrypt to hash this.
     };
 
     mockDoctorStore.set(newDoctor.email, newDoctor);
     return newDoctor;
 }
+
+
+// Helper function to find a doctor by email
+export function findDoctorByEmail(email: string): Doctor | undefined {
+    return mockDoctorStore.get(email);
+}
+
+
+// Pre-populate with a test doctor for convenience
+addDoctor({
+    fullName: 'Dr. Sharma',
+    email: 'sharma@example.com',
+    password: 'password123'
+});

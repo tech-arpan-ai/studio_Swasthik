@@ -16,7 +16,9 @@ export async function POST(request: Request) {
     // Here we do a simple string comparison for demonstration.
     if (doctor && doctor.passwordHash === password) {
       // Authentication successful
-      return NextResponse.json({ message: 'Login successful', doctor }, { status: 200 });
+      // IMPORTANT: Do not send the password hash back to the client.
+      const { passwordHash, ...doctorData } = doctor;
+      return NextResponse.json({ message: 'Login successful', doctor: doctorData }, { status: 200 });
     } else {
       // Authentication failed
       return NextResponse.json({ message: 'Invalid email or password' }, { status: 401 });
