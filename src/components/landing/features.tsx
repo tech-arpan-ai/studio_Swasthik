@@ -2,8 +2,9 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck } from 'lucide-react';
+import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck, Stethoscope } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation.tsx';
+import Link from 'next/link';
 
 const featureIcons = [
   <QrCode key="1" className="w-8 h-8 text-primary" />,
@@ -11,6 +12,7 @@ const featureIcons = [
   <Languages key="3" className="w-8 h-8 text-accent" />,
   <GitMerge key="4" className="w-8 h-8 text-blue-500" />,
   <ShieldCheck key="5" className="w-8 h-8 text-purple-500" />,
+  <Stethoscope key="6" className="w-8 h-8 text-green-500" />,
 ];
 
 export function Features() {
@@ -67,6 +69,17 @@ export function Features() {
               </CardHeader>
             </Card>
           ))}
+           <Link href="/symptom-checker" className="w-full h-full">
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30 h-full">
+                <CardHeader className="gap-4">
+                  {featureIcons[5]}
+                  <div className="space-y-1">
+                    <CardTitle>AI Symptom Checker</CardTitle>
+                    <CardDescription>Get a preliminary analysis of your symptoms. Not a substitute for medical advice.</CardDescription>
+                  </div>
+                </CardHeader>
+              </Card>
+           </Link>
         </div>
       </div>
     </section>

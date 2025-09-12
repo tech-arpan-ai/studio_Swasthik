@@ -7,7 +7,7 @@ import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Menu, Globe, Mic, Sun, Moon, BellRing } from 'lucide-react';
+import { Menu, Globe, Mic, Sun, Moon, BellRing, Stethoscope } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { useTranslation } from '@/hooks/use-translation.tsx';
 
@@ -21,6 +21,7 @@ const navLinks = [
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
   { href: '/smart-reminders', label: 'Smart Reminders' },
   { href: '/fraud-detection', label: 'Fraud Detector' },
+  { href: '/symptom-checker', label: 'Symptom Checker' },
 ];
 
 export function Header() {
