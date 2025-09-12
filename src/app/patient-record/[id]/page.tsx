@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import Image from 'next/image';
-import { useParams, notFound } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
@@ -11,9 +10,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Loader2, Upload, FileScan, Pill, TestTube, StickyNote, AlertTriangle, User, Calendar, Droplets, History, Plus, Trash2, Download } from 'lucide-react';
-import { documentAnalyzer, type DocumentAnalyzerOutput } from '@/ai/flows/document-analyzer';
-import { generatePrescription, type GeneratePrescriptionInput, type GeneratePrescriptionOutput, type MedicationInput } from '@/ai/flows/generate-prescription';
+import { Loader2, FileScan, Pill, History, Plus, Trash2, Download, AlertTriangle, User, Calendar, Droplets } from 'lucide-react';
+import { generatePrescription } from '@/ai/flows/generate-prescription';
+import { type GeneratePrescriptionInput, type GeneratePrescriptionOutput, type MedicationInput } from '@/lib/schemas/prescription';
 import { mockPatientStore, updatePatientDocumentHistory, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -59,7 +58,18 @@ export default function PatientRecordPage() {
   }
 
   if (!patient) {
-    notFound();
+     return (
+        <div className="flex flex-col min-h-screen">
+            <Header />
+            <main className="flex-1 flex items-center justify-center text-center">
+               <div>
+                  <h1 className="text-2xl font-bold">Patient Not Found</h1>
+                  <p className="text-muted-foreground">The patient record with ID "{id}" could not be found.</p>
+               </div>
+            </main>
+            <Footer />
+        </div>
+    );
   }
   
   const handleMedicationChange = (index: number, field: keyof MedicationInput, value: string) => {
