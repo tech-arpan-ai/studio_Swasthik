@@ -26,6 +26,8 @@ type Patient = {
   allergies: string[];
 }
 
+const commonAllergies = ['Peanuts', 'Dust Mites', 'Pollen', 'Amoxicillin', 'Shellfish', 'Latex', 'None'];
+
 
 export default function DoctorDashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -53,13 +55,32 @@ export default function DoctorDashboardPage() {
             const res = await fetch('/api/workers');
             if (res.ok) {
                 const workers: Worker[] = await res.json();
-                const patients: Patient[] = workers.map(w => ({
-                    id: w.health_id,
-                    name: w.full_name,
-                    age: 30, // Default age, as it's not in our worker table
-                    lastVisit: new Date().toISOString(), // Default date
-                    allergies: [], // Default allergies
-                }));
+                const patients: Patient[] = workers.map(w => {
+                    // Generate random data for age and allergies
+                    const age = Math.floor(Math.random() * (65 - 18 + 1)) + 18; // Age between 18 and 65
+                    
+                    const hasAllergies = Math.random() > 0.3; // 70% chance of having allergies
+                    let allergies: string[] = [];
+                    if (hasAllergies) {
+                        const allergyCount = Math.floor(Math.random() * 2) + 1; // 1 or 2 allergies
+                        const availableAllergies = commonAllergies.filter(a => a !== 'None');
+                        for (let i = 0; i < allergyCount; i++) {
+                            const randomIndex = Math.floor(Math.random() * availableAllergies.length);
+                            const selectedAllergy = availableAllergies.splice(randomIndex, 1)[0];
+                            if (selectedAllergy) {
+                                allergies.push(selectedAllergy);
+                            }
+                        }
+                    }
+
+                    return {
+                        id: w.health_id,
+                        name: w.full_name,
+                        age: age,
+                        lastVisit: new Date().toISOString(), // Default date
+                        allergies: allergies.length > 0 ? allergies : [],
+                    };
+                });
                 setAllPatients(patients);
             } else {
                  console.error("Failed to fetch workers for dashboard");
