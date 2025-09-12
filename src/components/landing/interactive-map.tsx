@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, RefObject } from 'react';
 import L from 'leaflet';
 import 'leaflet.heat';
 import 'leaflet/dist/leaflet.css';
@@ -25,16 +25,22 @@ type Clinic = {
     hotspotScore: number;
 }
 
-export default function InteractiveMap() {
+interface InteractiveMapProps {
+    clinics: Clinic[] | null;
+    mapRef: RefObject<Map>;
+}
+
+export default function InteractiveMap({ clinics, mapRef }: InteractiveMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<Map | null>(null);
-  const [clinics, setClinics] = useState<Clinic[]>([]);
+  const [initialClinics, setInitialClinics] = useState<Clinic[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch clinic data
+  const markerLayerRef = useRef<L.LayerGroup | null>(null);
+
+  // Fetch initial clinic data for default view
   useEffect(() => {
-    const fetchClinics = async () => {
+    const fetchInitialClinics = async () => {
       try {
         setLoading(true);
         const res = await fetch('/api/clinics');
@@ -42,14 +48,14 @@ export default function InteractiveMap() {
           throw new Error('Failed to fetch clinic data');
         }
         const data = await res.json();
-        setClinics(data);
+        setInitialClinics(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An unknown error occurred');
       } finally {
         setLoading(false);
       }
     };
-    fetchClinics();
+    fetchInitialClinics();
   }, []);
 
   // Initialize map
@@ -70,27 +76,32 @@ export default function InteractiveMap() {
         }
       ).addTo(map);
 
-      mapRef.current = map;
+      // Assign the map instance to the mutable ref object
+      (mapRef as React.MutableRefObject<Map>).current = map;
+
+       // Initialize the layer group for markers
+      markerLayerRef.current = L.layerGroup().addTo(map);
     }
 
-    // Cleanup on unmount
-    return () => {
-        if (mapRef.current) {
-            mapRef.current.remove();
-            mapRef.current = null;
-        }
-    }
-  }, []); // Empty dependency array ensures this runs only once on mount
+    // Do not add cleanup for mapRef here, as the parent component manages its lifecycle
+  }, [mapRef]);
 
 
   // Add markers and heatmap when clinics data is available
   useEffect(() => {
     const map = mapRef.current;
-    if (map && clinics.length > 0) {
+    if (!map) return;
+
+    // Clear previous markers
+    markerLayerRef.current?.clearLayers();
+
+    const clinicsToDisplay = clinics ?? initialClinics;
+
+    if (clinicsToDisplay.length > 0) {
       
       // Add Heatmap
       const heatLayer = (L as any).heatLayer(
-        clinics.map(p => [p.lat, p.lng, p.hotspotScore]),
+        clinicsToDisplay.map(p => [p.lat, p.lng, p.hotspotScore]),
         {
           radius: 25,
           blur: 15,
@@ -99,27 +110,22 @@ export default function InteractiveMap() {
         }
       ).addTo(map);
 
-      // Add Markers
-      clinics.forEach(clinic => {
+      // Add Markers to the dedicated layer group
+      clinicsToDisplay.forEach(clinic => {
         L.marker([clinic.lat, clinic.lng])
-          .addTo(map)
+          .addTo(markerLayerRef.current!)
           .bindPopup(`<strong>${clinic.name}</strong>`);
       });
 
       // Cleanup function to remove layers
       return () => {
         if (map) {
-             map.eachLayer((layer) => {
-                // Do not remove the tile layer
-                if (!!layer.getTileUrl) {
-                    return;
-                }
-                map.removeLayer(layer);
-            });
+             map.removeLayer(heatLayer);
+             // Markers are cleared at the beginning of the effect
         }
       }
     }
-  }, [clinics]); // Re-run when clinics data changes
+  }, [clinics, initialClinics, mapRef]);
 
 
   if (error) {

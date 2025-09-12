@@ -9,5 +9,5 @@ import '@/ai/flows/document-analyzer.ts';
 import '@/ai/flows/symptom-checker.ts';
 import '@/ai/flows/register-worker.ts';
 import '@/ai/flows/find-worker-by-phone.ts';
-
+import '@/ai/flows/find-care.ts';
     

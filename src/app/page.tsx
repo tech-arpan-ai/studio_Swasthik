@@ -9,6 +9,7 @@ import { HealthSchemes } from '@/components/landing/health-schemes';
 import { DashboardPreview } from '@/components/landing/dashboard-preview';
 import { FindCare } from '@/components/landing/find-care';
 import { Team } from '@/components/landing/team';
+import { VideoSection } from '@/components/landing/video-section';
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <Integration />
         <About />
         <Team />
+        <VideoSection />
       </main>
       <Footer />
     </div>
