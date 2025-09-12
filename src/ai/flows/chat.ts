@@ -65,7 +65,7 @@ const chatFlow = ai.defineFlow(
       ]
     });
 
-    const toolCalls = llmResponse.toolCalls();
+    const toolCalls = llmResponse.toolCalls;
 
     if (toolCalls.length > 0) {
        const imageGenCall = toolCalls.find(call => call.tool === 'generateImage');
