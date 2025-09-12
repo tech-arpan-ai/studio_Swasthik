@@ -8,15 +8,22 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { Loader2, BellRing, User, Clock, Languages, MessageSquare, Phone } from 'lucide-react';
+import { Loader2, BellRing, User, Clock, Languages, MessageSquare, Phone, Calendar as CalendarIcon } from 'lucide-react';
 import { smartReminder, type SmartReminderOutput } from '@/ai/flows/smart-reminder';
 import { type Worker } from '../database-viewer/page';
 import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
+import { format, setHours, setMinutes } from 'date-fns';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
+
 
 export default function SmartRemindersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
   const [reminderType, setReminderType] = useState<'vaccination' | 'follow-up' | ''>('');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  const [selectedTime, setSelectedTime] = useState<string>("09:00");
   const [result, setResult] = useState<SmartReminderOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -44,8 +51,8 @@ export default function SmartRemindersPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!selectedUserId || !reminderType) {
-        setError("Please select a user and a reminder type.");
+    if (!selectedUserId || !reminderType || !selectedDate || !selectedTime) {
+        setError("Please select a user, reminder type, date, and time.");
         return;
     }
     
@@ -54,7 +61,14 @@ export default function SmartRemindersPage() {
     setError(null);
 
     try {
-      const output = await smartReminder({ userId: selectedUserId, reminderType });
+      const [hours, minutes] = selectedTime.split(':').map(Number);
+      const sendAtDate = setMinutes(setHours(selectedDate, hours), minutes);
+
+      const output = await smartReminder({ 
+        userId: selectedUserId, 
+        reminderType,
+        sendAt: sendAtDate.toISOString() 
+      });
       setResult(output);
       toast({
         title: "Reminder Scheduled!",
@@ -81,7 +95,7 @@ export default function SmartRemindersPage() {
                 Smart Notifications & Adaptive Reminders
               </CardTitle>
               <CardDescription>
-                Use AI to predict the best time and language for notifications and schedule them to be sent to the user's mobile.
+                Select a user and schedule a time to send them a personalized notification.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -116,16 +130,43 @@ export default function SmartRemindersPage() {
                   </div>
                 </div>
 
-                {selectedUser && (
-                   <Alert>
-                        <User className="h-4 w-4" />
-                        <AlertTitle>User Profile</AlertTitle>
-                        <AlertDescription>
-                            <p><strong>Language:</strong> {selectedUser.language}</p>
-                            <p><strong>Typical Active Hours:</strong> {selectedUser.typical_active_hours}</p>
-                        </AlertDescription>
-                    </Alert>
-                )}
+                <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="reminder-date">Date</Label>
+                         <Popover>
+                            <PopoverTrigger asChild>
+                            <Button
+                                id="reminder-date"
+                                variant={"outline"}
+                                className={cn(
+                                "w-full justify-start text-left font-normal",
+                                !selectedDate && "text-muted-foreground"
+                                )}
+                            >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                            </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                    mode="single"
+                                    selected={selectedDate}
+                                    onSelect={setSelectedDate}
+                                    initialFocus
+                                />
+                            </PopoverContent>
+                        </Popover>
+                    </div>
+                     <div className="grid gap-2">
+                        <Label htmlFor="reminder-time">Time</Label>
+                        <Input
+                            id="reminder-time"
+                            type="time"
+                            value={selectedTime}
+                            onChange={(e) => setSelectedTime(e.target.value)}
+                        />
+                    </div>
+                </div>
 
                 <Button type="submit" disabled={isLoading || !selectedUserId || !reminderType} className="w-full md:w-auto">
                   {isLoading ? (
@@ -192,7 +233,7 @@ export default function SmartRemindersPage() {
               <AlertTitle>How It Works</AlertTitle>
               <AlertDescription>
                 This system uses a cron job to send reminders. A background task runs periodically to check for scheduled notifications that are due. To make this work in production, you need to set up a service (like Vercel Cron Jobs or a similar scheduler) to send a POST request to the `/api/cron` endpoint every minute.
-              </AlertDescription>
+              </Aler tDescription>
             </Alert>
         </div>
       </main>
