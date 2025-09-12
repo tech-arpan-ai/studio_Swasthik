@@ -39,7 +39,25 @@ const registerWorkerFlow = ai.defineFlow(
     outputSchema: RegisterWorkerOutputSchema,
   },
   async (input) => {
-    // Generate a unique ID for the new worker.
+
+    // First, check if a worker with this phone number already exists.
+    const existingWorkers = await sql`
+        SELECT health_id, full_name, aadhaar, phone FROM workers WHERE phone = ${input.phone}
+    `;
+
+    // If a worker exists, return their data instead of creating a new one.
+    if (existingWorkers.length > 0) {
+        const existingWorker = existingWorkers[0];
+        return {
+            healthId: existingWorker.health_id,
+            fullName: existingWorker.full_name,
+            aadhaar: existingWorker.aadhaar,
+            phone: existingWorker.phone,
+        };
+    }
+
+
+    // If no worker exists, proceed to create a new one.
     const healthId = `SWASTHIK-${input.aadhaar.slice(-4)}-${Date.now()}`;
     
     // Set default values for new columns
