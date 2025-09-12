@@ -21,28 +21,27 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 export default function PatientRecordPage() {
   const params = useParams();
   const id = params.id as string;
+  
+  const [patient, setPatient] = useState<Patient | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [currentResult, setCurrentResult] = useState<DocumentAnalyzerOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [patient, setPatient] = useState<Patient | undefined>(undefined);
-  
-  // We use a state to force re-render when the mock data is updated.
   const [patientDataVersion, setPatientDataVersion] = useState(0);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
     if (id) {
-      // Fetch patient from our mock store
       const foundPatient = mockPatientStore.get(id);
-      setPatient(foundPatient);
+      if (foundPatient) {
+        setPatient(foundPatient);
+      }
     }
   }, [id, patientDataVersion]);
 
-
-  if (!isClient && patient === undefined) {
+  if (!isClient) {
     // Still loading on the server, or initial client render
     return (
         <div className="flex flex-col min-h-screen">
@@ -55,13 +54,11 @@ export default function PatientRecordPage() {
     );
   }
 
-  if (isClient && !patient) {
+  if (!patient) {
+    // After client has mounted, if no patient is found, show 404
     notFound();
   }
   
-  if (!patient) {
-     return null; // Should be caught by the above checks
-  }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0] || null;
@@ -281,7 +278,7 @@ export default function PatientRecordPage() {
 
                 {previewUrl && (
                   <div className="relative aspect-video w-full max-w-md mx-auto rounded-md overflow-hidden border">
-                    <Image src={previewUrl} alt="Document preview" fill objectFit="contain" />
+                    <Image src={previewUrl} alt="Document preview" fill style={{objectFit: 'contain'}} />
                   </div>
                 )}
 
