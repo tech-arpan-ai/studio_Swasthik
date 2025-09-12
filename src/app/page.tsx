@@ -8,6 +8,7 @@ import { About } from '@/components/landing/about';
 import { HealthSchemes } from '@/components/landing/health-schemes';
 import { DashboardPreview } from '@/components/landing/dashboard-preview';
 import { FindCare } from '@/components/landing/find-care';
+import { Team } from '@/components/landing/team';
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         </div>
         <Integration />
         <About />
+        <Team />
       </main>
       <Footer />
     </div>

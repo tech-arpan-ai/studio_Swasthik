@@ -48,6 +48,24 @@
       "description": "A team of doctors collaborating in a modern medical facility in Kerala.",
       "imageUrl": "https://images.unsplash.com/photo-1527613426441-4da17471b66d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3JzJTIwdGVhbSUyMGtlcmFsYXxlbnwwfHx8fDE3NTc4ODYxMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "doctors team"
+    },
+    {
+      "id": "team-member-1",
+      "description": "Portrait of a smiling professional man.",
+      "imageUrl": "https://picsum.photos/seed/team1/400/400",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "team-member-2",
+      "description": "Portrait of a smiling professional woman.",
+      "imageUrl": "https://picsum.photos/seed/team2/400/400",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "team-member-3",
+      "description": "Portrait of a professional person.",
+      "imageUrl": "https://picsum.photos/seed/team3/400/400",
+      "imageHint": "professional person"
     }
   ]
 }
