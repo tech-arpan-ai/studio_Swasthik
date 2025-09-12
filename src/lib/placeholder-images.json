@@ -4,8 +4,8 @@
     {
       "id": "hero-image-1",
       "description": "A doctor in a hospital in Kerala, providing care.",
-      "imageUrl": "https://images.unsplash.com/photo-1618939304342-7358354b854a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBrZXJhbGF8ZW58MHx8fHwxNzU3ODg2MTE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "doctor kerala"
+      "imageUrl": "https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh8ZW58MHx8fHwxNzU3NjgwNTI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "health"
     },
     {
       "id": "hero-image-2",
