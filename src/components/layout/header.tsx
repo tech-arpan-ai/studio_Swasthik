@@ -20,6 +20,7 @@ const navLinks = [
   { href: '#about', label: 'About' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
   { href: '/smart-reminders', label: 'Smart Reminders' },
+  { href: '/fraud-detection', label: 'Fraud Detector' },
 ];
 
 export function Header() {
