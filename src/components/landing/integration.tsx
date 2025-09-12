@@ -11,17 +11,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
-
+import { registerWorker, type RegisterWorkerOutput } from '@/ai/flows/register-worker';
 
 type FormData = {
   fullName: string;
   aadhaar: string;
   phone: string;
 };
-
-type HealthIdData = FormData & {
-  healthId: string;
-}
 
 export function Integration() {
   const { t } = useTranslation();
@@ -31,29 +27,35 @@ export function Integration() {
     aadhaar: '',
     phone: '',
   });
-  const [healthIdData, setHealthIdData] = useState<HealthIdData | null>(null);
+  const [healthIdData, setHealthIdData] = useState<RegisterWorkerOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
     setFormData(prev => ({ ...prev, [id]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate network delay
-    setTimeout(() => {
-      const uniqueId = `SWASTHIK-${formData.aadhaar.slice(-4)}-${Date.now()}`;
-      const generatedData = { ...formData, healthId: uniqueId };
-      setHealthIdData(generatedData);
+    setError(null);
+    
+    try {
+      const result = await registerWorker(formData);
+      setHealthIdData(result);
+    } catch (err) {
+      console.error("Registration failed:", err);
+      setError("Failed to register worker. Please try again.");
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleReset = () => {
     setHealthIdData(null);
     setIsFormVisible(false);
+    setError(null);
     setFormData({ fullName: '', aadhaar: '', phone: '' });
   };
   
@@ -138,8 +140,8 @@ export function Integration() {
               {!healthIdData ? (
                  <Card className="w-full max-w-md mx-auto">
                   <CardHeader>
-                    <CardTitle className="text-2xl">Create Your Health ID</CardTitle>
-                    <CardDescription>Enter your information to generate a portable health record ID.</CardDescription>
+                    <CardTitle className="text-2xl">Start Registration</CardTitle>
+                    <CardDescription>Enter personal details to generate a portable health record ID.</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <form onSubmit={handleSubmit} className="grid gap-4">
@@ -155,6 +157,7 @@ export function Integration() {
                         <Label htmlFor="phone">Phone Number</Label>
                         <Input id="phone" type="tel" placeholder="Enter your mobile number" value={formData.phone} onChange={handleInputChange} required />
                       </div>
+                      {error && <p className="text-sm text-destructive">{error}</p>}
                       <Button type="submit" className="w-full" disabled={isLoading}>
                          {isLoading ? (
                             <>

@@ -6,3 +6,4 @@ import '@/ai/flows/chat.ts';
 import '@/ai/flows/smart-reminder.ts';
 import '@/ai/flows/document-analyzer.ts';
 import '@/ai/flows/symptom-checker.ts';
+import '@/ai/flows/register-worker.ts';
