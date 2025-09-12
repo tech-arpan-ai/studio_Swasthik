@@ -10,7 +10,7 @@ if (!process.env.DATABASE_URL) {
 // Adding connect_timeout to handle potential cold starts or network latency
 export const sql = postgres(process.env.DATABASE_URL, { 
   prepare: false,
-  connect_timeout: 20 // Increase timeout to 20 seconds
+  connect_timeout: 60 // Increase timeout to 60 seconds
 });
 
 
