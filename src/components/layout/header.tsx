@@ -12,7 +12,6 @@ import { Logo } from '@/components/logo';
 import { useTranslation } from '@/hooks/use-translation.tsx';
 
 const navLinks = [
-  { href: '/#features', label: 'Features' },
   { href: '/#find-care', label: 'Find Care' },
   { href: '/#dashboard', label: 'Dashboard' },
   { href: '/#health-schemes', label: 'Schemes' },
