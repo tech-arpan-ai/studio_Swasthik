@@ -33,9 +33,9 @@
     },
     {
       "id": "dashboard-1",
-      "description": "A group of migrant workers.",
-      "imageUrl": "https://images.unsplash.com/photo-1688240818501-2881b90f1b2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNXx8bWlncmFudCUyMHdvcmtlcnxlbnwwfHx8fDE3NTc2NjAwMjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "migrant worker"
+      "description": "A doctor is holding a tablet with a patient's health data on the screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1649144213998-32200a7f5dbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2N0b3IlMjBpbWFnZXxlbnwwfHx8fDE3NTc2NjAwODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor image"
     },
     {
       "id": "dashboard-2",
