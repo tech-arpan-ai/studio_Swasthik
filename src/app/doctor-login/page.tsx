@@ -23,10 +23,8 @@ export default function DoctorLoginPage() {
     e.preventDefault();
     setIsLoading(true);
 
-    const webhookUrl = "https://dearpan.app.n8n.cloud/webhook-test/21beeab2-a7fc-4b45-9264-f49db0140fe5";
-
     try {
-      const response = await fetch(webhookUrl, {
+      const response = await fetch('/api/doctor-login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -42,12 +40,12 @@ export default function DoctorLoginPage() {
         // On successful webhook call, redirect to the doctor dashboard
         router.push('/doctor-dashboard');
       } else {
-        // Handle non-2xx responses from the webhook
+        // Handle non-2xx responses from our proxy
         const errorData = await response.json();
         toast({
           variant: "destructive",
           title: "Login Failed",
-          description: errorData.message || "The webhook call failed. Please try again.",
+          description: errorData.message || "The login server returned an error. Please try again.",
         });
         setIsLoading(false);
       }
