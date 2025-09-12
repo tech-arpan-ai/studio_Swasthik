@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import QRCode from "react-qr-code";
-import { ArrowRight, UserPlus, QrCode, Stethoscope, FileText, Loader2, RefreshCw } from 'lucide-react';
+import { ArrowRight, UserPlus, QrCode, Stethoscope, FileText, Loader2, RefreshCw, Search } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTranslation } from '@/hooks/use-translation.tsx';
 import { Button } from '@/components/ui/button';
@@ -12,38 +12,53 @@ import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import { registerWorker, type RegisterWorkerOutput } from '@/ai/flows/register-worker';
+import { findWorkerByPhone, type FindWorkerByPhoneOutput } from '@/ai/flows/find-worker-by-phone';
 
-type FormData = {
+
+type RegisterFormData = {
   fullName: string;
   aadhaar: string;
   phone: string;
 };
 
+type FindFormData = {
+    phone: string;
+}
+
 export function Integration() {
   const { t } = useTranslation();
-  const [isFormVisible, setIsFormVisible] = useState(false);
-  const [formData, setFormData] = useState<FormData>({
+  const [activeForm, setActiveForm] = useState<'register' | 'find' | null>(null);
+  
+  const [registerFormData, setRegisterFormData] = useState<RegisterFormData>({
     fullName: '',
     aadhaar: '',
     phone: '',
   });
+  const [findFormData, setFindFormData] = useState<FindFormData>({ phone: '' });
+
   const [healthIdData, setHealthIdData] = useState<RegisterWorkerOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleRegisterInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
-    setFormData(prev => ({ ...prev, [id]: value }));
+    setRegisterFormData(prev => ({ ...prev, [id]: value }));
+  };
+  
+  const handleFindInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setFindFormData(prev => ({ ...prev, [id]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleRegisterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
     
     try {
-      const result = await registerWorker(formData);
+      const result = await registerWorker(registerFormData);
       setHealthIdData(result);
+      setActiveForm(null); // Hide form and show card
     } catch (err) {
       console.error("Registration failed:", err);
       setError("Failed to register worker. Please try again.");
@@ -52,11 +67,33 @@ export function Integration() {
     }
   };
 
+  const handleFindSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const result = await findWorkerByPhone(findFormData);
+      if (result) {
+        setHealthIdData(result);
+        setActiveForm(null); // Hide form and show card
+      } else {
+        setError("No worker found with that phone number.");
+      }
+    } catch (err) {
+      console.error("Find worker failed:", err);
+      setError("Failed to find worker. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleReset = () => {
     setHealthIdData(null);
-    setIsFormVisible(false);
+    setActiveForm(null);
     setError(null);
-    setFormData({ fullName: '', aadhaar: '', phone: '' });
+    setRegisterFormData({ fullName: '', aadhaar: '', phone: '' });
+    setFindFormData({ phone: '' });
   };
   
   const workflowSteps = [
@@ -102,8 +139,8 @@ export function Integration() {
                 <h3 className="text-lg font-bold">{workflowSteps[0].title}</h3>
                 <p className="text-sm text-muted-foreground">{workflowSteps[0].description}</p>
                 {!healthIdData && (
-                  <Button onClick={() => setIsFormVisible(!isFormVisible)} variant="outline">
-                    {isFormVisible ? 'Cancel' : 'Start Registration'}
+                   <Button onClick={() => setActiveForm(activeForm === 'register' ? null : 'register')} variant="outline">
+                    {activeForm === 'register' ? 'Cancel' : 'Start Registration'}
                   </Button>
                 )}
               </CardContent>
@@ -111,9 +148,27 @@ export function Integration() {
              <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
           </div>
 
-          {/* Steps 2, 3, 4 */}
-          {workflowSteps.slice(1).map((step, index) => (
-            <div key={index + 1} className="relative flex flex-col items-center">
+          {/* Step 2: Issue Health ID */}
+           <div className="relative flex flex-col items-center">
+              <Card className="w-full text-center">
+                <CardContent className="flex flex-col items-center justify-center p-6 gap-4">
+                  {workflowSteps[1].icon}
+                  <h3 className="text-lg font-bold">{workflowSteps[1].title}</h3>
+                  <p className="text-sm text-muted-foreground">{workflowSteps[1].description}</p>
+                   {!healthIdData && (
+                     <Button onClick={() => setActiveForm(activeForm === 'find' ? null : 'find')} variant="outline">
+                        {activeForm === 'find' ? 'Cancel' : 'Find My ID'}
+                      </Button>
+                   )}
+                </CardContent>
+              </Card>
+               <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
+            </div>
+
+
+          {/* Steps 3, 4 */}
+          {workflowSteps.slice(2).map((step, index) => (
+            <div key={index + 2} className="relative flex flex-col items-center">
               <Card className="w-full text-center">
                 <CardContent className="flex flex-col items-center justify-center p-6 gap-4">
                   {step.icon}
@@ -121,7 +176,7 @@ export function Integration() {
                   <p className="text-sm text-muted-foreground">{step.description}</p>
                 </CardContent>
               </Card>
-              {index < workflowSteps.length - 2 && (
+              {index < workflowSteps.length - 3 && (
                 <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
               )}
             </div>
@@ -132,45 +187,62 @@ export function Integration() {
         <div 
           className={cn(
             "transition-all duration-700 ease-in-out grid",
-            isFormVisible || healthIdData ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            activeForm || healthIdData ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
           )}
         >
           <div className="overflow-hidden">
             <div className="mt-8 max-w-4xl mx-auto">
               {!healthIdData ? (
-                 <Card className="w-full max-w-md mx-auto">
-                  <CardHeader>
-                    <CardTitle className="text-2xl">Start Registration</CardTitle>
-                    <CardDescription>Enter personal details to generate a portable health record ID.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <form onSubmit={handleSubmit} className="grid gap-4">
-                      <div className="grid gap-2">
-                        <Label htmlFor="fullName">Full Name</Label>
-                        <Input id="fullName" placeholder="Enter your full name" value={formData.fullName} onChange={handleInputChange} required />
-                      </div>
-                      <div className="grid gap-2">
-                        <Label htmlFor="aadhaar">Aadhaar Number</Label>
-                        <Input id="aadhaar" placeholder="Enter your 12-digit Aadhaar number" value={formData.aadhaar} onChange={handleInputChange} required />
-                      </div>
-                      <div className="grid gap-2">
-                        <Label htmlFor="phone">Phone Number</Label>
-                        <Input id="phone" type="tel" placeholder="Enter your mobile number" value={formData.phone} onChange={handleInputChange} required />
-                      </div>
-                      {error && <p className="text-sm text-destructive">{error}</p>}
-                      <Button type="submit" className="w-full" disabled={isLoading}>
-                         {isLoading ? (
-                            <>
-                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                              Generating...
-                            </>
-                          ) : (
-                            'Generate Health ID'
-                          )}
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
+                <>
+                  {activeForm === 'register' && (
+                    <Card className="w-full max-w-md mx-auto">
+                      <CardHeader>
+                        <CardTitle className="text-2xl">Start Registration</CardTitle>
+                        <CardDescription>Enter personal details to generate a portable health record ID.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <form onSubmit={handleRegisterSubmit} className="grid gap-4">
+                          <div className="grid gap-2">
+                            <Label htmlFor="fullName">Full Name</Label>
+                            <Input id="fullName" placeholder="Enter your full name" value={registerFormData.fullName} onChange={handleRegisterInputChange} required />
+                          </div>
+                          <div className="grid gap-2">
+                            <Label htmlFor="aadhaar">Aadhaar Number</Label>
+                            <Input id="aadhaar" placeholder="Enter your 12-digit Aadhaar number" value={registerFormData.aadhaar} onChange={handleRegisterInputChange} required />
+                          </div>
+                          <div className="grid gap-2">
+                            <Label htmlFor="phone">Phone Number</Label>
+                            <Input id="phone" type="tel" placeholder="Enter your mobile number" value={registerFormData.phone} onChange={handleRegisterInputChange} required />
+                          </div>
+                          {error && <p className="text-sm text-destructive">{error}</p>}
+                          <Button type="submit" className="w-full" disabled={isLoading}>
+                             {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</> : 'Generate Health ID'}
+                          </Button>
+                        </form>
+                      </CardContent>
+                    </Card>
+                  )}
+                  {activeForm === 'find' && (
+                     <Card className="w-full max-w-md mx-auto">
+                      <CardHeader>
+                        <CardTitle className="text-2xl">Find Your Health ID</CardTitle>
+                        <CardDescription>Enter your phone number to retrieve your digital pass.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <form onSubmit={handleFindSubmit} className="grid gap-4">
+                          <div className="grid gap-2">
+                            <Label htmlFor="phone">Phone Number</Label>
+                            <Input id="phone" type="tel" placeholder="Enter your registered mobile number" value={findFormData.phone} onChange={handleFindInputChange} required />
+                          </div>
+                          {error && <p className="text-sm text-destructive">{error}</p>}
+                          <Button type="submit" className="w-full" disabled={isLoading}>
+                             {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Searching...</> : 'Find Health ID'}
+                          </Button>
+                        </form>
+                      </CardContent>
+                    </Card>
+                  )}
+                </>
               ) : (
                 <div className="w-full max-w-md mx-auto">
                   <Card id="health-id-card" className="bg-gradient-to-br from-primary/10 to-secondary/10 p-6">
@@ -226,3 +298,5 @@ export function Integration() {
     </section>
   );
 }
+
+    

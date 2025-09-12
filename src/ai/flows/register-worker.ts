@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -10,6 +11,8 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import { addRegisteredWorker } from './find-worker-by-phone';
+
 
 const RegisterWorkerInputSchema = z.object({
   fullName: z.string().describe('The full name of the worker.'),
@@ -38,12 +41,19 @@ const registerWorkerFlow = ai.defineFlow(
   },
   async (input) => {
     // In a real application, you would save the worker's details to a database here.
-    // For this demonstration, we'll generate a unique ID.
+    // For this demonstration, we'll generate a unique ID and store it in memory.
     const healthId = `SWASTHIK-${input.aadhaar.slice(-4)}-${Date.now()}`;
     
-    return {
+    const newWorker = {
       healthId,
       ...input,
     };
+
+    // Add the newly registered worker to our mock in-memory store.
+    addRegisteredWorker(newWorker);
+    
+    return newWorker;
   }
 );
+
+    
