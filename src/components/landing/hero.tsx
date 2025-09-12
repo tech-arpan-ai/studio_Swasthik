@@ -20,13 +20,13 @@ export function Hero() {
           alt={heroImage.description}
           data-ai-hint={heroImage.imageHint}
           fill
-          className="object-cover object-center -z-10"
+          className="object-cover object-center"
           priority
         />
       )}
-       <div className="absolute inset-0 bg-black/30 -z-10" />
+       <div className="absolute inset-0 bg-black/50" />
 
-      <div className="container px-4 md:px-6 z-10">
+      <div className="container px-4 md:px-6 relative z-10">
         <div className="flex flex-col justify-center items-center space-y-6">
           <div className="space-y-4">
             <p className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-white animate-fade-in-up">
