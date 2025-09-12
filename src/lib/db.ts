@@ -43,6 +43,18 @@ async function createTables() {
             ADD COLUMN IF NOT EXISTS typical_active_hours VARCHAR(255);
         `;
         
+        // Create a table to store scheduled reminders
+        await sql`
+            CREATE TABLE IF NOT EXISTS reminders (
+                id SERIAL PRIMARY KEY,
+                worker_health_id VARCHAR(255) REFERENCES workers(health_id) ON DELETE CASCADE,
+                message TEXT NOT NULL,
+                send_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                status VARCHAR(50) DEFAULT 'pending', -- e.g., pending, sent, failed
+                created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+            );
+        `
+
         console.log("Database tables checked/created/updated successfully.");
 
     } catch (error) {

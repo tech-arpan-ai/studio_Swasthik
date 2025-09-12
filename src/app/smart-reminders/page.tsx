@@ -12,6 +12,7 @@ import { Loader2, BellRing, User, Clock, Languages, MessageSquare, Phone } from 
 import { smartReminder, type SmartReminderOutput } from '@/ai/flows/smart-reminder';
 import { type Worker } from '../database-viewer/page';
 import { useToast } from '@/hooks/use-toast';
+import { format } from 'date-fns';
 
 export default function SmartRemindersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
@@ -56,11 +57,12 @@ export default function SmartRemindersPage() {
       const output = await smartReminder({ userId: selectedUserId, reminderType });
       setResult(output);
       toast({
-        title: "Notification Sent!",
-        description: `The reminder has been sent to ${output.sentTo}.`,
+        title: "Reminder Scheduled!",
+        description: `A notification will be sent to ${output.sentTo} at the scheduled time.`,
       });
     } catch (err) {
-      setError('An unexpected error occurred. Please try again.');
+      const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred.';
+      setError(errorMessage);
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -79,7 +81,7 @@ export default function SmartRemindersPage() {
                 Smart Notifications & Adaptive Reminders
               </CardTitle>
               <CardDescription>
-                Use AI to predict the best time and language for notifications and send them to the user's mobile.
+                Use AI to predict the best time and language for notifications and schedule them to be sent to the user's mobile.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -129,31 +131,31 @@ export default function SmartRemindersPage() {
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Generating & Sending...
+                      Scheduling...
                     </>
                   ) : (
-                    'Generate & Send Reminder'
+                    'Schedule Reminder'
                   )}
                 </Button>
               </form>
 
               {result && (
                 <div className="mt-6">
-                  <h3 className="text-lg font-semibold mb-2">Generated Reminder Details</h3>
+                  <h3 className="text-lg font-semibold mb-2">Reminder Scheduled Successfully</h3>
                   <Card>
                     <CardContent className="pt-6 space-y-4">
                        <div className="flex items-center gap-3">
                         <Phone className="w-5 h-5 text-muted-foreground" />
                         <div>
-                          <p className="font-semibold">Notification Sent To</p>
+                          <p className="font-semibold">Notification Will Be Sent To</p>
                           <p className="text-sm font-mono">{result.sentTo}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
                         <Clock className="w-5 h-5 text-muted-foreground" />
                         <div>
-                          <p className="font-semibold">Recommended Time</p>
-                          <p className="text-sm">{result.recommendedTime}</p>
+                          <p className="font-semibold">Scheduled Time</p>
+                          <p className="text-sm">{format(new Date(result.scheduledAt), "PPP 'at' p")}</p>
                         </div>
                       </div>
                        <div className="flex items-center gap-3">
@@ -166,7 +168,7 @@ export default function SmartRemindersPage() {
                       <div className="flex items-start gap-3">
                         <MessageSquare className="w-5 h-5 text-muted-foreground mt-1" />
                         <div>
-                           <p className="font-semibold">Generated Message</p>
+                           <p className="font-semibold">Scheduled Message</p>
                            <p className="text-sm bg-secondary p-3 rounded-md">{result.message}</p>
                         </div>
                       </div>
@@ -185,6 +187,13 @@ export default function SmartRemindersPage() {
               )}
             </CardContent>
           </Card>
+           <Alert className="mt-8">
+              <BellRing className="h-4 w-4" />
+              <AlertTitle>How It Works</AlertTitle>
+              <AlertDescription>
+                This system uses a cron job to send reminders. A background task runs periodically to check for scheduled notifications that are due. To make this work in production, you need to set up a service (like Vercel Cron Jobs or a similar scheduler) to send a POST request to the `/api/cron` endpoint every minute.
+              </AlertDescription>
+            </Alert>
         </div>
       </main>
       <Footer />

@@ -11,4 +11,5 @@ import '@/ai/flows/register-worker.ts';
 import '@/ai/flows/find-worker-by-phone.ts';
 import '@/ai/flows/find-care.ts';
 import '@/ai/flows/generate-prescription.ts';
+import '@/ai/flows/process-reminders.ts';
     

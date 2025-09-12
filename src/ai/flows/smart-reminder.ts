@@ -1,9 +1,9 @@
 'use server';
 
 /**
- * @fileOverview An AI flow for generating smart, adaptive reminders.
+ * @fileOverview An AI flow for generating and scheduling smart, adaptive reminders.
  *
- * - smartReminder - Predicts the best time and language for a notification and sends it.
+ * - smartReminder - Predicts the best time/language for a notification and schedules it.
  * - SmartReminderInput - The input type for the smartReminder function.
  * - SmartReminderOutput - The return type for the smartReminder function.
  */
@@ -11,6 +11,8 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { sql } from '@/lib/db';
+import { parse, addHours, format, nextDay, setHours, setMinutes, setSeconds } from 'date-fns';
+
 
 const SmartReminderInputSchema = z.object({
   userId: z.string().describe('The ID of the user to send the reminder to.'),
@@ -19,10 +21,10 @@ const SmartReminderInputSchema = z.object({
 export type SmartReminderInput = z.infer<typeof SmartReminderInputSchema>;
 
 const SmartReminderOutputSchema = z.object({
-  recommendedTime: z.string().describe('The optimal time to send the notification in a human-readable format (e.g., "Tomorrow at 8:00 PM").'),
+  scheduledAt: z.string().describe('The ISO 8601 timestamp for when the notification is scheduled to be sent.'),
   language: z.string().describe('The recommended language for the notification (e.g., "Hindi", "English").'),
   message: z.string().describe('The generated, personalized notification message in the recommended language.'),
-  sentTo: z.string().describe("The phone number the notification was sent to."),
+  sentTo: z.string().describe("The phone number the notification will be sent to."),
 });
 export type SmartReminderOutput = z.infer<typeof SmartReminderOutputSchema>;
 
@@ -32,6 +34,39 @@ export async function smartReminder(
   return smartReminderFlow(input);
 }
 
+// Helper function to parse time ranges like "8 PM - 10 PM"
+const parseBestTimeToDate = (timeString: string): Date => {
+    // Default to a safe time if parsing fails
+    const defaultTime = setHours(new Date(), 20); // 8 PM today
+
+    try {
+        const parts = timeString.split(' ');
+        let hour = parseInt(parts[0], 10);
+        const ampm = parts[1].toUpperCase();
+
+        if (ampm === 'PM' && hour < 12) {
+            hour += 12;
+        }
+        if (ampm === 'AM' && hour === 12) {
+            hour = 0;
+        }
+
+        let targetDate = setSeconds(setMinutes(setHours(new Date(), hour), 30), 0); // Set to HH:30:00
+        
+        // If the target time is in the past, schedule it for the next day
+        if (targetDate < new Date()) {
+            targetDate = addHours(targetDate, 24);
+        }
+        
+        return targetDate;
+    } catch (e) {
+        console.error("Could not parse time string:", timeString, e);
+        // If parsing fails, schedule for 8 PM tomorrow
+        return addHours(defaultTime, 24);
+    }
+};
+
+
 const smartReminderPrompt = ai.definePrompt({
   name: 'smartReminderPrompt',
   input: {
@@ -40,28 +75,23 @@ const smartReminderPrompt = ai.definePrompt({
         reminderType: z.string()
       })
   },
-  // We only need the message details from the LLM, not the phone number.
+  // We only need the message details from the LLM.
   output: { schema: z.object({
-      recommendedTime: z.string(),
       language: z.string(),
       message: z.string(),
   }) },
   prompt: `You are an AI expert in user engagement for a healthcare application for migrant workers in India.
-  Your task is to determine the best time and language to send a notification to a user based on their profile.
+  Your task is to craft a personalized notification for a user based on their profile.
   
   User Profile:
   - Name: {{{user.full_name}}}
   - Language: {{{user.language}}}
-  - Typical Active Hours: {{{user.typical_active_hours}}} (This is when they usually use the app)
   
   Reminder Type: {{{reminderType}}}
   
-  Based on this information, analyze their active hours to predict a time when they are most likely to see and engage with the notification.
-  The notification should be crafted in their preferred language.
+  The notification must be crafted in their preferred language.
   
-  For example, if their active hours are "8 PM - 10 PM", a good time might be "8:30 PM". If their language is "Hindi", the message must be in Hindi.
-  
-  Return your response in the required JSON format, providing the recommended time, language, and the personalized message.`,
+  Return your response in the required JSON format, providing the language and the personalized message.`,
 });
 
 
@@ -82,7 +112,7 @@ const smartReminderFlow = ai.defineFlow(
     }
     const user = users[0];
 
-    // Generate the reminder content using the LLM
+    // 1. Generate the reminder content using the LLM
     const { output: reminderContent } = await smartReminderPrompt({
         user,
         reminderType
@@ -91,14 +121,23 @@ const smartReminderFlow = ai.defineFlow(
     if (!reminderContent) {
         throw new Error("Failed to generate reminder content.");
     }
+
+    // 2. Determine the optimal send time based on user's active hours
+    const scheduledAtDate = parseBestTimeToDate(user.typical_active_hours || '8 PM - 10 PM');
+
+    // 3. Store the reminder in the database to be sent later by a cron job
+    await sql`
+        INSERT INTO reminders (worker_health_id, message, send_at, status)
+        VALUES (${user.health_id}, ${reminderContent.message}, ${scheduledAtDate}, 'pending')
+    `;
+
+    console.log(`SCHEDULED NOTIFICATION for ${user.phone} at ${scheduledAtDate.toISOString()}: "${reminderContent.message}"`);
     
-    // ** SIMULATE SENDING SMS **
-    // In a real application, this would call an SMS gateway service like Twilio.
-    console.log(`SENDING NOTIFICATION to ${user.phone}: "${reminderContent.message}"`);
-    
-    // Return the generated content plus the phone number it was sent to.
+    // Return the scheduled details
     return {
-        ...reminderContent,
+        scheduledAt: scheduledAtDate.toISOString(),
+        language: reminderContent.language,
+        message: reminderContent.message,
         sentTo: user.phone
     };
   }
