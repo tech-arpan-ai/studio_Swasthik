@@ -5,15 +5,40 @@ import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
 import { teamMembers, TeamMember } from '@/lib/team-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useRef, useLayoutEffect } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Team() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (section) {
+      const members = gsap.utils.toArray('.team-member');
+      gsap.from(members, {
+        opacity: 0,
+        y: 50,
+        duration: 0.5,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          toggleActions: 'play none none none',
+        },
+      });
+    }
+  }, []);
+
   const getImageForMember = (member: TeamMember) => {
     const image = PlaceHolderImages.find(img => img.id === member.imageId);
     return image || { imageUrl: `https://picsum.photos/seed/${member.id}/400/400`, description: 'Team member portrait', imageHint: 'person portrait' };
   };
 
   return (
-    <section id="team" className="w-full py-12 md:py-24 lg:py-32 bg-background">
+    <section ref={sectionRef} id="team" className="w-full py-12 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
@@ -30,7 +55,7 @@ export function Team() {
           {teamMembers.map((member) => {
             const memberImage = getImageForMember(member);
             return (
-              <div key={member.id} className="text-center group">
+              <div key={member.id} className="team-member text-center group">
                 <Card className="overflow-hidden rounded-full w-48 h-48 mx-auto border-4 border-primary/20 shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/30">
                     <Image
                       src={memberImage.imageUrl}
