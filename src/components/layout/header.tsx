@@ -11,6 +11,7 @@ import { Logo } from '@/components/logo';
 
 const navLinks = [
   { href: '#features', label: 'Features' },
+  { href: '#find-care', label: 'Find Care' },
   { href: '#dashboard', label: 'Dashboard' },
   { href: '#health-schemes', label: 'Schemes' },
   { href: '#integration', label: 'Integration' },

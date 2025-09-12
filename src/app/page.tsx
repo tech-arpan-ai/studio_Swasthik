@@ -6,6 +6,7 @@ import { Integration } from '@/components/landing/integration';
 import { About } from '@/components/landing/about';
 import { HealthSchemes } from '@/components/landing/health-schemes';
 import { DashboardPreview } from '@/components/landing/dashboard-preview';
+import { FindCare } from '@/components/landing/find-care';
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
             </svg>
           </div>
         </div>
+        <FindCare />
         <DashboardPreview />
         <div className="relative bg-muted">
            <div className="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
