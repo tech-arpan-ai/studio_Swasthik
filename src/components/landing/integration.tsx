@@ -113,11 +113,6 @@ export function Integration() {
       title: t('integration_step_3_title'),
       description: t('integration_step_3_description'),
     },
-    {
-      icon: <FileText className="w-8 h-8 text-primary" />,
-      title: t('integration_step_4_title'),
-      description: t('integration_step_4_description'),
-    },
   ];
 
   return (
@@ -131,7 +126,7 @@ export function Integration() {
             </p>
           </div>
         </div>
-        <div className="mx-auto grid gap-8 py-12 lg:grid-cols-4 lg:gap-4 items-start">
+        <div className="mx-auto grid gap-8 py-12 lg:grid-cols-3 lg:gap-4 items-start">
           {/* Step 1: Register Worker */}
           <div className="relative flex flex-col items-center">
             <Card className="w-full text-center">
@@ -178,19 +173,7 @@ export function Integration() {
                   </Button>
               </CardContent>
             </Card>
-            <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
           </div>
-
-          {/* Step 4: View Records */}
-           <div className="relative flex flex-col items-center">
-              <Card className="w-full text-center">
-                <CardContent className="flex flex-col items-center justify-center p-6 gap-4">
-                  {workflowSteps[3].icon}
-                  <h3 className="text-lg font-bold">{workflowSteps[3].title}</h3>
-                  <p className="text-sm text-muted-foreground">{workflowSteps[3].description}</p>
-                </CardContent>
-              </Card>
-            </div>
         </div>
         
         {/* Dynamic Form & Card Area */}
@@ -308,5 +291,3 @@ export function Integration() {
     </section>
   );
 }
-
-    
