@@ -10,6 +10,9 @@ import { Label } from '@/components/ui/label';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Logo } from '@/components/logo';
+import { registerWorker, type RegisterWorkerOutput } from '@/ai/flows/register-worker';
+import { Loader2 } from 'lucide-react';
+
 
 type FormData = {
   fullName: string;
@@ -17,9 +20,6 @@ type FormData = {
   phone: string;
 };
 
-type HealthIdData = FormData & {
-  healthId: string;
-}
 
 export default function GetHealthIdPage() {
   const [formData, setFormData] = useState<FormData>({
@@ -27,18 +27,29 @@ export default function GetHealthIdPage() {
     aadhaar: '',
     phone: '',
   });
-  const [healthIdData, setHealthIdData] = useState<HealthIdData | null>(null);
+  const [healthIdData, setHealthIdData] = useState<RegisterWorkerOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
     setFormData(prev => ({ ...prev, [id]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const uniqueId = `SWASTHIK-${formData.aadhaar.slice(-4)}-${Date.now()}`;
-    const generatedData = { ...formData, healthId: uniqueId };
-    setHealthIdData(generatedData);
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const result = await registerWorker(formData);
+      setHealthIdData(result);
+    } catch (err) {
+      console.error("Registration failed:", err);
+      setError("Failed to register worker. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
   
   const handlePrint = () => {
@@ -70,8 +81,9 @@ export default function GetHealthIdPage() {
                     <Label htmlFor="phone">Phone Number</Label>
                     <Input id="phone" type="tel" placeholder="Enter your mobile number" value={formData.phone} onChange={handleInputChange} required />
                   </div>
-                  <Button type="submit" className="w-full">
-                    Generate Health ID
+                   {error && <p className="text-sm text-destructive">{error}</p>}
+                  <Button type="submit" className="w-full" disabled={isLoading}>
+                    {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</> : 'Generate Health ID'}
                   </Button>
                 </form>
               </CardContent>
@@ -114,8 +126,7 @@ export default function GetHealthIdPage() {
               </Card>
               <div className="mt-6 flex justify-center gap-4">
                 <Button onClick={handlePrint}>Print / Save as PDF</Button>
-                <Button variant="outline" onClick={() => setHealthIdData(null)}>Create New ID</Button>
-              </div>
+                <Button variant="outline" onClick={() => setHealthIdData(null)}>Create New ID</Button>              </div>
             </div>
           )}
         </div>
