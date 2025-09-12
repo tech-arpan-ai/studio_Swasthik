@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import QRCode from "react-qr-code";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,6 +30,11 @@ export default function GetHealthIdPage() {
   const [healthIdData, setHealthIdData] = useState<RegisterWorkerOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
@@ -102,11 +107,13 @@ export default function GetHealthIdPage() {
                 </CardHeader>
                 <CardContent className="flex flex-col md:flex-row items-center gap-6">
                   <div className="bg-white p-4 rounded-lg shadow-md">
-                     <QRCode
-                        value={JSON.stringify(healthIdData)}
-                        size={128}
-                        fgColor="#0A7E82"
-                      />
+                     {isClient && (
+                        <QRCode
+                          value={JSON.stringify(healthIdData)}
+                          size={128}
+                          fgColor="#0A7E82"
+                        />
+                     )}
                   </div>
                   <div className="space-y-3 text-sm">
                      <div className="font-semibold">
