@@ -13,7 +13,7 @@ import { useTranslation } from '@/hooks/use-translation';
 
 const navLinks = [
   { href: '/#find-care', labelKey: 'find_care_section_title' },
-  { href: '/doctor-dashboard', labelKey: 'doctor_login_button' },
+  { href: '/doctor-dashboard', label: 'Doctor Portal' },
   { href: '/#health-schemes', labelKey: 'health_schemes_title' },
   { href: '/#integration', labelKey: 'integration_title' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
