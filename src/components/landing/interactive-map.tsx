@@ -5,17 +5,18 @@ import { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.heat';
-import type { LatLngExpression, LatLngTuple } from 'leaflet';
+import type { LatLngExpression } from 'leaflet';
 import L from 'leaflet';
 
 // Fix for default icon issue with Webpack
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-});
-
+if (typeof window !== 'undefined') {
+  delete (L.Icon.Default.prototype as any)._getIconUrl;
+  L.Icon.Default.mergeOptions({
+    iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  });
+}
 
 type Clinic = {
     id: number;
@@ -50,10 +51,38 @@ const HeatmapLayer = ({ points }: { points: Clinic[] }) => {
     return null;
 };
 
+function Map({ clinics }: { clinics: Clinic[] }) {
+  const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
+
+  return (
+    <MapContainer center={position} zoom={7} scrollWheelZoom={false} className="h-[500px] w-full z-0">
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      
+      <HeatmapLayer points={clinics} />
+      {clinics.map(clinic => (
+          <Marker key={clinic.id} position={[clinic.lat, clinic.lng]}>
+              <Popup>
+                  <strong>{clinic.name}</strong>
+              </Popup>
+          </Marker>
+      ))}
+    </MapContainer>
+  );
+}
+
+
 export default function InteractiveMap() {
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   useEffect(() => {
     const fetchClinics = async () => {
@@ -72,29 +101,15 @@ export default function InteractiveMap() {
     };
     fetchClinics();
   }, []);
+  
+  if (loading || !isClient) {
+      return <div className="h-[500px] w-full bg-muted" />;
+  }
 
-  const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
+  if (error) {
+      return <div className="h-[500px] w-full flex items-center justify-center bg-destructive/10 text-destructive">{error}</div>;
+  }
 
-  return (
-    <MapContainer center={position} zoom={7} scrollWheelZoom={false} className="h-[500px] w-full z-0">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      
-      {!loading && !error && (
-          <>
-            <HeatmapLayer points={clinics} />
-            {clinics.map(clinic => (
-                <Marker key={clinic.id} position={[clinic.lat, clinic.lng]}>
-                    <Popup>
-                        <strong>{clinic.name}</strong>
-                    </Popup>
-                </Marker>
-            ))}
-          </>
-      )}
 
-    </MapContainer>
-  );
+  return <Map clinics={clinics} />;
 }
