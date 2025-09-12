@@ -1,14 +1,16 @@
+
+"use client";
+
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { List, ListItem } from "@/components/ui/list";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from '@/hooks/use-translation.tsx';
 
 const nationalSchemes = [
   { name: "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY)", href: "https://pmjay.gov.in" },
@@ -29,23 +31,24 @@ const stateSchemes = [
   { name: "West Bengal (Swasthya Sathi Scheme)", href: "https://swasthyasathi.gov.in" }
 ];
 
-
 export function HealthSchemes() {
+  const { t } = useTranslation();
+
   return (
     <section id="health-schemes" className="w-full py-12 md:py-24 lg:py-32">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Government Health Schemes</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">{t('health_schemes_title')}</h2>
             <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Explore national and state-level health schemes available for citizens.
+              {t('health_schemes_subtitle')}
             </p>
           </div>
         </div>
         <div className="mx-auto max-w-4xl py-12">
            <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
             <AccordionItem value="item-1">
-              <AccordionTrigger className="text-xl font-semibold">National Health Schemes</AccordionTrigger>
+              <AccordionTrigger className="text-xl font-semibold">{t('national_schemes_accordion')}</AccordionTrigger>
               <AccordionContent>
                 <List>
                   {nationalSchemes.map((scheme, index) => (
@@ -60,7 +63,7 @@ export function HealthSchemes() {
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-2">
-              <AccordionTrigger className="text-xl font-semibold">State Health Schemes</AccordionTrigger>
+              <AccordionTrigger className="text-xl font-semibold">{t('state_schemes_accordion')}</AccordionTrigger>
               <AccordionContent>
                  <List>
                   {stateSchemes.map((scheme, index) => (

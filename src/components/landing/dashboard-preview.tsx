@@ -1,3 +1,6 @@
+
+"use client";
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from "@/components/ui/button";
@@ -5,18 +8,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { BarChart } from "lucide-react";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useTranslation } from '@/hooks/use-translation.tsx';
 
 export function DashboardPreview() {
     const dashboardImages = PlaceHolderImages.filter(img => img.id.startsWith('dashboard-'));
+    const { t } = useTranslation();
 
     return (
         <section id="dashboard" className="w-full py-12 md:py-24 lg:py-32 bg-background">
             <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-2">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Doctor's Dashboard</h2>
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">{t('dashboard_title')}</h2>
                         <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                            A powerful, intuitive dashboard for healthcare providers to manage patient records, appointments, and more.
+                            {t('dashboard_subtitle')}
                         </p>
                     </div>
                 </div>
@@ -51,7 +56,7 @@ export function DashboardPreview() {
                     <div className="mt-8 flex justify-center">
                         <Button asChild size="lg">
                             <Link href="/doctor-dashboard">
-                                View Full Dashboard
+                                {t('view_full_dashboard_button')}
                                 <BarChart className="ml-2" />
                             </Link>
                         </Button>

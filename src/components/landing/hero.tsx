@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -6,10 +7,12 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
+import { useTranslation } from '@/hooks/use-translation.tsx';
 
 
 export function Hero() {
   const heroImages = PlaceHolderImages.filter(img => img.id.startsWith('hero-image'));
+  const { t } = useTranslation();
 
   return (
     <section className="relative w-full pt-20 md:pt-32 lg:pt-40 pb-20 md:pb-32 lg:pb-40 flex items-center justify-center text-center text-white">
@@ -45,21 +48,21 @@ export function Hero() {
         <div className="flex flex-col justify-center items-center space-y-6">
           <div className="space-y-4 animate-fade-in-up">
             <p className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-primary">
-              मजदूरों का साथी, स्वास्थ्य का प्रहरी।
+              {t('hero_tagline')}
             </p>
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-              Swasthya Setu – Your Portable Health Record Wallet
+              {t('hero_title')}
             </h1>
             <p className="max-w-[700px] mx-auto text-primary md:text-xl">
-              Empowering migrant workers with secure, portable, and accessible health records.
+              {t('hero_subtitle')}
             </p>
           </div>
           <div className="flex flex-col gap-2 min-[400px]:flex-row">
             <Button asChild size="lg">
-              <Link href="/get-health-id">Get Health ID</Link>
+              <Link href="/get-health-id">{t('get_health_id_button')}</Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
-              <Link href="/doctor-login">Doctor Login</Link>
+              <Link href="/doctor-login">{t('doctor_login_button')}</Link>
             </Button>
           </div>
         </div>

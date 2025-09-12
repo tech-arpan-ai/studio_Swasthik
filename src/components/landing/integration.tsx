@@ -1,39 +1,45 @@
+
+"use client";
+
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { UserPlus, QrCode, Stethoscope, FileText } from 'lucide-react';
-
-const workflowSteps = [
-  {
-    icon: <UserPlus className="w-8 h-8 text-primary" />,
-    title: 'Register Worker',
-    description: 'Employers, NGOs, or health workers register a migrant worker on the platform.',
-  },
-  {
-    icon: <QrCode className="w-8 h-8 text-primary" />,
-    title: 'Issue Health ID',
-    description: 'A unique QR code is generated and issued as a physical card or digital pass.',
-  },
-  {
-    icon: <Stethoscope className="w-8 h-8 text-primary" />,
-    title: 'Scan at Clinic',
-    description: 'A doctor scans the QR code to request access to the worker\'s health records.',
-  },
-  {
-    icon: <FileText className="w-8 h-8 text-primary" />,
-    title: 'View Records',
-    description: 'Upon consent, the doctor securely views the portable health records.',
-  },
-];
+import { useTranslation } from '@/hooks/use-translation.tsx';
 
 export function Integration() {
+  const { t } = useTranslation();
+  
+  const workflowSteps = [
+    {
+      icon: <UserPlus className="w-8 h-8 text-primary" />,
+      title: t('integration_step_1_title'),
+      description: t('integration_step_1_description'),
+    },
+    {
+      icon: <QrCode className="w-8 h-8 text-primary" />,
+      title: t('integration_step_2_title'),
+      description: t('integration_step_2_description'),
+    },
+    {
+      icon: <Stethoscope className="w-8 h-8 text-primary" />,
+      title: t('integration_step_3_title'),
+      description: t('integration_step_3_description'),
+    },
+    {
+      icon: <FileText className="w-8 h-8 text-primary" />,
+      title: t('integration_step_4_title'),
+      description: t('integration_step_4_description'),
+    },
+  ];
+
   return (
     <section id="integration" className="w-full py-12 md:py-24 lg:py-32">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Simple & Seamless Integration</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">{t('integration_title')}</h2>
             <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Our platform supports easy enrollment for employers, NGOs, and government health workers.
+              {t('integration_subtitle')}
             </p>
           </div>
         </div>
