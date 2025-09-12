@@ -9,6 +9,8 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { BarChart } from "lucide-react";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useTranslation } from '@/hooks/use-translation.tsx';
+import ScrollFloat from '../ui/scroll-float';
+import '../ui/scroll-float.css';
 
 export function DashboardPreview() {
     const dashboardImages = PlaceHolderImages.filter(img => img.id.startsWith('dashboard-'));
@@ -19,7 +21,9 @@ export function DashboardPreview() {
             <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-2">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">{t('dashboard_title')}</h2>
+                        <ScrollFloat>
+                            {t('dashboard_title')}
+                        </ScrollFloat>
                         <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                             {t('dashboard_subtitle')}
                         </p>

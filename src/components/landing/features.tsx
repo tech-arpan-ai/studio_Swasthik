@@ -5,6 +5,9 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck, Stethoscope } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation.tsx';
 import Link from 'next/link';
+import ScrollFloat from '../ui/scroll-float';
+import '../ui/scroll-float.css';
+
 
 const featureIcons = [
   <QrCode key="1" className="w-8 h-8 text-primary" />,
@@ -51,7 +54,9 @@ export function Features() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">{t('features_title')}</h2>
+            <ScrollFloat>
+              {t('features_title')}
+            </ScrollFloat>
             <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
               {t('features_subtitle')}
             </p>
