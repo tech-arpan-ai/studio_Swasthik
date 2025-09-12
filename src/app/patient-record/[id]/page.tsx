@@ -80,6 +80,63 @@ export default function PatientRecordPage() {
   }, [id]);
   
 
+  const handleMedicationChange = (index: number, field: keyof MedicationInput, value: string) => {
+    const newMedications = [...medications];
+    newMedications[index][field] = value;
+    setMedications(newMedications);
+  };
+
+  const addMedicationRow = () => {
+    setMedications([...medications, { name: '', dosage: '', frequency: '' }]);
+  };
+
+  const removeMedicationRow = (index: number) => {
+    const newMedications = medications.filter((_, i) => i !== index);
+    setMedications(newMedications);
+  };
+
+  const handleGeneratePrescription = async () => {
+    if (!patient || patient.age === null) return;
+    
+    setIsGenerating(true);
+    setError(null);
+    setGeneratedPrescription(null);
+
+    const prescriptionInput: GeneratePrescriptionInput = {
+      patientName: patient.name,
+      patientAge: patient.age,
+      doctorName: "Dr. Sharma", // In a real app, this would come from the logged-in user session
+      clinicName: "Swasthik Digital Clinic",
+      medications: medications.filter(m => m.name.trim() !== ''),
+      notes: notes,
+    };
+
+    try {
+      const result = await generatePrescription(prescriptionInput);
+      setGeneratedPrescription(result);
+      
+      // NOTE: In a real app with a DB for history, we'd make an API call here to save it.
+      // For now, it just displays, but won't persist on reload.
+      
+      // Reset form
+      setMedications([{ name: '', dosage: '', frequency: '' }]);
+      setNotes('');
+    } catch (err) {
+      setError("Failed to generate prescription. Please try again.");
+      console.error(err);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const formatHistoryDate = (date: Date | string) => {
+    return format(new Date(date), 'PPP p');
+  };
+
   if (isLoading) {
     return (
         <div className="flex flex-col min-h-screen">
@@ -105,63 +162,6 @@ export default function PatientRecordPage() {
             <Footer />
         </div>
     );
-  }
-  
-  const handleMedicationChange = (index: number, field: keyof MedicationInput, value: string) => {
-    const newMedications = [...medications];
-    newMedications[index][field] = value;
-    setMedications(newMedications);
-  };
-
-  const addMedicationRow = () => {
-    setMedications([...medications, { name: '', dosage: '', frequency: '' }]);
-  };
-
-  const removeMedicationRow = (index: number) => {
-    const newMedications = medications.filter((_, i) => i !== index);
-    setMedications(newMedications);
-  };
-
-  const handleGeneratePrescription = async () => {
-    if (!patient || patient.age === null) return;
-    setIsGenerating(true);
-    setError(null);
-    setGeneratedPrescription(null);
-
-    const prescriptionInput: GeneratePrescriptionInput = {
-      patientName: patient.name,
-      patientAge: patient.age,
-      doctorName: "Dr. Sharma",
-      clinicName: "Swasthik Digital Clinic",
-      medications: medications.filter(m => m.name.trim() !== ''),
-      notes: notes,
-    };
-
-    try {
-      const result = await generatePrescription(prescriptionInput);
-      setGeneratedPrescription(result);
-      
-      // NOTE: In a real app with a DB for history, we'd make an API call here to save it.
-      // For now, it just displays, but won't persist on reload.
-      
-      // Reset form
-      setMedications([{ name: '', dosage: '', frequency: '' }]);
-      setNotes('');
-
-    } catch (err) {
-      setError("Failed to generate prescription. Please try again.");
-      console.error(err);
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  const handlePrint = () => {
-    window.print();
-  }
-
-  const formatHistoryDate = (date: Date | string) => {
-    return format(new Date(date), 'PPP p');
   }
 
   return (
