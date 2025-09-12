@@ -1,11 +1,11 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.heat';
-import type { LatLngExpression } from 'leaflet';
+import type { LatLngExpression, Map } from 'leaflet';
 import L from 'leaflet';
 
 // Fix for default icon issue with Webpack
@@ -102,7 +102,7 @@ export default function InteractiveMap() {
 
   const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
   
-  if (loading || !isClient) {
+  if (loading) {
       return <div className="h-[500px] w-full bg-muted" />;
   }
 
@@ -110,8 +110,9 @@ export default function InteractiveMap() {
       return <div className="h-[500px] w-full flex items-center justify-center bg-destructive/10 text-destructive">{error}</div>;
   }
 
-  // Only render the map on the client side
-  if (!isClient) return null;
+  if (!isClient) {
+    return <div className="h-[500px] w-full bg-muted" />;
+  }
 
   return (
       <MapContainer center={position} zoom={7} scrollWheelZoom={false} className="h-[500px] w-full z-0">
