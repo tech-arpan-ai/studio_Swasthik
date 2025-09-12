@@ -3,51 +3,51 @@
   "placeholderImages": [
     {
       "id": "hero-image-1",
-      "description": "A migrant worker in Kerala, India.",
-      "imageUrl": "https://images.unsplash.com/photo-1597038585476-447630bca3bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3JrZXIlMjBpbmRpYXxlbnwwfHx8fDE3NTc2NjA1NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "worker india"
+      "description": "A doctor in a hospital in Kerala, providing care.",
+      "imageUrl": "https://images.unsplash.com/photo-1618939304342-7358354b854a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBrZXJhbGF8ZW58MHx8fHwxNzU3ODg2MTE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor kerala"
     },
-     {
+    {
       "id": "hero-image-2",
-      "description": "A group of construction workers at a site in India.",
-      "imageUrl": "https://images.unsplash.com/photo-1552879890-3a06dd3a06c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb25zdHJ1Y3Rpb24lMjB3b3JrZXJzfGVufDB8fHx8MTc1NzY2MDU0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "construction workers"
+      "description": "A serene view of a hospital corridor in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1582719478212-c85f7640b781?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3NwaXRhbCUyMGtlcmFsYXxlbnwwfHx8fDE3NTc4ODYxMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital kerala"
     },
     {
       "id": "hero-image-3",
-      "description": "A female worker in a rural Indian setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1594489915256-bc10b4c73283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmZW1hbGUlMjB3b3JrZXJ8ZW58MHx8fHwxNzU3NjYwNTQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "female worker"
+      "description": "A healthcare professional assisting a patient in a wheelchair in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwa2VyYWxhfGVufDB8fHx8MTc1Nzg4NjExOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthcare kerala"
     },
     {
       "id": "hero-image-4",
-      "description": "A worker at a factory in an Indian city.",
-      "imageUrl": "https://images.unsplash.com/photo-1565954786194-d22abeaac3ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYWN0b3J5JTIwd29ya2VyfGVufDB8fHx8MTc1NzY2MDU0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "factory worker"
+      "description": "A backwater scene in Kerala, representing the local environment.",
+      "imageUrl": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBiYWNrd2F0ZXJzfGVufDB8fHx8MTc1Nzg4NjExOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala backwaters"
     },
     {
       "id": "about-image",
-      "description": "A doctor consulting with a patient in a rural Indian setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1741183397334-08c68c6e8584?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNHx8QWRkJTIwZmVuYWxlJTIwd29ya2VyJTIwa2VyZWxhfGVufDB8fHx8MTc1NzUxNDkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "doctor patient India"
+      "description": "A compassionate doctor listening to a patient in a clinic in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da60710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBkb2N0b3IlMjBwYXRpZW50fGVufDB8fHx8MTc1Nzg4NjExOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor patient"
     },
     {
       "id": "dashboard-1",
-      "description": "A preview of the doctor dashboard showing patient records.",
-      "imageUrl": "https://images.unsplash.com/photo-1489514354504-1653aa90e34e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaWdyYW50JTIwd29ya2VyfGVufDB8fHx8MTc1NzY2MDAyOXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dashboard records"
+      "description": "A modern hospital reception area in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1551884857-0ac9080e5b22?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3NwaXRhbCUyMGxvYmJ5JTIwa2VyYWxhfGVufDB8fHx8MTc1Nzg4NjExOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital lobby"
     },
     {
       "id": "dashboard-2",
-      "description": "A preview of the doctor dashboard showing appointments.",
-      "imageUrl": "https://images.unsplash.com/photo-1649144213998-32200a7f5dbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2N0b3IlMjBpbWFnZXxlbnwwfHx8fDE3NTc2NjAwODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "medical doctor"
+      "description": "A medical professional using a tablet in a Kerala hospital.",
+      "imageUrl": "https://images.unsplash.com/photo-1631217871297-573a84978f89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwdGVjaG5vbG9neSUyMGtlcmFsYXxlbnwwfHx8fDE3NTc4ODYxMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical technology"
     },
     {
       "id": "dashboard-3",
-      "description": "A preview of the doctor dashboard showing analytics.",
-      "imageUrl": "https://images.unsplash.com/photo-1654526645468-9ae1cde48fe2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaWdyYW50JTIwd29ya2VyJTIwa2VyZWxhfGVufDB8fHx8MTc1NzY2MDIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dashboard analytics"
+      "description": "A team of doctors collaborating in a modern medical facility in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1527613426441-4da17471b66d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3JzJTIwdGVhbSUyMGtlcmFsYXxlbnwwfHx8fDE3NTc4ODYxMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctors team"
     }
   ]
 }
