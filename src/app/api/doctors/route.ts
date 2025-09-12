@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
-import { mockDoctorStore } from '@/lib/mock-doctor-data';
+import { sql } from '@/lib/db';
 
 export async function GET() {
   try {
-    const doctors = Array.from(mockDoctorStore.values());
+    const doctors = await sql`
+        SELECT id, full_name, email, created_at FROM doctors ORDER BY created_at DESC
+    `;
     return NextResponse.json(doctors, { status: 200 });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
