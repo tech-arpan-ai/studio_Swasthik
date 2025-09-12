@@ -27,10 +27,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: 'Signup successful', data: responseData }, { status: 201 });
     } else {
       const errorData = await webhookResponse.text();
-      return NextResponse.json({ message: 'Webhook call failed during signup', error: errorData }, { status: webhookResponse.status });
+      console.error(`Webhook call failed during signup with status: ${webhookResponse.status}`, errorData);
+      return NextResponse.json({ message: `Webhook call failed during signup: ${errorData || webhookResponse.statusText}` }, { status: webhookResponse.status });
     }
   } catch (error) {
-    console.error("API route error (signup):", error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("API route error (signup):", errorMessage);
     return NextResponse.json({ message: 'An internal server error occurred.' }, { status: 500 });
   }
 }

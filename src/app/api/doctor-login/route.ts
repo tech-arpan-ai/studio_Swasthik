@@ -19,10 +19,12 @@ export async function POST(request: Request) {
       return NextResponse.json(responseData, { status: 200 });
     } else {
       const errorData = await webhookResponse.text();
-      return NextResponse.json({ message: 'Webhook call failed', error: errorData }, { status: webhookResponse.status });
+      console.error(`Webhook call failed with status: ${webhookResponse.status}`, errorData);
+      return NextResponse.json({ message: `Webhook call failed: ${errorData || webhookResponse.statusText}` }, { status: webhookResponse.status });
     }
   } catch (error) {
-    console.error("API route error:", error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("API route error:", errorMessage);
     return NextResponse.json({ message: 'An internal server error occurred.' }, { status: 500 });
   }
 }
