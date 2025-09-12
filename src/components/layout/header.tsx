@@ -16,7 +16,6 @@ const navLinks = [
   { href: '/#dashboard', label: 'Dashboard' },
   { href: '/#health-schemes', label: 'Schemes' },
   { href: '/#integration', label: 'Integration' },
-  { href: '/#about', label: 'About' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
   { href: '/smart-reminders', label: 'Smart Reminders' },
   { href: '/symptom-checker', label: 'Symptom Checker' },
