@@ -1,5 +1,6 @@
 "use client"
 
+import React, { useState, useMemo } from 'react';
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -7,9 +8,56 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BarChart, BookUser, Calendar, FilePlus, Filter, Hospital, MapPin, Search } from "lucide-react";
+import { BookUser, Calendar, FilePlus, Filter, Hospital, MapPin, Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { format, subDays } from 'date-fns';
+
+// Mock Patient Data
+const mockPatients = Array.from({ length: 28 }, (_, i) => ({
+  id: `HID-2024-10${i < 9 ? '0' : ''}${i + 1}`,
+  name: `Ramesh Kumar ${i + 1}`,
+  age: 25 + (i % 15),
+  lastVisit: subDays(new Date(), i * 5 + 2),
+  location: "Kochi, Kerala",
+  vaccinationHistory: [
+    { name: "COVID-19 Dose 1", date: "2023-01-15" },
+    { name: "COVID-19 Dose 2", date: "2023-03-20" },
+    { name: "Tetanus", date: "2022-08-10" },
+  ],
+  allergies: i % 4 === 0 ? ["Peanuts"] : (i % 4 === 1 ? ["Dust", "Pollen"] : []),
+}));
+
+
+const ITEMS_PER_PAGE = 5;
 
 export default function DoctorDashboardPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const filteredPatients = useMemo(() => {
+    return mockPatients.filter(patient =>
+      patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      patient.id.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [searchTerm]);
+
+  const totalPages = Math.ceil(filteredPatients.length / ITEMS_PER_PAGE);
+
+  const paginatedPatients = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredPatients.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredPatients, currentPage]);
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(event.target.value);
+    setCurrentPage(1);
+  };
+  
+  const handlePageChange = (newPage: number) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -39,7 +87,7 @@ export default function DoctorDashboardPage() {
                 <BookUser className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">1,204</div>
+                <div className="text-2xl font-bold">{mockPatients.length}</div>
                 <p className="text-xs text-muted-foreground">+32 from last month</p>
               </CardContent>
             </Card>
@@ -82,7 +130,12 @@ export default function DoctorDashboardPage() {
               <div className="flex items-center gap-4 pt-4">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Search patients by name or ID..." className="pl-10" />
+                  <Input 
+                    placeholder="Search patients by name or ID..." 
+                    className="pl-10" 
+                    value={searchTerm}
+                    onChange={handleSearchChange}
+                  />
                 </div>
                 <Button variant="outline">
                   <Filter className="mr-2" />
@@ -95,30 +148,67 @@ export default function DoctorDashboardPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Patient</TableHead>
+                    <TableHead>Age</TableHead>
                     <TableHead>Last Visit</TableHead>
-                    <TableHead>Location</TableHead>
+                    <TableHead>Allergies</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {[...Array(5)].map((_, i) => (
-                     <TableRow key={i}>
-                      <TableCell>
-                        <div className="font-medium">Ramesh Kumar {i + 1}</div>
-                        <div className="text-sm text-muted-foreground">HID-2024-10{i}</div>
-                      </TableCell>
-                      <TableCell>2 days ago</TableCell>
-                      <TableCell className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-muted-foreground" />
-                        Kochi, Kerala
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <Button variant="outline" size="sm">View Records</Button>
+                  {paginatedPatients.length > 0 ? (
+                    paginatedPatients.map((patient) => (
+                      <TableRow key={patient.id}>
+                        <TableCell>
+                          <div className="font-medium">{patient.name}</div>
+                          <div className="text-sm text-muted-foreground">{patient.id}</div>
+                        </TableCell>
+                        <TableCell>{patient.age}</TableCell>
+                        <TableCell>{format(patient.lastVisit, 'PPP')}</TableCell>
+                        <TableCell>{patient.allergies.length > 0 ? patient.allergies.join(', ') : 'None'}</TableCell>
+                        <TableCell className="text-right">
+                          <Button variant="outline" size="sm">View Records</Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">
+                        No patients found.
                       </TableCell>
                     </TableRow>
-                  ))}
+                  )}
                 </TableBody>
               </Table>
+              {totalPages > 1 && (
+                 <div className="flex items-center justify-between pt-4">
+                    <div className="text-sm text-muted-foreground">
+                        Showing {paginatedPatients.length} of {filteredPatients.length} records.
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handlePageChange(currentPage - 1)}
+                          disabled={currentPage === 1}
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                          Previous
+                        </Button>
+                        <span className="text-sm font-medium">
+                            Page {currentPage} of {totalPages}
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handlePageChange(currentPage + 1)}
+                          disabled={currentPage === totalPages}
+                        >
+                          Next
+                          <ChevronRight className="h-4 w-4" />
+                        </Button>
+                    </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
