@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -233,7 +234,7 @@ export default function SmartRemindersPage() {
               <AlertTitle>How It Works</AlertTitle>
               <AlertDescription>
                 This system uses a cron job to send reminders. A background task runs periodically to check for scheduled notifications that are due. To make this work in production, you need to set up a service (like Vercel Cron Jobs or a similar scheduler) to send a POST request to the `/api/cron` endpoint every minute.
-              </Aler tDescription>
+              </AlertDescription>
             </Alert>
         </div>
       </main>
