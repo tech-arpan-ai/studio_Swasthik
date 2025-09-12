@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BookUser, Calendar, FilePlus, Filter, Hospital, Search, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { format } from 'date-fns';
-import { type Worker } from '../database-viewer/page';
+import { type Worker, type Doctor } from '@/lib/schemas/database';
 
 
 const ITEMS_PER_PAGE = 5;
@@ -26,11 +26,6 @@ type Patient = {
   allergies: string[];
 }
 
-type Doctor = {
-  id: number;
-  full_name: string;
-  email: string;
-}
 
 export default function DoctorDashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -43,7 +38,13 @@ export default function DoctorDashboardPage() {
     // Fetch logged-in doctor from localStorage
     const storedDoctor = localStorage.getItem('doctor');
     if (storedDoctor) {
-      setDoctor(JSON.parse(storedDoctor));
+      try {
+        setDoctor(JSON.parse(storedDoctor));
+      } catch (e) {
+        console.error("Failed to parse doctor from localStorage", e);
+        // Clear invalid data from localStorage
+        localStorage.removeItem('doctor');
+      }
     }
 
     async function fetchWorkers() {

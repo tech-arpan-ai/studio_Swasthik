@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Loader2, BellRing, User, Clock, Languages, MessageSquare, Phone, Calendar as CalendarIcon } from 'lucide-react';
 import { smartReminder, type SmartReminderOutput } from '@/ai/flows/smart-reminder';
-import { type Worker } from '../database-viewer/page';
+import { type Worker } from '@/lib/schemas/database';
 import { useToast } from '@/hooks/use-toast';
 import { format, setHours, setMinutes } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
