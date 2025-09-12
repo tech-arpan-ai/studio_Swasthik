@@ -23,10 +23,6 @@ type Message = {
   };
 };
 
-// A global SpeechRecognition instance
-const SpeechRecognition =
-  (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -45,6 +41,10 @@ export default function ChatPage() {
   }, [messages]);
 
   useEffect(() => {
+    // A global SpeechRecognition instance
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
     if (!SpeechRecognition) {
       toast({
         variant: "destructive",
@@ -83,6 +83,7 @@ export default function ChatPage() {
 
     recognitionRef.current = recognition;
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [toast]);
 
   const startRecording = () => {
@@ -241,7 +242,7 @@ export default function ChatPage() {
                 onChange={e => setInput(e.target.value)}
                 disabled={isLoading}
               />
-              <Button type="button" size="icon" onClick={toggleRecording} variant={isRecording ? "destructive" : "ghost"} disabled={!SpeechRecognition || isLoading}>
+              <Button type="button" size="icon" onClick={toggleRecording} variant={isRecording ? "destructive" : "ghost"} disabled={recognitionRef.current === null || isLoading}>
                 {isRecording ? <MicOff /> : <Mic />}
                 <span className="sr-only">{isRecording ? "Stop recording" : "Start recording"}</span>
               </Button>
