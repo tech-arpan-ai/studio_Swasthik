@@ -20,6 +20,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 
 
 export default function PatientRecordPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [currentResult, setCurrentResult] = useState<DocumentAnalyzerOutput | null>(null);
@@ -32,9 +33,9 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
 
   useEffect(() => {
     // Fetch patient from our mock store
-    const foundPatient = mockPatientStore.get(params.id);
+    const foundPatient = mockPatientStore.get(id);
     setPatient(foundPatient);
-  }, [params.id, patientDataVersion]);
+  }, [id, patientDataVersion]);
 
 
   if (patient === undefined) {
@@ -92,7 +93,7 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
             analyzedAt: new Date(),
             fileName: file.name
         };
-        updatePatientDocumentHistory(params.id, historyItem);
+        updatePatientDocumentHistory(id, historyItem);
 
         // We can show the current result in the UI as well
         setCurrentResult(output);
