@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/abdm-compliance-checker.ts';
 import '@/ai/flows/chat.ts';
+import '@/ai/flows/smart-reminder.ts';

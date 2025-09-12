@@ -1,0 +1,81 @@
+'use server';
+
+/**
+ * @fileOverview An AI flow for generating smart, adaptive reminders.
+ *
+ * - smartReminder - Predicts the best time and language for a notification.
+ * - SmartReminderInput - The input type for the smartReminder function.
+ * - SmartReminderOutput - The return type for the smartReminder function.
+ */
+
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
+import { mockUsers } from '@/lib/mock-user-data';
+
+const SmartReminderInputSchema = z.object({
+  userId: z.string().describe('The ID of the user to send the reminder to.'),
+  reminderType: z.enum(['vaccination', 'follow-up']).describe('The type of reminder.'),
+});
+export type SmartReminderInput = z.infer<typeof SmartReminderInputSchema>;
+
+const SmartReminderOutputSchema = z.object({
+  recommendedTime: z.string().describe('The optimal time to send the notification in a human-readable format (e.g., "Tomorrow at 8:00 PM").'),
+  language: z.string().describe('The recommended language for the notification (e.g., "Hindi", "English").'),
+  message: z.string().describe('The generated, personalized notification message in the recommended language.'),
+});
+export type SmartReminderOutput = z.infer<typeof SmartReminderOutputSchema>;
+
+export async function smartReminder(
+  input: SmartReminderInput
+): Promise<SmartReminderOutput> {
+  return smartReminderFlow(input);
+}
+
+const smartReminderPrompt = ai.definePrompt({
+  name: 'smartReminderPrompt',
+  input: {
+      schema: z.object({
+        user: z.any(),
+        reminderType: z.string()
+      })
+  },
+  output: { schema: SmartReminderOutputSchema },
+  prompt: `You are an AI expert in user engagement for a healthcare application for migrant workers in India.
+  Your task is to determine the best time and language to send a notification to a user based on their profile.
+  
+  User Profile:
+  - Name: {{{user.name}}}
+  - Language: {{{user.language}}}
+  - Typical Active Hours: {{{user.typicalActiveHours}}} (This is when they usually use the app)
+  
+  Reminder Type: {{{reminderType}}}
+  
+  Based on this information, analyze their active hours to predict a time when they are most likely to see and engage with the notification.
+  The notification should be crafted in their preferred language.
+  
+  For example, if their active hours are "8 PM - 10 PM", a good time might be "8:30 PM". If their language is "Hindi", the message must be in Hindi.
+  
+  Return your response in the required JSON format, providing the recommended time, language, and the personalized message.`,
+});
+
+
+const smartReminderFlow = ai.defineFlow(
+  {
+    name: 'smartReminderFlow',
+    inputSchema: SmartReminderInputSchema,
+    outputSchema: SmartReminderOutputSchema,
+  },
+  async ({ userId, reminderType }) => {
+    const user = mockUsers.find(u => u.id === userId);
+
+    if (!user) {
+      throw new Error(`User with ID ${userId} not found.`);
+    }
+
+    const { output } = await smartReminderPrompt({
+        user,
+        reminderType
+    });
+    return output!;
+  }
+);

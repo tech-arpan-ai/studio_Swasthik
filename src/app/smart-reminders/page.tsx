@@ -1,0 +1,162 @@
+"use client";
+
+import React, { useState, useMemo } from 'react';
+import { Header } from '@/components/layout/header';
+import { Footer } from '@/components/layout/footer';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Loader2, BellRing, User, Clock, Languages, MessageSquare } from 'lucide-react';
+import { mockUsers, type MockUser } from '@/lib/mock-user-data';
+import { smartReminder, type SmartReminderOutput } from '@/ai/flows/smart-reminder';
+
+export default function SmartRemindersPage() {
+  const [selectedUserId, setSelectedUserId] = useState<string>('');
+  const [reminderType, setReminderType] = useState<'vaccination' | 'follow-up' | ''>('');
+  const [result, setResult] = useState<SmartReminderOutput | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  
+  const selectedUser = useMemo(() => mockUsers.find(u => u.id === selectedUserId), [selectedUserId]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!selectedUserId || !reminderType) {
+        setError("Please select a user and a reminder type.");
+        return;
+    }
+    
+    setIsLoading(true);
+    setResult(null);
+    setError(null);
+
+    try {
+      const output = await smartReminder({ userId: selectedUserId, reminderType });
+      setResult(output);
+    } catch (err) {
+      setError('An unexpected error occurred. Please try again.');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <main className="flex-1 py-12">
+        <div className="container">
+          <Card className="w-full max-w-3xl mx-auto">
+            <CardHeader>
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <BellRing className="w-6 h-6 text-primary" />
+                Smart Notifications & Adaptive Reminders
+              </CardTitle>
+              <CardDescription>
+                Use AI to predict the best time and language for notifications based on user behavior.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="grid gap-6">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="user-select">Select User</Label>
+                    <Select onValueChange={setSelectedUserId} value={selectedUserId}>
+                      <SelectTrigger id="user-select">
+                        <SelectValue placeholder="Select a user..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {mockUsers.map(user => (
+                          <SelectItem key={user.id} value={user.id}>
+                            {user.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="reminder-type">Reminder Type</Label>
+                    <Select onValueChange={(value) => setReminderType(value as any)} value={reminderType}>
+                       <SelectTrigger id="reminder-type">
+                        <SelectValue placeholder="Select a type..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="vaccination">Vaccination</SelectItem>
+                        <SelectItem value="follow-up">Follow-up</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                {selectedUser && (
+                   <Alert>
+                        <User className="h-4 w-4" />
+                        <AlertTitle>User Profile</AlertTitle>
+                        <AlertDescription>
+                            <p><strong>Language:</strong> {selectedUser.language}</p>
+                            <p><strong>Typical Active Hours:</strong> {selectedUser.typicalActiveHours}</p>
+                        </AlertDescription>
+                    </Alert>
+                )}
+
+                <Button type="submit" disabled={isLoading || !selectedUserId || !reminderType} className="w-full md:w-auto">
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Analyzing...
+                    </>
+                  ) : (
+                    'Generate Smart Reminder'
+                  )}
+                </Button>
+              </form>
+
+              {result && (
+                <div className="mt-6">
+                  <h3 className="text-lg font-semibold mb-2">Generated Reminder</h3>
+                  <Card>
+                    <CardContent className="pt-6 space-y-4">
+                      <div className="flex items-center gap-3">
+                        <Clock className="w-5 h-5 text-muted-foreground" />
+                        <div>
+                          <p className="font-semibold">Recommended Time</p>
+                          <p className="text-sm">{result.recommendedTime}</p>
+                        </div>
+                      </div>
+                       <div className="flex items-center gap-3">
+                        <Languages className="w-5 h-5 text-muted-foreground" />
+                        <div>
+                          <p className="font-semibold">Language</p>
+                          <p className="text-sm">{result.language}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <MessageSquare className="w-5 h-5 text-muted-foreground mt-1" />
+                        <div>
+                           <p className="font-semibold">Generated Message</p>
+                           <p className="text-sm bg-secondary p-3 rounded-md">{result.message}</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
+
+              {error && (
+                <div className="mt-6">
+                   <Alert variant="destructive">
+                    <AlertTitle>Error</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
