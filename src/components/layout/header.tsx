@@ -13,7 +13,7 @@ import { useTranslation } from '@/hooks/use-translation.tsx';
 
 const navLinks = [
   { href: '/#find-care', label: 'Find Care' },
-  { href: '/#dashboard', label: 'Dashboard' },
+  { href: '/doctor-dashboard', label: 'Doctor Portal' },
   { href: '/#health-schemes', label: 'Schemes' },
   { href: '/#integration', label: 'Integration' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },

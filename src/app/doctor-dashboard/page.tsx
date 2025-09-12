@@ -71,8 +71,8 @@ export default function DoctorDashboardPage() {
                 <AvatarFallback>DS</AvatarFallback>
               </Avatar>
               <div>
-                <h1 className="text-2xl font-bold">Welcome back, Dr. Sharma!</h1>
-                <p className="text-muted-foreground">Here's your dashboard for today.</p>
+                <h1 className="text-2xl font-bold">Welcome, Dr. Sharma!</h1>
+                <p className="text-muted-foreground">Doctor's Portal</p>
               </div>
             </div>
             <Button>
@@ -126,8 +126,8 @@ export default function DoctorDashboardPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Recent Patient Records</CardTitle>
-              <CardDescription>A list of patients you have recently seen.</CardDescription>
+              <CardTitle>Patient Records</CardTitle>
+              <CardDescription>Select a patient to view their records or create a new prescription.</CardDescription>
               <div className="flex items-center gap-4 pt-4">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -168,7 +168,7 @@ export default function DoctorDashboardPage() {
                         <TableCell>{patient.allergies.length > 0 ? patient.allergies.join(', ') : 'None'}</TableCell>
                         <TableCell className="text-right">
                            <Button asChild variant="outline" size="sm">
-                              <Link href={`/patient-record/${patient.id}`}>View Records</Link>
+                              <Link href={`/patient-record/${patient.id}`}>View & Prescribe</Link>
                            </Button>
                         </TableCell>
                       </TableRow>
