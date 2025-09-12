@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -13,11 +14,29 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Loader2, FileScan, Pill, History, Plus, Trash2, Download, AlertTriangle, User, Calendar, Droplets } from 'lucide-react';
 import { generatePrescription } from '@/ai/flows/generate-prescription';
 import { type GeneratePrescriptionInput, type GeneratePrescriptionOutput, type MedicationInput } from '@/lib/schemas/prescription';
-import { mockPatientStore, type Patient, type DocumentHistoryItem, updatePatientDocumentHistory } from '@/lib/mock-patient-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Textarea } from '@/components/ui/textarea';
 import { Logo } from '@/components/logo';
+
+// Define types locally as mock data is removed
+export type DocumentHistoryItem = {
+  analyzedAt: Date | string;
+  fileName: string;
+  documentType: string;
+  medications?: any[];
+  labResults?: any[];
+  summary?: string;
+};
+
+export type Patient = {
+  id: string;
+  name: string;
+  age: number;
+  lastVisit: Date | string;
+  allergies: string[];
+  documentHistory?: DocumentHistoryItem[];
+}
 
 
 export default function PatientRecordPage() {
@@ -27,7 +46,6 @@ export default function PatientRecordPage() {
   const [patient, setPatient] = useState<Patient | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [patientDataVersion, setPatientDataVersion] = useState(0);
 
   // State for new prescription
   const [medications, setMedications] = useState<MedicationInput[]>([{ name: '', dosage: '', frequency: '' }]);
@@ -42,16 +60,14 @@ export default function PatientRecordPage() {
         setIsLoading(true);
         setError(null);
         try {
-            // NOTE: We're using mock data for patient history, but in a real app,
-            // the primary patient data might come from a DB lookup.
-            const patientData = mockPatientStore.get(id);
-            if (patientData) {
-                setPatient(patientData);
-            } else {
-                 // Fallback or error if not in mock store either (e.g., a newly created DB user)
-                 // In a full DB app, we'd fetch from /api/workers/[id] here.
-                 setError(`The patient record with ID "${id}" could not be found.`);
-            }
+             const res = await fetch(`/api/workers/${id}`);
+             if (res.ok) {
+                 const data = await res.json();
+                 setPatient(data);
+             } else {
+                 const errorData = await res.json();
+                 setError(errorData.message || `The patient record with ID "${id}" could not be found.`);
+             }
         } catch (err) {
              setError('An error occurred while fetching patient data.');
              console.error(err);
@@ -61,7 +77,7 @@ export default function PatientRecordPage() {
     };
     
     fetchPatientData();
-  }, [id, patientDataVersion]);
+  }, [id]);
   
 
   if (isLoading) {
@@ -125,17 +141,8 @@ export default function PatientRecordPage() {
       const result = await generatePrescription(prescriptionInput);
       setGeneratedPrescription(result);
       
-      // Also add it to patient history
-      const historyItem: DocumentHistoryItem = {
-          analyzedAt: new Date(),
-          fileName: `Prescription - ${format(new Date(), 'PPP')}`,
-          documentType: 'prescription',
-          medications: result.medications,
-          labResults: [],
-          summary: result.notes,
-      };
-      updatePatientDocumentHistory(id, historyItem);
-      setPatientDataVersion(v => v + 1);
+      // NOTE: In a real app with a DB for history, we'd make an API call here to save it.
+      // For now, it just displays, but won't persist on reload.
       
       // Reset form
       setMedications([{ name: '', dosage: '', frequency: '' }]);
@@ -259,7 +266,7 @@ export default function PatientRecordPage() {
                 <Card>
                     <CardHeader>
                         <CardTitle>New Prescription Ready</CardTitle>
-                        <CardDescription>The digital prescription has been generated and saved to the patient's record.</CardDescription>
+                        <CardDescription>The digital prescription has been generated. You can now download or print it.</CardDescription>
                     </CardHeader>
                     <CardContent>
                          <div id="prescription-to-print" className="p-4 border rounded-lg bg-background">

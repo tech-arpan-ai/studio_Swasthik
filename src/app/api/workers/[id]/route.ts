@@ -1,5 +1,6 @@
+
 import { NextResponse } from 'next/server';
-import { mockPatientStore } from '@/lib/mock-patient-data';
+import { sql } from '@/lib/db';
 
 export async function GET(
     request: Request,
@@ -7,13 +8,28 @@ export async function GET(
 ) {
   const id = params.id;
   try {
-    const workerFromMock = mockPatientStore.get(id);
+    const workers = await sql`
+        SELECT health_id, full_name, aadhaar, phone, language, typical_active_hours, created_at FROM workers WHERE health_id = ${id}
+    `;
 
-    if (!workerFromMock) {
+    if (workers.length === 0) {
       return NextResponse.json({ message: 'Worker not found' }, { status: 404 });
     }
 
-    return NextResponse.json(workerFromMock, { status: 200 });
+    // Convert to a plain object compatible with the frontend
+    const worker = workers[0];
+    const patientData = {
+        id: worker.health_id,
+        name: worker.full_name,
+        // These fields are not in the DB, so we provide defaults.
+        // In a real app, you'd expand the DB schema.
+        age: 30, 
+        lastVisit: new Date().toISOString(),
+        allergies: [],
+        documentHistory: [],
+    };
+
+    return NextResponse.json(patientData, { status: 200 });
     
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);

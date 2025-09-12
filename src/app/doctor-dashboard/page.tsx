@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -9,39 +10,70 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BookUser, Calendar, FilePlus, Filter, Hospital, Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { BookUser, Calendar, FilePlus, Filter, Hospital, Search, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { format } from 'date-fns';
-import { mockPatientStore } from '@/lib/mock-patient-data';
+import { type Worker } from '../database-viewer/page';
 
 
 const ITEMS_PER_PAGE = 5;
 
+// Remap worker to patient for the dashboard
+type Patient = {
+  id: string;
+  name: string;
+  age: number;
+  lastVisit: string;
+  allergies: string[];
+}
+
 export default function DoctorDashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [isClient, setIsClient] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [allPatients, setAllPatients] = useState<Patient[]>([]);
 
   useEffect(() => {
-    setIsClient(true);
+    async function fetchWorkers() {
+        setIsLoading(true);
+        try {
+            const res = await fetch('/api/workers');
+            if (res.ok) {
+                const workers: Worker[] = await res.json();
+                const patients: Patient[] = workers.map(w => ({
+                    id: w.health_id,
+                    name: w.full_name,
+                    age: 30, // Default age, as it's not in our worker table
+                    lastVisit: new Date().toISOString(), // Default date
+                    allergies: [], // Default allergies
+                }));
+                setAllPatients(patients);
+            } else {
+                 console.error("Failed to fetch workers for dashboard");
+                 setAllPatients([]);
+            }
+        } catch (error) {
+            console.error("Error fetching workers for dashboard:", error);
+            setAllPatients([]);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+    fetchWorkers();
   }, []);
   
-  const allPatients = useMemo(() => Array.from(mockPatientStore.values()), []);
-
   const filteredPatients = useMemo(() => {
-    if (!isClient) return [];
     return allPatients.filter(patient =>
       patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       patient.id.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm, allPatients, isClient]);
+  }, [searchTerm, allPatients]);
 
   const totalPages = Math.ceil(filteredPatients.length / ITEMS_PER_PAGE);
 
   const paginatedPatients = useMemo(() => {
-    if (!isClient) return [];
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredPatients.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  }, [filteredPatients, currentPage, isClient]);
+  }, [filteredPatients, currentPage]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
@@ -54,9 +86,8 @@ export default function DoctorDashboardPage() {
     }
   };
 
-  const formatLastVisit = (date: Date) => {
-    if (!isClient) return '';
-    return format(date, 'PPP');
+  const formatLastVisit = (date: Date | string) => {
+    return format(new Date(date), 'PPP');
   }
 
   return (
@@ -75,9 +106,11 @@ export default function DoctorDashboardPage() {
                 <p className="text-muted-foreground">Doctor's Portal</p>
               </div>
             </div>
-            <Button>
-              <FilePlus className="mr-2" />
-              Register New Patient
+             <Button asChild>
+              <Link href="/get-health-id">
+                <FilePlus className="mr-2" />
+                Register New Patient
+              </Link>
             </Button>
           </div>
 
@@ -89,7 +122,7 @@ export default function DoctorDashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{allPatients.length}</div>
-                <p className="text-xs text-muted-foreground">+32 from last month</p>
+                <p className="text-xs text-muted-foreground">+{allPatients.length} since launch</p>
               </CardContent>
             </Card>
             <Card>
@@ -108,7 +141,7 @@ export default function DoctorDashboardPage() {
                 <FilePlus className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">+54</div>
+                <div className="text-2xl font-bold">+{allPatients.length}</div>
                 <p className="text-xs text-muted-foreground">in the last 7 days</p>
               </CardContent>
             </Card>
@@ -156,7 +189,13 @@ export default function DoctorDashboardPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {isClient && paginatedPatients.length > 0 ? (
+                  {isLoading ? (
+                     <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">
+                        <Loader2 className="h-6 w-6 animate-spin mx-auto" />
+                      </TableCell>
+                    </TableRow>
+                  ) : paginatedPatients.length > 0 ? (
                     paginatedPatients.map((patient) => (
                       <TableRow key={patient.id}>
                         <TableCell>
@@ -176,13 +215,13 @@ export default function DoctorDashboardPage() {
                   ) : (
                     <TableRow>
                       <TableCell colSpan={5} className="text-center h-24">
-                        {isClient ? 'No patients found.' : 'Loading...'}
+                       'No patients found.'
                       </TableCell>
                     </TableRow>
                   )}
                 </TableBody>
               </Table>
-              {isClient && totalPages > 1 && (
+              {totalPages > 1 && (
                  <div className="flex items-center justify-between pt-4">
                     <div className="text-sm text-muted-foreground">
                         Showing {paginatedPatients.length} of {filteredPatients.length} records.
