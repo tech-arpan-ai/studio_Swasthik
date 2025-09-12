@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
@@ -19,8 +19,9 @@ import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
-export default function PatientRecordPage({ params }: { params: { id: string } }) {
-  const { id } = params;
+export default function PatientRecordPage() {
+  const params = useParams();
+  const id = params.id as string;
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [currentResult, setCurrentResult] = useState<DocumentAnalyzerOutput | null>(null);
@@ -40,7 +41,7 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
   }, [id, patientDataVersion]);
 
 
-  if (!isClient) {
+  if (!isClient && patient === undefined) {
     // Still loading on the server, or initial client render
     return (
         <div className="flex flex-col min-h-screen">
@@ -53,8 +54,12 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
     );
   }
 
-  if (!patient) {
+  if (isClient && !patient) {
     notFound();
+  }
+  
+  if (!patient) {
+     return null; // Should be caught by the above checks
   }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -329,3 +334,5 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
     </div>
   );
 }
+
+    
