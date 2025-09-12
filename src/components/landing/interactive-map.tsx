@@ -1,11 +1,11 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.heat';
-import type { LatLngExpression, Map } from 'leaflet';
+import type { LatLngExpression } from 'leaflet';
 import L from 'leaflet';
 
 // Fix for default icon issue with Webpack
