@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BookUser, Calendar, FilePlus, Filter, Hospital, Search, ChevronLeft, ChevronRight } from "lucide-react";
-import { format, subDays } from 'date-fns';
+import { format } from 'date-fns';
 import { mockPatientStore } from '@/lib/mock-patient-data';
 
 
@@ -164,7 +164,7 @@ export default function DoctorDashboardPage() {
                           <div className="text-sm text-muted-foreground">{patient.id}</div>
                         </TableCell>
                         <TableCell>{patient.age}</TableCell>
-                        <TableCell>{formatLastVisit(patient.lastVisit)}</TableCell>
+                        <TableCell>{formatLastVisit(new Date(patient.lastVisit))}</TableCell>
                         <TableCell>{patient.allergies.length > 0 ? patient.allergies.join(', ') : 'None'}</TableCell>
                         <TableCell className="text-right">
                            <Button asChild variant="outline" size="sm">

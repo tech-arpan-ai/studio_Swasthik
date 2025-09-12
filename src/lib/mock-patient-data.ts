@@ -1,10 +1,9 @@
-
 import { subDays } from 'date-fns';
 import type { DocumentAnalyzerOutput } from '@/ai/flows/document-analyzer';
 
 
 export type DocumentHistoryItem = DocumentAnalyzerOutput & {
-  analyzedAt: Date;
+  analyzedAt: Date | string;
   fileName: string;
 };
 
@@ -12,7 +11,7 @@ export type Patient = {
   id: string;
   name: string;
   age: number;
-  lastVisit: Date;
+  lastVisit: Date | string;
   location: string;
   vaccinationHistory: { name: string; date: string }[];
   allergies: string[];
@@ -33,7 +32,7 @@ function getInitialPatients(): Patient[] {
           id,
           name: `Ramesh Kumar ${i + 1}`,
           age: 25 + (i % 15),
-          lastVisit: subDays(new Date(), i * 5 + 2),
+          lastVisit: subDays(new Date(), i * 5 + 2).toISOString(),
           location: "Kochi, Kerala",
           vaccinationHistory: [
               { name: "COVID-19 Dose 1", date: "2023-01-15" },

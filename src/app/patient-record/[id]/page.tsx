@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -240,7 +239,7 @@ export default function PatientRecordPage() {
                         <Calendar className="w-5 h-5 text-muted-foreground" />
                         <div>
                           <p className="font-semibold">Last Visit</p>
-                          <p className="text-sm">{format(patient.lastVisit, 'PPP')}</p>
+                          <p className="text-sm">{format(new Date(patient.lastVisit), 'PPP')}</p>
                         </div>
                       </div>
                 </CardContent>
