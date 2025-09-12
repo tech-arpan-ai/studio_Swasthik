@@ -7,7 +7,11 @@ if (!process.env.DATABASE_URL) {
 
 // Disable prefetching so we can use the same connection for session and transactions
 // prepare: false is important for Supabase connection pooling
-export const sql = postgres(process.env.DATABASE_URL, { prepare: false });
+// Adding connect_timeout to handle potential cold starts or network latency
+export const sql = postgres(process.env.DATABASE_URL, { 
+  prepare: false,
+  connect_timeout: 20 // Increase timeout to 20 seconds
+});
 
 
 async function createTables() {
@@ -21,7 +25,6 @@ async function createTables() {
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
         `;
-        console.log("Table 'doctors' created or already exists.");
         
         await sql`
             CREATE TABLE IF NOT EXISTS workers (
@@ -29,15 +32,21 @@ async function createTables() {
                 full_name VARCHAR(255) NOT NULL,
                 aadhaar VARCHAR(255) NOT NULL,
                 phone VARCHAR(255) UNIQUE NOT NULL,
-                language VARCHAR(50),
-                typical_active_hours VARCHAR(255),
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
         `;
-        console.log("Table 'workers' created or already exists.");
+
+        // Use ALTER TABLE to add columns if they don't exist, to avoid errors on subsequent runs.
+        await sql`
+            ALTER TABLE workers
+            ADD COLUMN IF NOT EXISTS language VARCHAR(50),
+            ADD COLUMN IF NOT EXISTS typical_active_hours VARCHAR(255);
+        `;
+        
+        console.log("Database tables checked/created/updated successfully.");
 
     } catch (error) {
-        console.error("Error creating tables:", error);
+        console.error("Error with database table setup:", error);
     }
 }
 
