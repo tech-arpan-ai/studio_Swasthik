@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { addDoctor } from '@/lib/mock-doctor-data';
+import { sql } from '@/lib/db';
+import bcrypt from 'bcrypt';
 
 export async function POST(request: Request) {
   try {
@@ -10,26 +11,36 @@ export async function POST(request: Request) {
     if (!fullName || !email || !password) {
       return NextResponse.json({ message: 'Missing required fields' }, { status: 400 });
     }
+    
+    // Check if user already exists
+    const existingUsers = await sql`
+        SELECT id FROM doctors WHERE email = ${email}
+    `;
 
-    try {
-      const newDoctor = addDoctor({ fullName, email, password });
-      // IMPORTANT: Do not send the password hash back to the client.
-      const { passwordHash, ...doctorData } = newDoctor;
-      return NextResponse.json({ message: 'Signup successful', data: doctorData }, { status: 201 });
-    } catch (error) {
-        if (error instanceof Error && error.message.includes('already exists')) {
-            return NextResponse.json({ message: error.message }, { status: 409 }); // 409 Conflict
-        }
-        // For other unexpected errors during doctor creation
-        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred during signup.";
-        console.error("API route error (signup - addDoctor):", errorMessage);
-        return NextResponse.json({ message: 'An internal server error occurred.' }, { status: 500 });
+    if (existingUsers.length > 0) {
+        return NextResponse.json({ message: 'A doctor with this email already exists.' }, { status: 409 }); // 409 Conflict
     }
+
+    // Hash the password
+    const saltRounds = 10;
+    const passwordHash = await bcrypt.hash(password, saltRounds);
+    
+    // Insert new user
+    const newUser = await sql`
+      INSERT INTO doctors (full_name, email, password_hash)
+      VALUES (${fullName}, ${email}, ${passwordHash})
+      RETURNING id, full_name, email;
+    `;
+
+    return NextResponse.json({ message: 'Signup successful', data: newUser[0] }, { status: 201 });
     
   } catch (error) {
-    // For errors parsing the request body or other top-level issues
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error("API route error (signup):", errorMessage);
+    // Check for specific database errors if needed
+    if (errorMessage.includes('unique constraint')) {
+       return NextResponse.json({ message: 'A doctor with this email already exists.' }, { status: 409 });
+    }
     return NextResponse.json({ message: 'An internal server error occurred.' }, { status: 500 });
   }
 }
