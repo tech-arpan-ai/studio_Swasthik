@@ -30,8 +30,8 @@ export function Team() {
           {teamMembers.map((member) => {
             const memberImage = getImageForMember(member);
             return (
-              <div key={member.id} className="text-center">
-                <Card className="overflow-hidden rounded-full w-48 h-48 mx-auto border-4 border-primary/20 shadow-lg">
+              <div key={member.id} className="text-center group">
+                <Card className="overflow-hidden rounded-full w-48 h-48 mx-auto border-4 border-primary/20 shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/30">
                     <Image
                       src={memberImage.imageUrl}
                       alt={memberImage.description}

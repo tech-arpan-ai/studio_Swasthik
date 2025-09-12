@@ -66,6 +66,24 @@
       "description": "Portrait of a professional person.",
       "imageUrl": "https://picsum.photos/seed/team3/400/400",
       "imageHint": "professional person"
+    },
+    {
+      "id": "team-member-4",
+      "description": "Portrait of a data scientist.",
+      "imageUrl": "https://picsum.photos/seed/team4/400/400",
+      "imageHint": "data scientist"
+    },
+    {
+      "id": "team-member-5",
+      "description": "Portrait of a community coordinator.",
+      "imageUrl": "https://picsum.photos/seed/team5/400/400",
+      "imageHint": "community coordinator"
+    },
+    {
+      "id": "team-member-6",
+      "description": "Portrait of a mobile engineer.",
+      "imageUrl": "https://picsum.photos/seed/team6/400/400",
+      "imageHint": "mobile engineer"
     }
   ]
 }

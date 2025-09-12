@@ -28,5 +28,26 @@ export const teamMembers: TeamMember[] = [
     role: 'UX/UI Designer',
     bio: 'Priya crafts the user experience, focusing on creating an accessible and intuitive interface for all users, regardless of literacy.',
     imageId: 'team-member-3'
+  },
+  {
+    id: 'team-004',
+    name: 'Vikram Reddy',
+    role: 'AI & Data Scientist',
+    bio: 'Vikram leads our AI initiatives, developing intelligent features like the symptom checker and smart reminders.',
+    imageId: 'team-member-4'
+  },
+  {
+    id: 'team-005',
+    name: 'Fatima Khan',
+    role: 'Community Outreach Coordinator',
+    bio: 'Fatima works directly with NGOs and community leaders to ensure our platform reaches those who need it most.',
+    imageId: 'team-member-5'
+  },
+  {
+    id: 'team-006',
+    name: 'Sameer Joshi',
+    role: 'Mobile & PWA Engineer',
+    bio: 'Sameer specializes in creating our offline-first Progressive Web App, ensuring reliability in low-connectivity areas.',
+    imageId: 'team-member-6'
   }
 ];
