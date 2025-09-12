@@ -35,7 +35,7 @@ export function Header() {
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-accent-foreground" />
-            <span className="hidden font-bold sm:inline-block text-accent-foreground">Swasthya Setu</span>
+            <span className="hidden font-bold sm:inline-block text-accent-foreground">Swasthik</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             {navLinks.map((link) => (
@@ -61,7 +61,7 @@ export function Header() {
           <SheetContent side="left" className="pr-0">
             <Link href="/" className="mr-6 flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
               <Logo className="h-6 w-6 text-primary" />
-              <span className="font-bold">Swasthya Setu</span>
+              <span className="font-bold">Swasthik</span>
             </Link>
             <div className="my-4 h-[calc(100vh-8rem)] pb-10 pl-6">
               <div className="flex flex-col space-y-3">
@@ -88,7 +88,7 @@ export function Header() {
         </Sheet>
         <Link href="/" className="flex items-center space-x-2 md:hidden">
           <Logo className="h-6 w-6 text-accent-foreground" />
-          <span className="font-bold text-accent-foreground">Swasthya Setu</span>
+          <span className="font-bold text-accent-foreground">Swasthik</span>
         </Link>
 
         <div className="flex flex-1 items-center justify-end space-x-2">

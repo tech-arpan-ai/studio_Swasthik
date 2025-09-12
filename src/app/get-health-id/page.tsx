@@ -36,7 +36,7 @@ export default function GetHealthIdPage() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const uniqueId = `SWASTHYA-SETU-${formData.aadhaar.slice(-4)}-${Date.now()}`;
+    const uniqueId = `SWASTHIK-${formData.aadhaar.slice(-4)}-${Date.now()}`;
     const generatedData = { ...formData, healthId: uniqueId };
     setHealthIdData(generatedData);
   };
@@ -83,7 +83,7 @@ export default function GetHealthIdPage() {
                   <div className="flex items-center space-x-3">
                     <Logo className="h-10 w-10 text-primary" />
                     <div>
-                      <CardTitle className="text-2xl text-primary">Swasthya Setu</CardTitle>
+                      <CardTitle className="text-2xl text-primary">Swasthik</CardTitle>
                       <CardDescription className="text-sm">Your Portable Health Record</CardDescription>
                     </div>
                   </div>

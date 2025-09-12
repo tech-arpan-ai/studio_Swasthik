@@ -6,7 +6,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { TranslationProvider } from '@/hooks/use-translation.tsx';
 
 export const metadata: Metadata = {
-  title: 'Swasthya Setu',
+  title: 'Swasthik',
   description: 'Your Portable Health Record Wallet',
   manifest: '/manifest.json',
 };

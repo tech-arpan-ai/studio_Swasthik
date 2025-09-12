@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { Facebook, Twitter, Linkedin } from 'lucide-react';
@@ -9,10 +10,10 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
-            <p className="text-base font-bold">Swasthya Setu</p>
+            <p className="text-base font-bold">Swasthik</p>
           </div>
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Swasthya Setu. All rights reserved.
+            © {new Date().getFullYear()} Swasthik. All rights reserved.
           </p>
           <div className="flex items-center space-x-4">
             <Link href="#" className="text-muted-foreground hover:text-foreground">
