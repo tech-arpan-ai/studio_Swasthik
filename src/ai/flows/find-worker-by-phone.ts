@@ -12,22 +12,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { type RegisterWorkerOutput } from './register-worker';
-
-// This is a mock in-memory store. In a real application, use a database.
-const registeredWorkers: RegisterWorkerOutput[] = [];
-
-// Helper to add workers to our mock store when they register
-function addRegisteredWorker(worker: RegisterWorkerOutput) {
-    const existingIndex = registeredWorkers.findIndex(w => w.phone === worker.phone);
-    if (existingIndex > -1) {
-        registeredWorkers[existingIndex] = worker;
-    } else {
-        registeredWorkers.push(worker);
-    }
-}
-
-// We need to export this for the other flow to use it.
-export { addRegisteredWorker };
+import { mockPatientStore } from '@/lib/mock-patient-data';
 
 
 const FindWorkerByPhoneInputSchema = z.object({
@@ -60,10 +45,26 @@ const findWorkerByPhoneFlow = ai.defineFlow(
   },
   async (input) => {
     // In a real application, you would query your database here.
-    // For this demonstration, we'll search our in-memory array.
-    const worker = registeredWorkers.find(w => w.phone === input.phone) || null;
-    return worker;
+    // For this demonstration, we'll search our in-memory store.
+    for (const patient of mockPatientStore.values()) {
+        // The patient object from mockPatientStore is complex. Let's create a simple object to check.
+        // Assuming a `phone` property will be added to the patient object.
+        const simplifiedPatient = {
+          healthId: patient.id,
+          fullName: patient.name,
+          phone: (patient as any).phone, // Assuming phone will be available
+          aadhaar: (patient as any).aadhaar, // Assuming aadhaar will be available
+        };
+
+        if (simplifiedPatient.phone === input.phone) {
+            return {
+                healthId: simplifiedPatient.healthId,
+                fullName: simplifiedPatient.fullName,
+                aadhaar: simplifiedPatient.aadhaar,
+                phone: simplifiedPatient.phone,
+            };
+        }
+    }
+    return null;
   }
 );
-
-    

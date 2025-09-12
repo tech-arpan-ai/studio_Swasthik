@@ -19,6 +19,7 @@ const navLinks = [
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
   { href: '/smart-reminders', label: 'Smart Reminders' },
   { href: '/symptom-checker', label: 'Symptom Checker' },
+  { href: '/database-viewer', label: 'DB Viewer' },
 ];
 
 export function Header() {
