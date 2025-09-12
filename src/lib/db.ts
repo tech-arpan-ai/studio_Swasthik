@@ -6,7 +6,8 @@ if (!process.env.DATABASE_URL) {
 }
 
 // Disable prefetching so we can use the same connection for session and transactions
-export const sql = postgres(process.env.DATABASE_URL);
+// prepare: false is important for Supabase connection pooling
+export const sql = postgres(process.env.DATABASE_URL, { prepare: false });
 
 
 async function createTables() {
