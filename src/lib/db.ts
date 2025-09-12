@@ -29,6 +29,8 @@ async function createTables() {
                 full_name VARCHAR(255) NOT NULL,
                 aadhaar VARCHAR(255) NOT NULL,
                 phone VARCHAR(255) UNIQUE NOT NULL,
+                language VARCHAR(50),
+                typical_active_hours VARCHAR(255),
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
         `;

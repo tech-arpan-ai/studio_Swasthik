@@ -42,6 +42,10 @@ const registerWorkerFlow = ai.defineFlow(
     // Generate a unique ID for the new worker.
     const healthId = `SWASTHIK-${input.aadhaar.slice(-4)}-${Date.now()}`;
     
+    // Set default values for new columns
+    const defaultLanguage = 'English';
+    const defaultActiveHours = '8 PM - 10 PM';
+
     const newWorker = {
       healthId,
       fullName: input.fullName,
@@ -51,8 +55,8 @@ const registerWorkerFlow = ai.defineFlow(
 
     // Insert the new worker into the database
     await sql`
-      INSERT INTO workers (health_id, full_name, aadhaar, phone)
-      VALUES (${newWorker.healthId}, ${newWorker.fullName}, ${newWorker.aadhaar}, ${newWorker.phone})
+      INSERT INTO workers (health_id, full_name, aadhaar, phone, language, typical_active_hours)
+      VALUES (${newWorker.healthId}, ${newWorker.fullName}, ${newWorker.aadhaar}, ${newWorker.phone}, ${defaultLanguage}, ${defaultActiveHours})
     `;
     
     // Also add to the mockPatientStore for other features that still rely on it
@@ -77,4 +81,3 @@ const registerWorkerFlow = ai.defineFlow(
     return newWorker;
   }
 );
-

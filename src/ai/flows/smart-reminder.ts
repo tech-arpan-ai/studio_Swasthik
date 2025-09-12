@@ -10,7 +10,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { mockUsers } from '@/lib/mock-user-data';
+import { sql } from '@/lib/db';
 
 const SmartReminderInputSchema = z.object({
   userId: z.string().describe('The ID of the user to send the reminder to.'),
@@ -44,9 +44,9 @@ const smartReminderPrompt = ai.definePrompt({
   Your task is to determine the best time and language to send a notification to a user based on their profile.
   
   User Profile:
-  - Name: {{{user.name}}}
+  - Name: {{{user.full_name}}}
   - Language: {{{user.language}}}
-  - Typical Active Hours: {{{user.typicalActiveHours}}} (This is when they usually use the app)
+  - Typical Active Hours: {{{user.typical_active_hours}}} (This is when they usually use the app)
   
   Reminder Type: {{{reminderType}}}
   
@@ -66,11 +66,14 @@ const smartReminderFlow = ai.defineFlow(
     outputSchema: SmartReminderOutputSchema,
   },
   async ({ userId, reminderType }) => {
-    const user = mockUsers.find(u => u.id === userId);
+    const users = await sql`
+        SELECT health_id, full_name, language, typical_active_hours FROM workers WHERE health_id = ${userId}
+    `;
 
-    if (!user) {
+    if (users.length === 0) {
       throw new Error(`User with ID ${userId} not found.`);
     }
+    const user = users[0];
 
     const { output } = await smartReminderPrompt({
         user,

@@ -22,6 +22,8 @@ export type Worker = {
   full_name: string;
   aadhaar: string;
   phone: string;
+  language: string | null;
+  typical_active_hours: string | null;
   created_at: string;
 };
 
@@ -138,9 +140,9 @@ export default function DatabaseViewerPage() {
                                         <TableRow>
                                             <TableHead>Health ID</TableHead>
                                             <TableHead>Full Name</TableHead>
-                                            <TableHead>Aadhaar (Last 4)</TableHead>
-                                            <TableHead>Phone</TableHead>
-                                             <TableHead>Registered On</TableHead>
+                                            <TableHead>Language</TableHead>
+                                            <TableHead>Active Hours</TableHead>
+                                            <TableHead>Registered On</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -149,8 +151,8 @@ export default function DatabaseViewerPage() {
                                                 <TableRow key={worker.health_id}>
                                                     <TableCell className="font-mono text-xs">{worker.health_id}</TableCell>
                                                     <TableCell>{worker.full_name}</TableCell>
-                                                    <TableCell className="font-mono text-xs">{`****-****-${worker.aadhaar.slice(-4)}`}</TableCell>
-                                                    <TableCell>{worker.phone}</TableCell>
+                                                    <TableCell>{worker.language || 'N/A'}</TableCell>
+                                                    <TableCell>{worker.typical_active_hours || 'N/A'}</TableCell>
                                                     <TableCell>{new Date(worker.created_at).toLocaleDateString()}</TableCell>
                                                 </TableRow>
                                             ))

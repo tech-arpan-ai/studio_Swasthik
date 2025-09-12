@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
@@ -9,8 +9,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Loader2, BellRing, User, Clock, Languages, MessageSquare } from 'lucide-react';
-import { mockUsers, type MockUser } from '@/lib/mock-user-data';
 import { smartReminder, type SmartReminderOutput } from '@/ai/flows/smart-reminder';
+import { type Worker } from '../database-viewer/page';
 
 export default function SmartRemindersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
@@ -18,8 +18,26 @@ export default function SmartRemindersPage() {
   const [result, setResult] = useState<SmartReminderOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [workers, setWorkers] = useState<Worker[]>([]);
+
+  useEffect(() => {
+    async function fetchWorkers() {
+      try {
+        const res = await fetch('/api/workers');
+        if (res.ok) {
+          const data = await res.json();
+          setWorkers(data);
+        } else {
+          console.error("Failed to fetch workers");
+        }
+      } catch (error) {
+        console.error("Error fetching workers", error);
+      }
+    }
+    fetchWorkers();
+  }, []);
   
-  const selectedUser = useMemo(() => mockUsers.find(u => u.id === selectedUserId), [selectedUserId]);
+  const selectedUser = useMemo(() => workers.find(w => w.health_id === selectedUserId), [selectedUserId, workers]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -68,9 +86,9 @@ export default function SmartRemindersPage() {
                         <SelectValue placeholder="Select a user..." />
                       </SelectTrigger>
                       <SelectContent>
-                        {mockUsers.map(user => (
-                          <SelectItem key={user.id} value={user.id}>
-                            {user.name}
+                        {workers.map(user => (
+                          <SelectItem key={user.health_id} value={user.health_id}>
+                            {user.full_name}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -96,7 +114,7 @@ export default function SmartRemindersPage() {
                         <AlertTitle>User Profile</AlertTitle>
                         <AlertDescription>
                             <p><strong>Language:</strong> {selectedUser.language}</p>
-                            <p><strong>Typical Active Hours:</strong> {selectedUser.typicalActiveHours}</p>
+                            <p><strong>Typical Active Hours:</strong> {selectedUser.typical_active_hours}</p>
                         </AlertDescription>
                     </Alert>
                 )}
