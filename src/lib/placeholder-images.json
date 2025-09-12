@@ -27,9 +27,9 @@
     },
     {
       "id": "about-image",
-      "description": "A compassionate doctor listening to a patient in a clinic in Kerala.",
-      "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da60710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBkb2N0b3IlMjBwYXRpZW50fGVufDB8fHx8MTc1Nzg4NjExOXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "doctor patient"
+      "description": "A female worker in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1742485244048-891ed110754d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmVtYWxlJTIwd29ya2VyJTIwa2VyYWxhfGVufDB8fHx8MTc1NzcwMzYzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female worker"
     },
     {
       "id": "dashboard-1",
