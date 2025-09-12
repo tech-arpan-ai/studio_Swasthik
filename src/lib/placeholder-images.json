@@ -53,6 +53,30 @@
       "description": "A preview of the doctor dashboard showing analytics.",
       "imageUrl": "https://images.unsplash.com/photo-1654526645468-9ae1cde48fe2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaWdyYW50JTIwd29ya2VyJTIwa2VyZWxhfGVufDB8fHx8MTc1NzY2MDIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dashboard analytics"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Doctor checking a patient's heartbeat with a stethoscope.",
+      "imageUrl": "https://picsum.photos/seed/gall1/400/400",
+      "imageHint": "doctor patient"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A person receiving a vaccination in their arm.",
+      "imageUrl": "https://picsum.photos/seed/gall2/400/400",
+      "imageHint": "vaccination arm"
+    },
+    {
+      "id": "gallery-3",
+      "description": "A close-up of a QR code on a digital screen.",
+      "imageUrl": "https://picsum.photos/seed/gall3/400/400",
+      "imageHint": "QR code"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A group of healthcare workers standing together.",
+      "imageUrl": "https://picsum.photos/seed/gall4/400/400",
+      "imageHint": "healthcare workers"
     }
   ]
 }
