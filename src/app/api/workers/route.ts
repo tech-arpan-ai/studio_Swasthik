@@ -1,11 +1,17 @@
 import { NextResponse } from 'next/server';
-import { sql } from '@/lib/db';
+import { mockPatientStore } from '@/lib/mock-patient-data';
 
 export async function GET() {
   try {
-    const workers = await sql`
-        SELECT health_id, full_name, aadhaar, phone, language, typical_active_hours, created_at FROM workers ORDER BY created_at DESC
-    `;
+    const workers = Array.from(mockPatientStore.values()).map(p => ({
+        health_id: p.id,
+        full_name: p.name,
+        aadhaar: "XXXX-XXXX-1234", // Mock aadhaar
+        phone: "9876543210", // Mock phone
+        language: 'English',
+        typical_active_hours: '9 AM - 5 PM',
+        created_at: p.lastVisit,
+    }));
     return NextResponse.json(workers, { status: 200 });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -8,13 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Users, BriefcaseMedical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
-export type Doctor = {
-  id: number;
-  full_name: string;
-  email: string;
-  created_at: string;
-};
+import type { Doctor } from '@/lib/mock-doctor-data';
 
 // Define the Worker type based on the new database table
 export type Worker = {
@@ -78,7 +71,7 @@ export default function DatabaseViewerPage() {
                     <div className="flex justify-between items-center mb-6">
                         <div>
                             <h1 className="text-3xl font-bold">Database Viewer</h1>
-                            <p className="text-muted-foreground">A live view of the app's PostgreSQL database tables.</p>
+                            <p className="text-muted-foreground">A view of the app's mock database tables.</p>
                         </div>
                         <Button onClick={refreshData}>Refresh Data</Button>
                     </div>
@@ -89,7 +82,7 @@ export default function DatabaseViewerPage() {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <BriefcaseMedical className="w-6 h-6 text-primary" />
-                                    Doctors Table
+                                    Doctors Table (Mock)
                                 </CardTitle>
                                 <CardDescription>Contains registered healthcare providers.</CardDescription>
                             </CardHeader>
@@ -130,7 +123,7 @@ export default function DatabaseViewerPage() {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Users className="w-6 h-6 text-primary" />
-                                    Workers (Patients) Table
+                                    Workers (Patients) Table (Mock)
                                 </CardTitle>
                                 <CardDescription>Contains registered migrant workers and their basic information.</CardDescription>
                             </CardHeader>

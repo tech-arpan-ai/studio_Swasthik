@@ -13,7 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Loader2, FileScan, Pill, History, Plus, Trash2, Download, AlertTriangle, User, Calendar, Droplets } from 'lucide-react';
 import { generatePrescription } from '@/ai/flows/generate-prescription';
 import { type GeneratePrescriptionInput, type GeneratePrescriptionOutput, type MedicationInput } from '@/lib/schemas/prescription';
-import { updatePatientDocumentHistory, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
+import { updatePatientDocumentHistory, mockPatientStore, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Textarea } from '@/components/ui/textarea';
@@ -42,15 +42,12 @@ export default function PatientRecordPage() {
         setIsLoading(true);
         setError(null);
         try {
-            const res = await fetch(`/api/workers/${id}`);
-            if (res.ok) {
-                const data = await res.json();
-                setPatient(data);
-            } else if (res.status === 404) {
+            // Using mock data directly for stability
+            const patientData = mockPatientStore.get(id);
+            if (patientData) {
+                setPatient(patientData);
+            } else {
                  setError(`The patient record with ID "${id}" could not be found.`);
-            }
-             else {
-                setError('Failed to fetch patient data.');
             }
         } catch (err) {
              setError('An error occurred while fetching patient data.');
