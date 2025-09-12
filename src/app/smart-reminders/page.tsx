@@ -19,6 +19,16 @@ import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
+// Helper to generate time options
+const timeOptions = Array.from({ length: 24 * 2 }, (_, i) => {
+  const hours = Math.floor(i / 2);
+  const minutes = (i % 2) * 30;
+  const date = setMinutes(setHours(new Date(), hours), minutes);
+  const formatted12Hour = format(date, 'hh:mm a'); // 12-hour format (e.g., 01:30 PM)
+  const formatted24Hour = format(date, 'HH:mm'); // 24-hour value for input
+  return { label: formatted12Hour, value: formatted24Hour };
+});
+
 
 export default function SmartRemindersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
@@ -163,12 +173,18 @@ export default function SmartRemindersPage() {
                     </div>
                      <div className="grid gap-2">
                         <Label htmlFor="reminder-time">Time</Label>
-                        <Input
-                            id="reminder-time"
-                            type="time"
-                            value={selectedTime}
-                            onChange={(e) => setSelectedTime(e.target.value)}
-                        />
+                        <Select onValueChange={setSelectedTime} value={selectedTime}>
+                           <SelectTrigger id="reminder-time">
+                            <SelectValue placeholder="Select a time..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {timeOptions.map(option => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                     </div>
                 </div>
 
