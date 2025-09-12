@@ -12,11 +12,29 @@
       "imageUrl": "https://images.unsplash.com/photo-1741183397334-08c68c6e8584?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNHx8QWRkJTIwZmVuYWxlJTIwd29ya2VyJTIwa2VyZWxhfGVufDB8fHx8MTc1NzUxNDkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "doctor patient India"
     },
-     {
+    {
       "id": "map-image",
       "description": "An illustrative map of a city in India for finding healthcare.",
       "imageUrl": "https://images.unsplash.com/photo-1594132822362-e67b486259fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxJbmRpYSUyMGNpdHklMjBtYXB8ZW58MHx8fHwxNzU3NTk4MDIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "India city map"
+    },
+    {
+      "id": "dashboard-1",
+      "description": "A preview of the doctor dashboard showing patient records.",
+      "imageUrl": "https://picsum.photos/seed/dash1/1200/700",
+      "imageHint": "dashboard records"
+    },
+    {
+      "id": "dashboard-2",
+      "description": "A preview of the doctor dashboard showing appointments.",
+      "imageUrl": "https://picsum.photos/seed/dash2/1200/700",
+      "imageHint": "dashboard appointments"
+    },
+    {
+      "id": "dashboard-3",
+      "description": "A preview of the doctor dashboard showing analytics.",
+      "imageUrl": "https://picsum.photos/seed/dash3/1200/700",
+      "imageHint": "dashboard analytics"
     }
   ]
 }
