@@ -22,6 +22,18 @@ async function createTables() {
             );
         `;
         console.log("Table 'doctors' created or already exists.");
+        
+        await sql`
+            CREATE TABLE IF NOT EXISTS workers (
+                health_id VARCHAR(255) PRIMARY KEY,
+                full_name VARCHAR(255) NOT NULL,
+                aadhaar VARCHAR(255) NOT NULL,
+                phone VARCHAR(255) UNIQUE NOT NULL,
+                created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+            );
+        `;
+        console.log("Table 'workers' created or already exists.");
+
     } catch (error) {
         console.error("Error creating tables:", error);
     }
@@ -29,6 +41,3 @@ async function createTables() {
 
 // Run the setup function
 createTables();
-
-// In a real app, you might also want to set up tables for patients, etc.
-// For now, we are only creating the doctors table for authentication.

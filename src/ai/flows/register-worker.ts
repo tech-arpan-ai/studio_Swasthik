@@ -11,8 +11,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { mockPatientStore, type Patient } from '@/lib/mock-patient-data';
-
+import { sql } from '@/lib/db';
 
 const RegisterWorkerInputSchema = z.object({
   fullName: z.string().describe('The full name of the worker.'),
@@ -43,27 +42,39 @@ const registerWorkerFlow = ai.defineFlow(
     // Generate a unique ID for the new worker.
     const healthId = `SWASTHIK-${input.aadhaar.slice(-4)}-${Date.now()}`;
     
-    const newWorker: Patient & { phone: string, aadhaar: string } = {
+    const newWorker = {
+      healthId,
+      fullName: input.fullName,
+      phone: input.phone,
+      aadhaar: input.aadhaar,
+    };
+
+    // Insert the new worker into the database
+    await sql`
+      INSERT INTO workers (health_id, full_name, aadhaar, phone)
+      VALUES (${newWorker.healthId}, ${newWorker.fullName}, ${newWorker.aadhaar}, ${newWorker.phone})
+    `;
+    
+    // Also add to the mockPatientStore for other features that still rely on it
+    // In a full DB migration, this would be removed.
+    const { mockPatientStore } = await import('@/lib/mock-patient-data');
+    type Patient = import('@/lib/mock-patient-data').Patient;
+
+    const newPatient: Patient & { phone: string, aadhaar: string } = {
       id: healthId,
       name: input.fullName,
       phone: input.phone,
       aadhaar: input.aadhaar,
-      age: 0, // Default age, can be updated later
+      age: 0, 
       lastVisit: new Date().toISOString(),
       location: "Unknown",
       vaccinationHistory: [],
       allergies: [],
       documentHistory: [],
     };
+    mockPatientStore.set(healthId, newPatient);
 
-    // Add the newly registered worker to our mock patient database.
-    mockPatientStore.set(healthId, newWorker);
-    
-    return {
-        healthId: newWorker.id,
-        fullName: newWorker.name,
-        aadhaar: newWorker.aadhaar,
-        phone: newWorker.phone,
-    };
+    return newWorker;
   }
 );
+

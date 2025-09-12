@@ -12,7 +12,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { type RegisterWorkerOutput } from './register-worker';
-import { mockPatientStore } from '@/lib/mock-patient-data';
+import { sql } from '@/lib/db';
 
 
 const FindWorkerByPhoneInputSchema = z.object({
@@ -45,25 +45,18 @@ const findWorkerByPhoneFlow = ai.defineFlow(
   },
   async (input) => {
     // In a real application, you would query your database here.
-    // For this demonstration, we'll search our in-memory store.
-    for (const patient of mockPatientStore.values()) {
-        // The patient object from mockPatientStore is complex. Let's create a simple object to check.
-        // Assuming a `phone` property will be added to the patient object.
-        const simplifiedPatient = {
-          healthId: patient.id,
-          fullName: patient.name,
-          phone: (patient as any).phone, // Assuming phone will be available
-          aadhaar: (patient as any).aadhaar, // Assuming aadhaar will be available
-        };
-
-        if (simplifiedPatient.phone === input.phone) {
-            return {
-                healthId: simplifiedPatient.healthId,
-                fullName: simplifiedPatient.fullName,
-                aadhaar: simplifiedPatient.aadhaar,
-                phone: simplifiedPatient.phone,
-            };
-        }
+    const workers = await sql`
+        SELECT health_id, full_name, aadhaar, phone FROM workers WHERE phone = ${input.phone}
+    `;
+    
+    if (workers.length > 0) {
+      const worker = workers[0];
+      return {
+          healthId: worker.health_id,
+          fullName: worker.full_name,
+          aadhaar: worker.aadhaar,
+          phone: worker.phone,
+      };
     }
     return null;
   }

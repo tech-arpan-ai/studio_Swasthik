@@ -6,11 +6,9 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { mockPatientStore, type Patient } from '@/lib/mock-patient-data';
 import { Users, BriefcaseMedical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-// Define the Doctor type locally as the mock file is gone
 export type Doctor = {
   id: number;
   full_name: string;
@@ -18,14 +16,23 @@ export type Doctor = {
   created_at: string;
 };
 
+// Define the Worker type based on the new database table
+export type Worker = {
+  health_id: string;
+  full_name: string;
+  aadhaar: string;
+  phone: string;
+  created_at: string;
+};
+
 
 export default function DatabaseViewerPage() {
     const [doctors, setDoctors] = useState<Doctor[]>([]);
-    const [patients, setPatients] = useState<Patient[]>([]);
+    const [workers, setWorkers] = useState<Worker[]>([]);
     const [isClient, setIsClient] = useState(false);
 
     const refreshData = async () => {
-        // Fetch doctors from the new API endpoint
+        // Fetch doctors from the API endpoint
         try {
             const res = await fetch('/api/doctors');
             if (res.ok) {
@@ -40,8 +47,20 @@ export default function DatabaseViewerPage() {
             setDoctors([]);
         }
 
-        // Load patients from mock store
-        setPatients(Array.from(mockPatientStore.values()));
+        // Fetch workers from the new API endpoint
+        try {
+            const res = await fetch('/api/workers');
+            if (res.ok) {
+                const data = await res.json();
+                setWorkers(data);
+            } else {
+                console.error("Failed to fetch workers");
+                setWorkers([]);
+            }
+        } catch (error) {
+            console.error("Error fetching workers:", error);
+            setWorkers([]);
+        }
     }
 
     useEffect(() => {
@@ -57,7 +76,7 @@ export default function DatabaseViewerPage() {
                     <div className="flex justify-between items-center mb-6">
                         <div>
                             <h1 className="text-3xl font-bold">Database Viewer</h1>
-                            <p className="text-muted-foreground">A live view of the app's databases.</p>
+                            <p className="text-muted-foreground">A live view of the app's PostgreSQL database tables.</p>
                         </div>
                         <Button onClick={refreshData}>Refresh Data</Button>
                     </div>
@@ -68,7 +87,7 @@ export default function DatabaseViewerPage() {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <BriefcaseMedical className="w-6 h-6 text-primary" />
-                                    Doctors Database (PostgreSQL)
+                                    Doctors Table
                                 </CardTitle>
                                 <CardDescription>Contains registered healthcare providers.</CardDescription>
                             </CardHeader>
@@ -104,12 +123,12 @@ export default function DatabaseViewerPage() {
                             </CardContent>
                         </Card>
 
-                        {/* Patients/Workers Table */}
+                        {/* Workers Table */}
                         <Card>
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Users className="w-6 h-6 text-primary" />
-                                    Migrant Workers (Patients) Database (In-Memory)
+                                    Workers (Patients) Table
                                 </CardTitle>
                                 <CardDescription>Contains registered migrant workers and their basic information.</CardDescription>
                             </CardHeader>
@@ -121,22 +140,24 @@ export default function DatabaseViewerPage() {
                                             <TableHead>Full Name</TableHead>
                                             <TableHead>Aadhaar (Last 4)</TableHead>
                                             <TableHead>Phone</TableHead>
+                                             <TableHead>Registered On</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {isClient && patients.length > 0 ? (
-                                            patients.map((patient) => (
-                                                <TableRow key={patient.id}>
-                                                    <TableCell className="font-mono text-xs">{patient.id}</TableCell>
-                                                    <TableCell>{patient.name}</TableCell>
-                                                    <TableCell className="font-mono text-xs">{(patient as any).aadhaar ? `****-****-${(patient as any).aadhaar.slice(-4)}` : 'N/A'}</TableCell>
-                                                    <TableCell>{(patient as any).phone || 'N/A'}</TableCell>
+                                        {isClient && workers.length > 0 ? (
+                                            workers.map((worker) => (
+                                                <TableRow key={worker.health_id}>
+                                                    <TableCell className="font-mono text-xs">{worker.health_id}</TableCell>
+                                                    <TableCell>{worker.full_name}</TableCell>
+                                                    <TableCell className="font-mono text-xs">{`****-****-${worker.aadhaar.slice(-4)}`}</TableCell>
+                                                    <TableCell>{worker.phone}</TableCell>
+                                                    <TableCell>{new Date(worker.created_at).toLocaleDateString()}</TableCell>
                                                 </TableRow>
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={4} className="text-center h-24">
-                                                    {isClient ? 'No patients found.' : 'Loading...'}
+                                                <TableCell colSpan={5} className="text-center h-24">
+                                                    {isClient ? 'No workers found.' : 'Loading...'}
                                                 </TableCell>
                                             </TableRow>
                                         )}

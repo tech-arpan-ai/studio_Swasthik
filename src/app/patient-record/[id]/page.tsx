@@ -13,7 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Loader2, FileScan, Pill, History, Plus, Trash2, Download, AlertTriangle, User, Calendar, Droplets } from 'lucide-react';
 import { generatePrescription } from '@/ai/flows/generate-prescription';
 import { type GeneratePrescriptionInput, type GeneratePrescriptionOutput, type MedicationInput } from '@/lib/schemas/prescription';
-import { mockPatientStore, updatePatientDocumentHistory, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
+import { updatePatientDocumentHistory, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Textarea } from '@/components/ui/textarea';
@@ -25,27 +25,46 @@ export default function PatientRecordPage() {
   const id = params.id as string;
   
   const [patient, setPatient] = useState<Patient | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [patientDataVersion, setPatientDataVersion] = useState(0);
-  const [isClient, setIsClient] = useState(false);
 
   // State for new prescription
   const [medications, setMedications] = useState<MedicationInput[]>([{ name: '', dosage: '', frequency: '' }]);
   const [notes, setNotes] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
   const [generatedPrescription, setGeneratedPrescription] = useState<GeneratePrescriptionOutput | null>(null);
 
   useEffect(() => {
-    setIsClient(true);
-    if (id) {
-      const foundPatient = mockPatientStore.get(id);
-      if (foundPatient) {
-        setPatient(foundPatient);
-      }
-    }
+    if (!id) return;
+    
+    const fetchPatientData = async () => {
+        setIsLoading(true);
+        setError(null);
+        try {
+            const res = await fetch(`/api/workers/${id}`);
+            if (res.ok) {
+                const data = await res.json();
+                setPatient(data);
+            } else if (res.status === 404) {
+                 setError(`The patient record with ID "${id}" could not be found.`);
+            }
+             else {
+                setError('Failed to fetch patient data.');
+            }
+        } catch (err) {
+             setError('An error occurred while fetching patient data.');
+             console.error(err);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+    
+    fetchPatientData();
   }, [id, patientDataVersion]);
+  
 
-  if (!isClient) {
+  if (isLoading) {
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
@@ -57,14 +76,14 @@ export default function PatientRecordPage() {
     );
   }
 
-  if (!patient) {
+  if (error || !patient) {
      return (
         <div className="flex flex-col min-h-screen">
             <Header />
             <main className="flex-1 flex items-center justify-center text-center">
                <div>
                   <h1 className="text-2xl font-bold">Patient Not Found</h1>
-                  <p className="text-muted-foreground">The patient record with ID "{id}" could not be found.</p>
+                  <p className="text-muted-foreground">{error || `The patient record with ID "${id}" could not be found.`}</p>
                </div>
             </main>
             <Footer />
@@ -89,7 +108,7 @@ export default function PatientRecordPage() {
 
   const handleGeneratePrescription = async () => {
     if (!patient) return;
-    setIsLoading(true);
+    setIsGenerating(true);
     setError(null);
     setGeneratedPrescription(null);
 
@@ -126,7 +145,7 @@ export default function PatientRecordPage() {
       setError("Failed to generate prescription. Please try again.");
       console.error(err);
     } finally {
-      setIsLoading(false);
+      setIsGenerating(false);
     }
   };
 
@@ -161,7 +180,7 @@ export default function PatientRecordPage() {
                         <Calendar className="w-5 h-5 text-muted-foreground" />
                         <div>
                           <p className="font-semibold">Age</p>
-                          <p className="text-sm">{patient.age}</p>
+                          <p className="text-sm">{patient.age || 'N/A'}</p>
                         </div>
                       </div>
                        <div className="flex items-center gap-3">
@@ -218,8 +237,8 @@ export default function PatientRecordPage() {
                     <Textarea id="notes" placeholder="e.g., Follow up in 2 weeks, drink plenty of water..." value={notes} onChange={e => setNotes(e.target.value)} />
                 </div>
                 
-                <Button onClick={handleGeneratePrescription} disabled={isLoading}>
-                    {isLoading ? (
+                <Button onClick={handleGeneratePrescription} disabled={isGenerating}>
+                    {isGenerating ? (
                         <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
                     ) : (
                         "Generate & Save Prescription"
