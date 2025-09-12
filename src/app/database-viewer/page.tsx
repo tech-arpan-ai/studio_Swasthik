@@ -71,7 +71,7 @@ export default function DatabaseViewerPage() {
                     <div className="flex justify-between items-center mb-6">
                         <div>
                             <h1 className="text-3xl font-bold">Database Viewer</h1>
-                            <p className="text-muted-foreground">A view of the app's mock database tables.</p>
+                            <p className="text-muted-foreground">A view of the app's database tables.</p>
                         </div>
                         <Button onClick={refreshData}>Refresh Data</Button>
                     </div>
@@ -82,9 +82,9 @@ export default function DatabaseViewerPage() {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <BriefcaseMedical className="w-6 h-6 text-primary" />
-                                    Doctors Table (Mock)
+                                    Doctors Table (Live)
                                 </CardTitle>
-                                <CardDescription>Contains registered healthcare providers.</CardDescription>
+                                <CardDescription>Contains registered healthcare providers from the live database.</CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <Table>
@@ -123,9 +123,9 @@ export default function DatabaseViewerPage() {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Users className="w-6 h-6 text-primary" />
-                                    Workers (Patients) Table (Mock)
+                                    Workers (Patients) Table (Live)
                                 </CardTitle>
-                                <CardDescription>Contains registered migrant workers and their basic information.</CardDescription>
+                                <CardDescription>Contains registered migrant workers from the live database.</CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <Table>

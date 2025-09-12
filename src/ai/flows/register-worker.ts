@@ -59,25 +59,6 @@ const registerWorkerFlow = ai.defineFlow(
       VALUES (${newWorker.healthId}, ${newWorker.fullName}, ${newWorker.aadhaar}, ${newWorker.phone}, ${defaultLanguage}, ${defaultActiveHours})
     `;
     
-    // Also add to the mockPatientStore for other features that still rely on it
-    // In a full DB migration, this would be removed.
-    const { mockPatientStore } = await import('@/lib/mock-patient-data');
-    type Patient = import('@/lib/mock-patient-data').Patient;
-
-    const newPatient: Patient & { phone: string, aadhaar: string } = {
-      id: healthId,
-      name: input.fullName,
-      phone: input.phone,
-      aadhaar: input.aadhaar,
-      age: 0, 
-      lastVisit: new Date().toISOString(),
-      location: "Unknown",
-      vaccinationHistory: [],
-      allergies: [],
-      documentHistory: [],
-    };
-    mockPatientStore.set(healthId, newPatient);
-
     return newWorker;
   }
 );

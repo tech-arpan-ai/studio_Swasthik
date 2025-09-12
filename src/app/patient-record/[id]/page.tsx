@@ -13,7 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Loader2, FileScan, Pill, History, Plus, Trash2, Download, AlertTriangle, User, Calendar, Droplets } from 'lucide-react';
 import { generatePrescription } from '@/ai/flows/generate-prescription';
 import { type GeneratePrescriptionInput, type GeneratePrescriptionOutput, type MedicationInput } from '@/lib/schemas/prescription';
-import { updatePatientDocumentHistory, mockPatientStore, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
+import { mockPatientStore, type Patient, type DocumentHistoryItem, updatePatientDocumentHistory } from '@/lib/mock-patient-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Textarea } from '@/components/ui/textarea';
@@ -42,11 +42,14 @@ export default function PatientRecordPage() {
         setIsLoading(true);
         setError(null);
         try {
-            // Using mock data directly for stability
+            // NOTE: We're using mock data for patient history, but in a real app,
+            // the primary patient data might come from a DB lookup.
             const patientData = mockPatientStore.get(id);
             if (patientData) {
                 setPatient(patientData);
             } else {
+                 // Fallback or error if not in mock store either (e.g., a newly created DB user)
+                 // In a full DB app, we'd fetch from /api/workers/[id] here.
                  setError(`The patient record with ID "${id}" could not be found.`);
             }
         } catch (err) {
