@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.heat';
@@ -32,6 +32,12 @@ const HeatmapLayer = ({ points }: { points: Clinic[] }) => {
     useEffect(() => {
         if (!map || points.length === 0) return;
 
+        // Ensure the layer is not added multiple times
+        const existingLayer = (map as any)._heatLayer;
+        if (existingLayer) {
+            map.removeLayer(existingLayer);
+        }
+
         const heatLayer = (L as any).heatLayer(
             points.map(p => [p.lat, p.lng, p.hotspotScore]), 
             { 
@@ -42,8 +48,16 @@ const HeatmapLayer = ({ points }: { points: Clinic[] }) => {
             }
         ).addTo(map);
 
+        (map as any)._heatLayer = heatLayer;
+
         return () => {
-            map.removeLayer(heatLayer);
+            if ((map as any)._heatLayer) {
+              try {
+                map.removeLayer((map as any)._heatLayer);
+              } catch(e) {
+                console.error("Could not remove heat layer", e);
+              }
+            }
         };
 
     }, [map, points]);
@@ -51,34 +65,12 @@ const HeatmapLayer = ({ points }: { points: Clinic[] }) => {
     return null;
 };
 
-function Map({ clinics }: { clinics: Clinic[] }) {
-  const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
-
-  return (
-    <MapContainer center={position} zoom={7} scrollWheelZoom={false} className="h-[500px] w-full z-0">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      
-      <HeatmapLayer points={clinics} />
-      {clinics.map(clinic => (
-          <Marker key={clinic.id} position={[clinic.lat, clinic.lng]}>
-              <Popup>
-                  <strong>{clinic.name}</strong>
-              </Popup>
-          </Marker>
-      ))}
-    </MapContainer>
-  );
-}
-
 
 export default function InteractiveMap() {
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isClient, setIsClient] = useState(false)
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true)
@@ -101,6 +93,26 @@ export default function InteractiveMap() {
     };
     fetchClinics();
   }, []);
+
+  const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
+
+  const map = useMemo(() => (
+    <MapContainer center={position} zoom={7} scrollWheelZoom={false} className="h-[500px] w-full z-0">
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        
+        <HeatmapLayer points={clinics} />
+        {clinics.map(clinic => (
+            <Marker key={clinic.id} position={[clinic.lat, clinic.lng]}>
+                <Popup>
+                    <strong>{clinic.name}</strong>
+                </Popup>
+            </Marker>
+        ))}
+    </MapContainer>
+  ), [clinics]);
   
   if (loading || !isClient) {
       return <div className="h-[500px] w-full bg-muted" />;
@@ -110,6 +122,6 @@ export default function InteractiveMap() {
       return <div className="h-[500px] w-full flex items-center justify-center bg-destructive/10 text-destructive">{error}</div>;
   }
 
-
-  return <Map clinics={clinics} />;
+  // Only render the memoized map on the client side
+  return isClient ? map : null;
 }
