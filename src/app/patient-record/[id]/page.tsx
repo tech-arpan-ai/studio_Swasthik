@@ -35,9 +35,11 @@ export default function PatientRecordPage() {
 
   useEffect(() => {
     setIsClient(true);
-    // Fetch patient from our mock store
-    const foundPatient = mockPatientStore.get(id);
-    setPatient(foundPatient);
+    if (id) {
+      // Fetch patient from our mock store
+      const foundPatient = mockPatientStore.get(id);
+      setPatient(foundPatient);
+    }
   }, [id, patientDataVersion]);
 
 
@@ -334,5 +336,6 @@ export default function PatientRecordPage() {
     </div>
   );
 }
+    
 
     
