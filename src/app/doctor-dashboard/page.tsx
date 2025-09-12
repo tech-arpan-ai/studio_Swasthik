@@ -26,13 +26,26 @@ type Patient = {
   allergies: string[];
 }
 
+type Doctor = {
+  id: number;
+  full_name: string;
+  email: string;
+}
+
 export default function DoctorDashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [allPatients, setAllPatients] = useState<Patient[]>([]);
+  const [doctor, setDoctor] = useState<Doctor | null>(null);
 
   useEffect(() => {
+    // Fetch logged-in doctor from localStorage
+    const storedDoctor = localStorage.getItem('doctor');
+    if (storedDoctor) {
+      setDoctor(JSON.parse(storedDoctor));
+    }
+
     async function fetchWorkers() {
         setIsLoading(true);
         try {
@@ -90,6 +103,11 @@ export default function DoctorDashboardPage() {
     return format(new Date(date), 'PPP');
   }
 
+  const getInitials = (name: string) => {
+    if (!name) return '';
+    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -98,11 +116,11 @@ export default function DoctorDashboardPage() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <Avatar className="h-16 w-16">
-                <AvatarImage src="https://picsum.photos/seed/doc1/100/100" />
-                <AvatarFallback>DS</AvatarFallback>
+                <AvatarImage src={`https://picsum.photos/seed/${doctor?.id || 'doc1'}/100/100`} />
+                <AvatarFallback>{getInitials(doctor?.full_name || 'Dr')}</AvatarFallback>
               </Avatar>
               <div>
-                <h1 className="text-2xl font-bold">Welcome, Dr. Sharma!</h1>
+                <h1 className="text-2xl font-bold">Welcome, {doctor?.full_name || 'Doctor'}!</h1>
                 <p className="text-muted-foreground">Doctor's Portal</p>
               </div>
             </div>
