@@ -1,43 +1,57 @@
+
+"use client";
+
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
-const features = [
-  {
-    icon: <QrCode className="w-8 h-8 text-primary" />,
-    title: 'Health ID (QR Code / Aadhaar linked)',
-    description: 'Each worker gets a unique QR code card or digital wallet pass for instant access to their health records.',
-  },
-  {
-    icon: <WifiOff className="w-8 h-8 text-red-500" />,
-    title: 'Offline & Low Bandwidth Support',
-    description: 'Works as a Progressive Web App (PWA) with local encrypted storage, and syncs when connection is available.',
-  },
-  {
-    icon: <Languages className="w-8 h-8 text-accent" />,
-    title: 'Multi-Language & Voice Support',
-    description: 'Interfaces in Hindi, Bengali, Oriya, Bhojpuri, with voice assistance to bridge literacy gaps.',
-  },
-  {
-    icon: <GitMerge className="w-8 h-8 text-blue-500" />,
-    title: 'Interoperability with ABDM',
-    description: 'FHIR compliant, seamlessly integrates with the Ayushman Bharat Digital Health Mission ecosystem.',
-  },
-  {
-    icon: <ShieldCheck className="w-8 h-8 text-purple-500" />,
-    title: 'Privacy & Security',
-    description: 'Robust role-based access control for doctors, employers, and NGOs, ensuring data privacy and security.',
-  },
+const featureIcons = [
+  <QrCode key="1" className="w-8 h-8 text-primary" />,
+  <WifiOff key="2" className="w-8 h-8 text-red-500" />,
+  <Languages key="3" className="w-8 h-8 text-accent" />,
+  <GitMerge key="4" className="w-8 h-8 text-blue-500" />,
+  <ShieldCheck key="5" className="w-8 h-8 text-purple-500" />,
 ];
 
 export function Features() {
+  const { t } = useTranslation();
+
+  const features = [
+    {
+      icon: featureIcons[0],
+      title: t('feature_1_title'),
+      description: t('feature_1_description'),
+    },
+    {
+      icon: featureIcons[1],
+      title: t('feature_2_title'),
+      description: t('feature_2_description'),
+    },
+    {
+      icon: featureIcons[2],
+      title: t('feature_3_title'),
+      description: t('feature_3_description'),
+    },
+    {
+      icon: featureIcons[3],
+      title: t('feature_4_title'),
+      description: t('feature_4_description'),
+    },
+    {
+      icon: featureIcons[4],
+      title: t('feature_5_title'),
+      description: t('feature_5_description'),
+    },
+  ];
+
   return (
     <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Key Features</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">{t('features_title')}</h2>
             <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              A comprehensive solution designed for the unique needs of migrant workers.
+              {t('features_subtitle')}
             </p>
           </div>
         </div>

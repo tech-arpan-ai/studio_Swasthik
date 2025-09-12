@@ -1,0 +1,45 @@
+
+{
+  "en": {
+    "features_title": "Key Features",
+    "features_subtitle": "A comprehensive solution designed for the unique needs of migrant workers.",
+    "feature_1_title": "Health ID (QR Code / Aadhaar linked)",
+    "feature_1_description": "Each worker gets a unique QR code card or digital wallet pass for instant access to their health records.",
+    "feature_2_title": "Offline & Low Bandwidth Support",
+    "feature_2_description": "Works as a Progressive Web App (PWA) with local encrypted storage, and syncs when connection is available.",
+    "feature_3_title": "Multi-Language & Voice Support",
+    "feature_3_description": "Interfaces in Hindi, Bengali, Oriya, Bhojpuri, with voice assistance to bridge literacy gaps.",
+    "feature_4_title": "Interoperability with ABDM",
+    "feature_4_description": "FHIR compliant, seamlessly integrates with the Ayushman Bharat Digital Health Mission ecosystem.",
+    "feature_5_title": "Privacy & Security",
+    "feature_5_description": "Robust role-based access control for doctors, employers, and NGOs, ensuring data privacy and security."
+  },
+  "hi": {
+    "features_title": "मुख्य विशेषताएँ",
+    "features_subtitle": "प्रवासी श्रमिकों की अनूठी जरूरतों के लिए डिज़ाइन किया गया एक व्यापक समाधान।",
+    "feature_1_title": "स्वास्थ्य आईडी (क्यूआर कोड / आधार से जुड़ा)",
+    "feature_1_description": "प्रत्येक कार्यकर्ता को अपने स्वास्थ्य रिकॉर्ड तक त्वरित पहुंच के लिए एक अद्वितीय क्यूआर कोड कार्ड या डिजिटल वॉलेट पास मिलता है।",
+    "feature_2_title": "ऑफलाइन और कम बैंडविड्थ समर्थन",
+    "feature_2_description": "स्थानीय एन्क्रिप्टेड स्टोरेज के साथ एक प्रोग्रेसिव वेब ऐप (PWA) के रूप में काम करता है, और कनेक्शन उपलब्ध होने पर सिंक करता है।",
+    "feature_3_title": "बहु-भाषा और आवाज समर्थन",
+    "feature_3_description": "साक्षरता की खाई को पाटने के लिए आवाज सहायता کے ساتھ ہندی، بنگالی، اڑیہ، بھوجپوری میں انٹرفیس।",
+    "feature_4_title": "एबीडीएम के साथ अंतर-संचालनीयता",
+    "feature_4_description": "FHIR کے مطابق، آیوشمان भारत ڈیجیٹل ہیلتھ مشن ایکو سسٹم کے ساتھ بغیر کسی رکاوٹ کے ضم ہوتا ہے۔",
+    "feature_5_title": "गोपनीयता और सुरक्षा",
+    "feature_5_description": " डॉक्टरों, नियोक्ताओं और गैर सरकारी संगठनों के लिए मजबूत भूमिका-आधारित पहुंच नियंत्रण, डेटा गोपनीयता और सुरक्षा सुनिश्चित करना।"
+  },
+  "bn": {
+    "features_title": "মূল বৈশিষ্ট্য",
+    "features_subtitle": "অভিবাসী শ্রমিকদের অনন্য প্রয়োজনের জন্য ডিজাইন করা একটি ব্যাপক সমাধান।",
+    "feature_1_title": "স্বাস্থ্য আইডি (কিউআর কোড / आधार লিঙ্কযুক্ত)",
+    "feature_1_description": "প্রতিটি কর্মী তাদের স্বাস্থ্য রেকর্ডে তাত্ক্ষণিক অ্যাক্সেসের জন্য একটি অনন্য কিউআর কোড কার্ড বা ডিজিটাল ওয়ালেট পাস পায়।",
+    "feature_2_title": "অফলাইন এবং কম ব্যান্ডউইথ সমর্থন",
+    "feature_2_description": "স্থানীয় এনক্রিপ্ট করা স্টোরেজ সহ একটি প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) হিসাবে কাজ করে এবং সংযোগ উপলব্ধ হলে সিঙ্ক করে।",
+    "feature_3_title": "बहु-भाषा এবং ভয়েס সমর্থন",
+    "feature_3_description": "साक्षरता अंतर দূর করতে ভয়েস সহায়তার সাথে হিন্দি, বাংলা, ওড়িয়া, ভোজপুরিতে ইন্টারফেস।",
+    "feature_4_title": "ABDM এর সাথে इंटरऑपरेबिलिटी",
+    "feature_4_description": "FHIR অনুবর্তী, आयुष्मान भारत ডিজিটাল স্বাস্থ্য মিশন ইকোসিস্টেমের সাথে নির্বিgh্নে সংহত করে।",
+    "feature_5_title": "গোপনীয়তা এবং सुरक्षा",
+    "feature_5_description": "ডাক্তار, নিয়োগকর্তা এবং এনজিওর জন্য শক্তিশালী ভূমিকা-ভিত্তিক অ্যাক্সেস کنترل, ডেটা গোপনীয়তা এবং সুরক্ষা নিশ্চিত করে।"
+  }
+}
