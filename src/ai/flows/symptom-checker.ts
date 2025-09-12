@@ -31,7 +31,7 @@ export async function symptomChecker(
 
 const symptomCheckerPrompt = ai.definePrompt({
   name: 'symptomCheckerPrompt',
-  input: { schema: SymptemCheckerInputSchema },
+  input: { schema: SymptomCheckerInputSchema },
   output: { schema: SymptomCheckerOutputSchema },
   prompt: `You are a helpful AI medical assistant. A user is providing their symptoms. 
   Your task is to provide a preliminary analysis. **You must not provide a diagnosis.**
