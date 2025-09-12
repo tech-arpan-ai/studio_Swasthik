@@ -1,15 +1,24 @@
 
 "use client";
 
-import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { MapPin, Search } from "lucide-react";
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { MapPin, Search, Loader2 } from "lucide-react";
 import { useTranslation } from '@/hooks/use-translation.tsx';
 
+// Dynamically import the map component to avoid SSR issues with Leaflet
+const InteractiveMap = dynamic(() => import('@/components/landing/interactive-map'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[500px] w-full flex items-center justify-center bg-muted">
+      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+    </div>
+  ),
+});
+
+
 export function FindCare() {
-  const mapImage = PlaceHolderImages.find(img => img.id === 'map-image');
   const { t } = useTranslation();
 
   return (
@@ -27,20 +36,10 @@ export function FindCare() {
           </div>
         </div>
         <div className="mx-auto max-w-4xl py-12">
-           <div className="relative rounded-xl overflow-hidden shadow-2xl">
-              {mapImage && (
-                <Image
-                  src={mapImage.imageUrl}
-                  alt={mapImage.description}
-                  data-ai-hint={mapImage.imageHint}
-                  width={1000}
-                  height={500}
-                  className="w-full object-cover h-[500px]"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                  <div className="bg-background/90 backdrop-blur-sm rounded-lg p-6 flex w-full items-center space-x-4">
+           <div className="relative rounded-xl overflow-hidden shadow-2xl border">
+              <InteractiveMap />
+              <div className="absolute bottom-0 left-0 right-0 p-8 z-10 pointer-events-none">
+                  <div className="bg-background/90 backdrop-blur-sm rounded-lg p-6 flex w-full items-center space-x-4 pointer-events-auto">
                       <div className="relative flex-1">
                           <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                           <Input
