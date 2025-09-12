@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
@@ -19,9 +19,8 @@ import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
-export default function PatientRecordPage() {
-  const params = useParams();
-  const id = params.id as string;
+export default function PatientRecordPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [currentResult, setCurrentResult] = useState<DocumentAnalyzerOutput | null>(null);
@@ -31,16 +30,18 @@ export default function PatientRecordPage() {
   
   // We use a state to force re-render when the mock data is updated.
   const [patientDataVersion, setPatientDataVersion] = useState(0);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     // Fetch patient from our mock store
     const foundPatient = mockPatientStore.get(id);
     setPatient(foundPatient);
   }, [id, patientDataVersion]);
 
 
-  if (patient === undefined) {
-    // Still loading
+  if (!isClient) {
+    // Still loading on the server, or initial client render
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
@@ -126,6 +127,10 @@ export default function PatientRecordPage() {
       default:
         return <StickyNote className="h-4 w-4" />;
     }
+  }
+  
+  const formatHistoryDate = (date: Date | string) => {
+    return format(new Date(date), 'PPP p');
   }
 
   const renderAnalysisResult = (result: DocumentAnalyzerOutput | null) => {
@@ -302,7 +307,7 @@ export default function PatientRecordPage() {
                                     <AccordionTrigger>
                                         <div className="flex justify-between w-full pr-4">
                                             <span className="font-semibold">{historyItem.fileName}</span>
-                                            <span className="text-sm text-muted-foreground">{format(new Date(historyItem.analyzedAt), 'PPP p')}</span>
+                                            <span className="text-sm text-muted-foreground">{formatHistoryDate(historyItem.analyzedAt)}</span>
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className="p-4 bg-muted/50 rounded-md">
@@ -324,5 +329,3 @@ export default function PatientRecordPage() {
     </div>
   );
 }
-
-    
