@@ -26,7 +26,7 @@ export function Hero() {
       >
         <CarouselContent>
           {heroImages.map((image) => (
-            <CarouselItem key={image.id}>
+            <CarouselItem key={image.id} className="relative">
               <Image
                 src={image.imageUrl}
                 alt={image.description}
