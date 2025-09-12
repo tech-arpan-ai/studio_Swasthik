@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { Loader2, Stethoscope, AlertTriangle, Activity, Brain, UserMd } from 'lucide-react';
+import { Loader2, Stethoscope, AlertTriangle, Activity, Brain } from 'lucide-react';
 import { symptomChecker, type SymptomCheckerOutput } from '@/ai/flows/symptom-checker';
 
 export default function SymptomCheckerPage() {
@@ -143,7 +143,7 @@ export default function SymptomCheckerPage() {
 
                    <Card>
                     <CardHeader>
-                        <CardTitle className="text-lg flex items-center gap-2"><UserMd className="w-5 h-5 text-primary" /> Suggested Specialist</CardTitle>
+                        <CardTitle className="text-lg flex items-center gap-2"><Stethoscope className="w-5 h-5 text-primary" /> Suggested Specialist</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="font-semibold text-lg">{result.suggestedSpecialist}</p>
