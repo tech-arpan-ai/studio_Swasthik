@@ -3,7 +3,7 @@
 
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useTranslation } from '@/hooks/use-translation.tsx';
 
 const featureIcons = [
   <QrCode key="1" className="w-8 h-8 text-primary" />,

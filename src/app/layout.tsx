@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
-import { TranslationProvider } from '@/hooks/use-translation';
+import { TranslationProvider } from '@/hooks/use-translation.tsx';
 
 export const metadata: Metadata = {
   title: 'Swasthya Setu',
