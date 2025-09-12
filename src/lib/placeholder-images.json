@@ -33,7 +33,7 @@
     {
       "id": "dashboard-3",
       "description": "A preview of the doctor dashboard showing analytics.",
-      "imageUrl": "https://picsum.photos/seed/dash3/1200/700",
+      "imageUrl": "https://images.unsplash.com/photo-1654526645468-9ae1cde48fe2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaWdyYW50JTIwd29ya2VyJTIwa2VyZWxhfGVufDB8fHx8MTc1NzY2MDIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dashboard analytics"
     }
   ]
