@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
-import { TranslationProvider } from '@/hooks/use-translation.tsx';
+import { TranslationProvider } from '@/hooks/use-translation';
 
 export const metadata: Metadata = {
   title: 'Swasthik',
@@ -32,8 +32,8 @@ export default function RootLayout({
         >
           <TranslationProvider>
             {children}
+            <Toaster />
           </TranslationProvider>
-          <Toaster />
         </ThemeProvider>
       </body>
     </html>

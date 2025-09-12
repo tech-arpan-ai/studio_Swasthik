@@ -20,7 +20,7 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>('en');
 
   const t = (key: TranslationKey): string => {
-    return translations[language][key] || translations.en[key];
+    return translations[language]?.[key] || translations.en[key];
   };
 
   return (

@@ -9,13 +9,13 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Menu, Globe, Mic, Sun, Moon, BellRing, Stethoscope } from 'lucide-react';
 import { Logo } from '@/components/logo';
-import { useTranslation } from '@/hooks/use-translation.tsx';
+import { useTranslation } from '@/hooks/use-translation';
 
 const navLinks = [
-  { href: '/#find-care', label: 'Find Care' },
-  { href: '/doctor-dashboard', label: 'Doctor Portal' },
-  { href: '/#health-schemes', label: 'Schemes' },
-  { href: '/#integration', label: 'Integration' },
+  { href: '/#find-care', labelKey: 'find_care_section_title' },
+  { href: '/doctor-dashboard', labelKey: 'doctor_login_button' },
+  { href: '/#health-schemes', labelKey: 'health_schemes_title' },
+  { href: '/#integration', labelKey: 'integration_title' },
   { href: '/abdm-compliance-checker', label: 'ABDM Tool' },
   { href: '/smart-reminders', label: 'Smart Reminders' },
   { href: '/symptom-checker', label: 'Symptom Checker' },
@@ -24,7 +24,7 @@ const navLinks = [
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { setTheme } = useTheme();
-  const { setLanguage } = useTranslation();
+  const { setLanguage, t } = useTranslation();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-accent/95 backdrop-blur supports-[backdrop-filter]:bg-accent/60">
@@ -41,7 +41,7 @@ export function Header() {
                 href={link.href}
                 className="relative text-accent-foreground/80 transition-colors hover:text-accent-foreground after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-in-out hover:after:origin-bottom-left hover:after:scale-x-100"
               >
-                {link.label}
+                {link.label || t(link.labelKey as any)}
               </Link>
             ))}
           </nav>
@@ -69,7 +69,7 @@ export function Header() {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-foreground"
                   >
-                    {link.label}
+                    {link.label || t(link.labelKey as any)}
                   </Link>
                 ))}
                  <Link
