@@ -11,6 +11,12 @@
       "description": "A doctor consulting with a patient in a rural Indian setting.",
       "imageUrl": "https://images.unsplash.com/photo-1741183397334-08c68c6e8584?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNHx8QWRkJTIwZmVuYWxlJTIwd29ya2VyJTIwa2VyZWxhfGVufDB8fHx8MTc1NzUxNDkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "doctor patient India"
+    },
+     {
+      "id": "map-image",
+      "description": "An illustrative map of a city in India for finding healthcare.",
+      "imageUrl": "https://images.unsplash.com/photo-1594132822362-e67b486259fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxJbmRpYSUyMGNpdHklMjBtYXB8ZW58MHx8fHwxNzU3NTk4MDIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "India city map"
     }
   ]
 }

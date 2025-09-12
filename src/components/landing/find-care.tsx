@@ -1,8 +1,13 @@
+import Image from 'next/image';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MapPin, Search } from "lucide-react";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
 
 export function FindCare() {
+  const mapImage = PlaceHolderImages.find(img => img.id === 'map-image');
+
   return (
     <section id="find-care" className="w-full py-12 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
@@ -17,23 +22,35 @@ export function FindCare() {
             </p>
           </div>
         </div>
-        <div className="mx-auto max-w-2xl py-12">
-           <div className="flex w-full items-center space-x-2">
-                <div className="relative flex-1">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input
-                        placeholder="Enter your location (e.g., city, PIN code)"
-                        className="pl-10 h-12 text-lg"
-                    />
-                </div>
-                <Button type="submit" size="lg">
-                    <Search className="mr-2" />
-                    Search
-                </Button>
-            </div>
-             <p className="text-center text-sm text-muted-foreground mt-4">
-                e.g., Mumbai, or 400001
-             </p>
+        <div className="mx-auto max-w-4xl py-12">
+           <div className="relative rounded-xl overflow-hidden shadow-2xl">
+              {mapImage && (
+                <Image
+                  src={mapImage.imageUrl}
+                  alt={mapImage.description}
+                  data-ai-hint={mapImage.imageHint}
+                  width={1000}
+                  height={500}
+                  className="w-full object-cover h-[500px]"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <div className="bg-background/90 backdrop-blur-sm rounded-lg p-6 flex w-full items-center space-x-4">
+                      <div className="relative flex-1">
+                          <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                          <Input
+                              placeholder="Enter your location (e.g., city, PIN code)"
+                              className="pl-10 h-12 text-lg bg-transparent"
+                          />
+                      </div>
+                      <Button type="submit" size="lg" className="h-12">
+                          <Search className="mr-2" />
+                          Search
+                      </Button>
+                  </div>
+              </div>
+           </div>
         </div>
       </div>
     </section>
