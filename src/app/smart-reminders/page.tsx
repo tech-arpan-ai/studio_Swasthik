@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils';
 export default function SmartRemindersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
   const [reminderType, setReminderType] = useState<'vaccination' | 'follow-up' | ''>('');
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
   const [selectedTime, setSelectedTime] = useState<string>("09:00");
   const [result, setResult] = useState<SmartReminderOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -32,6 +32,9 @@ export default function SmartRemindersPage() {
   const { toast } = useToast();
 
   useEffect(() => {
+    // Set the initial date only on the client to avoid hydration mismatch
+    setSelectedDate(new Date());
+
     async function fetchWorkers() {
       try {
         const res = await fetch('/api/workers');
