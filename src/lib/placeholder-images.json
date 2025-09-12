@@ -3,25 +3,25 @@
     {
       "id": "hero-image-1",
       "description": "A migrant worker in Kerala, India.",
-      "imageUrl": "https://images.unsplash.com/photo-1641471351005-c72d1a24ce9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b3JrZXIlMjBwaWN0dXJlJTIwaW5kaWF8ZW58MHx8fHwxNzU3NTE5MzAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1597038585476-447630bca3bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3JrZXIlMjBpbmRpYXxlbnwwfHx8fDE3NTc2NjA1NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "worker india"
     },
      {
       "id": "hero-image-2",
       "description": "A group of construction workers at a site in India.",
-      "imageUrl": "https://images.unsplash.com/photo-1593106578502-284872c7225f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaWdyYW50JTIwd29ya2VyJTIwaW5kaWF8ZW58MHx8fHwxNzU3NjY0NDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1552879890-3a06dd3a06c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb25zdHJ1Y3Rpb24lMjB3b3JrZXJzfGVufDB8fHx8MTc1NzY2MDU0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "construction workers"
     },
     {
       "id": "hero-image-3",
       "description": "A female worker in a rural Indian setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1620994689895-f1a561c2435b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjB3b21hbiUyMHdvcmtlcnxlbnwwfHx8fDE3NTc2NjQ0NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1594489915256-bc10b4c73283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmZW1hbGUlMjB3b3JrZXJ8ZW58MHx8fHwxNzU3NjYwNTQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "female worker"
     },
     {
       "id": "hero-image-4",
       "description": "A worker at a factory in an Indian city.",
-      "imageUrl": "https://images.unsplash.com/photo-1505703909774-51781b745494?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbmRpYW4lMjBmYWN0b3J5JTIwd29ya2VyfGVufDB8fHx8fDE3NTc2NjQ0Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1565954786194-d22abeaac3ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYWN0b3J5JTIwd29ya2VyfGVufDB8fHx8MTc1NzY2MDU0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "factory worker"
     },
     {
