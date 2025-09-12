@@ -67,7 +67,7 @@ const chatFlow = ai.defineFlow(
 
     const toolCalls = llmResponse.toolCalls;
 
-    if (toolCalls.length > 0) {
+    if (toolCalls && toolCalls.length > 0) {
        const imageGenCall = toolCalls.find(call => call.tool === 'generateImage');
        if (imageGenCall) {
             const toolResponse = await imageGenCall.run();
