@@ -40,7 +40,9 @@ async function createTables() {
         await sql`
             ALTER TABLE workers
             ADD COLUMN IF NOT EXISTS language VARCHAR(50),
-            ADD COLUMN IF NOT EXISTS typical_active_hours VARCHAR(255);
+            ADD COLUMN IF NOT EXISTS typical_active_hours VARCHAR(255),
+            ADD COLUMN IF NOT EXISTS age INTEGER,
+            ADD COLUMN IF NOT EXISTS allergies TEXT;
         `;
         
         // Create a table to store scheduled reminders

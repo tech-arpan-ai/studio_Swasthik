@@ -17,6 +17,8 @@ const RegisterWorkerInputSchema = z.object({
   fullName: z.string().describe('The full name of the worker.'),
   aadhaar: z.string().describe('The Aadhaar number of the worker.'),
   phone: z.string().describe('The phone number of the worker.'),
+  age: z.number().describe('The age of the worker.'),
+  allergies: z.string().describe('Any allergies the worker has, as a comma-separated string.'),
 });
 export type RegisterWorkerInput = z.infer<typeof RegisterWorkerInputSchema>;
 
@@ -25,6 +27,8 @@ const RegisterWorkerOutputSchema = z.object({
   fullName: z.string(),
   aadhaar: z.string(),
   phone: z.string(),
+  age: z.number(),
+  allergies: z.string(),
 });
 export type RegisterWorkerOutput = z.infer<typeof RegisterWorkerOutputSchema>;
 
@@ -42,7 +46,7 @@ const registerWorkerFlow = ai.defineFlow(
 
     // First, check if a worker with this phone number already exists.
     const existingWorkers = await sql`
-        SELECT health_id, full_name, aadhaar, phone FROM workers WHERE phone = ${input.phone}
+        SELECT health_id, full_name, aadhaar, phone, age, allergies FROM workers WHERE phone = ${input.phone}
     `;
 
     // If a worker exists, return their data instead of creating a new one.
@@ -53,6 +57,8 @@ const registerWorkerFlow = ai.defineFlow(
             fullName: existingWorker.full_name,
             aadhaar: existingWorker.aadhaar,
             phone: existingWorker.phone,
+            age: existingWorker.age,
+            allergies: existingWorker.allergies,
         };
     }
 
@@ -69,12 +75,14 @@ const registerWorkerFlow = ai.defineFlow(
       fullName: input.fullName,
       phone: input.phone,
       aadhaar: input.aadhaar,
+      age: input.age,
+      allergies: input.allergies,
     };
 
     // Insert the new worker into the database
     await sql`
-      INSERT INTO workers (health_id, full_name, aadhaar, phone, language, typical_active_hours)
-      VALUES (${newWorker.healthId}, ${newWorker.fullName}, ${newWorker.aadhaar}, ${newWorker.phone}, ${defaultLanguage}, ${defaultActiveHours})
+      INSERT INTO workers (health_id, full_name, aadhaar, phone, language, typical_active_hours, age, allergies)
+      VALUES (${newWorker.healthId}, ${newWorker.fullName}, ${newWorker.aadhaar}, ${newWorker.phone}, ${defaultLanguage}, ${defaultActiveHours}, ${newWorker.age}, ${newWorker.allergies})
     `;
     
     return newWorker;

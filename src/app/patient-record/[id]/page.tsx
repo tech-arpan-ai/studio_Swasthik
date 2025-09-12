@@ -32,7 +32,7 @@ export type DocumentHistoryItem = {
 export type Patient = {
   id: string;
   name: string;
-  age: number;
+  age: number | null;
   lastVisit: Date | string;
   allergies: string[];
   documentHistory?: DocumentHistoryItem[];
@@ -123,7 +123,7 @@ export default function PatientRecordPage() {
   };
 
   const handleGeneratePrescription = async () => {
-    if (!patient) return;
+    if (!patient || patient.age === null) return;
     setIsGenerating(true);
     setError(null);
     setGeneratedPrescription(null);
@@ -390,7 +390,7 @@ export default function PatientRecordPage() {
         </div>
       </main>
       <Footer />
-       <style jsx global>{`
+       <style jsx global>{\`
           @media print {
             body {
               background-color: #fff;
@@ -418,7 +418,7 @@ export default function PatientRecordPage() {
               display: none;
             }
           }
-      `}</style>
+      \`}</style>
     </div>
   );
 }

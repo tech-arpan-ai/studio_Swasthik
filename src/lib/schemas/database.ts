@@ -16,4 +16,6 @@ export type Worker = {
   language: string | null;
   typical_active_hours: string | null;
   created_at: string;
+  age: number | null;
+  allergies: string | null;
 };

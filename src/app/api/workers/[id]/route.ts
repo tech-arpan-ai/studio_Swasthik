@@ -9,7 +9,7 @@ export async function GET(
   const id = params.id;
   try {
     const workers = await sql`
-        SELECT health_id, full_name, aadhaar, phone, language, typical_active_hours, created_at FROM workers WHERE health_id = ${id}
+        SELECT health_id, full_name, aadhaar, phone, language, typical_active_hours, created_at, age, allergies FROM workers WHERE health_id = ${id}
     `;
 
     if (workers.length === 0) {
@@ -21,11 +21,9 @@ export async function GET(
     const patientData = {
         id: worker.health_id,
         name: worker.full_name,
-        // These fields are not in the DB, so we provide defaults.
-        // In a real app, you'd expand the DB schema.
-        age: 30, 
-        lastVisit: new Date().toISOString(),
-        allergies: [],
+        age: worker.age, 
+        lastVisit: worker.created_at, // Use created_at as last visit for now
+        allergies: worker.allergies ? worker.allergies.split(',').map((s: string) => s.trim()) : [],
         documentHistory: [],
     };
 

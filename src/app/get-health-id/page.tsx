@@ -12,12 +12,15 @@ import { Footer } from '@/components/layout/footer';
 import { Logo } from '@/components/logo';
 import { registerWorker, type RegisterWorkerOutput } from '@/ai/flows/register-worker';
 import { Loader2 } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
 
 
 type FormData = {
   fullName: string;
   aadhaar: string;
   phone: string;
+  age: string; // Use string for form input
+  allergies: string;
 };
 
 
@@ -26,6 +29,8 @@ export default function GetHealthIdPage() {
     fullName: '',
     aadhaar: '',
     phone: '',
+    age: '',
+    allergies: '',
   });
   const [healthIdData, setHealthIdData] = useState<RegisterWorkerOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -36,7 +41,7 @@ export default function GetHealthIdPage() {
     setIsClient(true);
   }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
     setFormData(prev => ({ ...prev, [id]: value }));
   };
@@ -47,7 +52,10 @@ export default function GetHealthIdPage() {
     setError(null);
     
     try {
-      const result = await registerWorker(formData);
+      const result = await registerWorker({
+          ...formData,
+          age: parseInt(formData.age, 10), // Convert age to number
+      });
       setHealthIdData(result);
     } catch (err) {
       console.error("Registration failed:", err);
@@ -78,6 +86,10 @@ export default function GetHealthIdPage() {
                     <Label htmlFor="fullName">Full Name</Label>
                     <Input id="fullName" placeholder="Enter your full name" value={formData.fullName} onChange={handleInputChange} required />
                   </div>
+                   <div className="grid gap-2">
+                    <Label htmlFor="age">Age</Label>
+                    <Input id="age" type="number" placeholder="Enter your age" value={formData.age} onChange={handleInputChange} required />
+                  </div>
                   <div className="grid gap-2">
                     <Label htmlFor="aadhaar">Aadhaar Number</Label>
                     <Input id="aadhaar" placeholder="Enter your 12-digit Aadhaar number" value={formData.aadhaar} onChange={handleInputChange} required />
@@ -85,6 +97,11 @@ export default function GetHealthIdPage() {
                   <div className="grid gap-2">
                     <Label htmlFor="phone">Phone Number</Label>
                     <Input id="phone" type="tel" placeholder="Enter your mobile number" value={formData.phone} onChange={handleInputChange} required />
+                  </div>
+                   <div className="grid gap-2">
+                    <Label htmlFor="allergies">Allergies</Label>
+                    <Textarea id="allergies" placeholder="e.g., Peanuts, Dust, Pollen (comma-separated)" value={formData.allergies} onChange={handleInputChange} />
+                    <p className="text-xs text-muted-foreground">Separate multiple allergies with a comma. Leave blank if none.</p>
                   </div>
                    {error && <p className="text-sm text-destructive">{error}</p>}
                   <Button type="submit" className="w-full" disabled={isLoading}>
@@ -139,7 +156,7 @@ export default function GetHealthIdPage() {
         </div>
       </main>
       <Footer />
-       <style jsx global>{`
+       <style jsx global>{\`
           @media print {
             body {
               background-color: #fff;
@@ -159,7 +176,7 @@ export default function GetHealthIdPage() {
               padding: 0;
             }
           }
-      `}</style>
+      \`}</style>
     </div>
   );
 }
