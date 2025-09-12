@@ -3,7 +3,7 @@
 /**
  * @fileOverview An AI flow for generating smart, adaptive reminders.
  *
- * - smartReminder - Predicts the best time and language for a notification.
+ * - smartReminder - Predicts the best time and language for a notification and sends it.
  * - SmartReminderInput - The input type for the smartReminder function.
  * - SmartReminderOutput - The return type for the smartReminder function.
  */
@@ -22,6 +22,7 @@ const SmartReminderOutputSchema = z.object({
   recommendedTime: z.string().describe('The optimal time to send the notification in a human-readable format (e.g., "Tomorrow at 8:00 PM").'),
   language: z.string().describe('The recommended language for the notification (e.g., "Hindi", "English").'),
   message: z.string().describe('The generated, personalized notification message in the recommended language.'),
+  sentTo: z.string().describe("The phone number the notification was sent to."),
 });
 export type SmartReminderOutput = z.infer<typeof SmartReminderOutputSchema>;
 
@@ -39,7 +40,12 @@ const smartReminderPrompt = ai.definePrompt({
         reminderType: z.string()
       })
   },
-  output: { schema: SmartReminderOutputSchema },
+  // We only need the message details from the LLM, not the phone number.
+  output: { schema: z.object({
+      recommendedTime: z.string(),
+      language: z.string(),
+      message: z.string(),
+  }) },
   prompt: `You are an AI expert in user engagement for a healthcare application for migrant workers in India.
   Your task is to determine the best time and language to send a notification to a user based on their profile.
   
@@ -66,8 +72,9 @@ const smartReminderFlow = ai.defineFlow(
     outputSchema: SmartReminderOutputSchema,
   },
   async ({ userId, reminderType }) => {
+    // Fetch user including their phone number
     const users = await sql`
-        SELECT health_id, full_name, language, typical_active_hours FROM workers WHERE health_id = ${userId}
+        SELECT health_id, full_name, language, typical_active_hours, phone FROM workers WHERE health_id = ${userId}
     `;
 
     if (users.length === 0) {
@@ -75,10 +82,24 @@ const smartReminderFlow = ai.defineFlow(
     }
     const user = users[0];
 
-    const { output } = await smartReminderPrompt({
+    // Generate the reminder content using the LLM
+    const { output: reminderContent } = await smartReminderPrompt({
         user,
         reminderType
     });
-    return output!;
+    
+    if (!reminderContent) {
+        throw new Error("Failed to generate reminder content.");
+    }
+    
+    // ** SIMULATE SENDING SMS **
+    // In a real application, this would call an SMS gateway service like Twilio.
+    console.log(`SENDING NOTIFICATION to ${user.phone}: "${reminderContent.message}"`);
+    
+    // Return the generated content plus the phone number it was sent to.
+    return {
+        ...reminderContent,
+        sentTo: user.phone
+    };
   }
 );

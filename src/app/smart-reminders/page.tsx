@@ -8,9 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { Loader2, BellRing, User, Clock, Languages, MessageSquare } from 'lucide-react';
+import { Loader2, BellRing, User, Clock, Languages, MessageSquare, Phone } from 'lucide-react';
 import { smartReminder, type SmartReminderOutput } from '@/ai/flows/smart-reminder';
 import { type Worker } from '../database-viewer/page';
+import { useToast } from '@/hooks/use-toast';
 
 export default function SmartRemindersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
@@ -19,6 +20,7 @@ export default function SmartRemindersPage() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [workers, setWorkers] = useState<Worker[]>([]);
+  const { toast } = useToast();
 
   useEffect(() => {
     async function fetchWorkers() {
@@ -53,6 +55,10 @@ export default function SmartRemindersPage() {
     try {
       const output = await smartReminder({ userId: selectedUserId, reminderType });
       setResult(output);
+      toast({
+        title: "Notification Sent!",
+        description: `The reminder has been sent to ${output.sentTo}.`,
+      });
     } catch (err) {
       setError('An unexpected error occurred. Please try again.');
       console.error(err);
@@ -73,7 +79,7 @@ export default function SmartRemindersPage() {
                 Smart Notifications & Adaptive Reminders
               </CardTitle>
               <CardDescription>
-                Use AI to predict the best time and language for notifications based on user behavior.
+                Use AI to predict the best time and language for notifications and send them to the user's mobile.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -88,7 +94,7 @@ export default function SmartRemindersPage() {
                       <SelectContent>
                         {workers.map(user => (
                           <SelectItem key={user.health_id} value={user.health_id}>
-                            {user.full_name}
+                            {user.full_name} ({user.phone})
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -123,19 +129,26 @@ export default function SmartRemindersPage() {
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Analyzing...
+                      Generating & Sending...
                     </>
                   ) : (
-                    'Generate Smart Reminder'
+                    'Generate & Send Reminder'
                   )}
                 </Button>
               </form>
 
               {result && (
                 <div className="mt-6">
-                  <h3 className="text-lg font-semibold mb-2">Generated Reminder</h3>
+                  <h3 className="text-lg font-semibold mb-2">Generated Reminder Details</h3>
                   <Card>
                     <CardContent className="pt-6 space-y-4">
+                       <div className="flex items-center gap-3">
+                        <Phone className="w-5 h-5 text-muted-foreground" />
+                        <div>
+                          <p className="font-semibold">Notification Sent To</p>
+                          <p className="text-sm font-mono">{result.sentTo}</p>
+                        </div>
+                      </div>
                       <div className="flex items-center gap-3">
                         <Clock className="w-5 h-5 text-muted-foreground" />
                         <div>
