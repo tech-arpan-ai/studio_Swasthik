@@ -2,23 +2,42 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cn } from '@/lib/utils';
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+
 
 export function Hero() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-image');
+  const heroImages = PlaceHolderImages.filter(img => img.id.startsWith('hero-image'));
 
   return (
     <section className="relative w-full pt-20 md:pt-32 lg:pt-40 flex items-center justify-center text-center text-white">
-      {heroImage && (
-         <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            data-ai-hint={heroImage.imageHint}
-            fill
-            className="object-cover object-center -z-10"
-            priority
-         />
-      )}
+       <Carousel
+        opts={{
+          loop: true,
+        }}
+        plugins={[
+            Autoplay({
+                delay: 5000,
+            }),
+        ]}
+        className="absolute inset-0 -z-10"
+      >
+        <CarouselContent>
+          {heroImages.map((image) => (
+            <CarouselItem key={image.id}>
+              <Image
+                src={image.imageUrl}
+                alt={image.description}
+                data-ai-hint={image.imageHint}
+                fill
+                className="object-cover object-center"
+                priority={image.id === 'hero-image-1'}
+              />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
+
        <div className="absolute inset-0 bg-black/50 -z-10" />
       <div className="container px-4 md:px-6 z-10">
         <div className="flex flex-col justify-center items-center space-y-6">
