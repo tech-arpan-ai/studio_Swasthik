@@ -12,49 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BookUser, Calendar, FilePlus, Filter, Hospital, MapPin, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { format, subDays } from 'date-fns';
-import type { DocumentAnalyzerOutput } from '@/ai/flows/document-analyzer';
-
-type DocumentHistoryItem = DocumentAnalyzerOutput & {
-  analyzedAt: Date;
-  fileName: string;
-};
-
-// Mock Patient Data
-export const mockPatients: Array<{
-  id: string;
-  name: string;
-  age: number;
-  lastVisit: Date;
-  location: string;
-  vaccinationHistory: { name: string; date: string }[];
-  allergies: string[];
-  documentHistory?: DocumentHistoryItem[];
-}> = Array.from({ length: 28 }, (_, i) => ({
-  id: `HID-2024-10${i < 9 ? '0' : ''}${i + 1}`,
-  name: `Ramesh Kumar ${i + 1}`,
-  age: 25 + (i % 15),
-  lastVisit: subDays(new Date(), i * 5 + 2),
-  location: "Kochi, Kerala",
-  vaccinationHistory: [
-    { name: "COVID-19 Dose 1", date: "2023-01-15" },
-    { name: "COVID-19 Dose 2", date: "2023-03-20" },
-    { name: "Tetanus", date: "2022-08-10" },
-  ],
-  allergies: i % 4 === 0 ? ["Peanuts"] : (i % 4 === 1 ? ["Dust", "Pollen"] : []),
-  documentHistory: [],
-}));
-
-// Helper function to update mock data (simulating a database write)
-export function updatePatientDocumentHistory(patientId: string, historyItem: DocumentHistoryItem) {
-    const patientIndex = mockPatients.findIndex(p => p.id === patientId);
-    if (patientIndex > -1) {
-        if (!mockPatients[patientIndex].documentHistory) {
-            mockPatients[patientIndex].documentHistory = [];
-        }
-        // Add to the beginning of the array to show the most recent first
-        mockPatients[patientIndex].documentHistory!.unshift(historyItem);
-    }
-}
+import { mockPatientStore } from '@/lib/mock-patient-data';
 
 
 const ITEMS_PER_PAGE = 5;
@@ -62,13 +20,15 @@ const ITEMS_PER_PAGE = 5;
 export default function DoctorDashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  
+  const allPatients = useMemo(() => Array.from(mockPatientStore.values()), []);
 
   const filteredPatients = useMemo(() => {
-    return mockPatients.filter(patient =>
+    return allPatients.filter(patient =>
       patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       patient.id.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm]);
+  }, [searchTerm, allPatients]);
 
   const totalPages = Math.ceil(filteredPatients.length / ITEMS_PER_PAGE);
 
@@ -117,7 +77,7 @@ export default function DoctorDashboardPage() {
                 <BookUser className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{mockPatients.length}</div>
+                <div className="text-2xl font-bold">{allPatients.length}</div>
                 <p className="text-xs text-muted-foreground">+32 from last month</p>
               </CardContent>
             </Card>
@@ -249,3 +209,5 @@ export default function DoctorDashboardPage() {
     </div>
   )
 }
+
+    

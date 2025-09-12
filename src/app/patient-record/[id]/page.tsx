@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/header';
@@ -14,14 +14,10 @@ import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Loader2, Upload, FileScan, Pill, TestTube, StickyNote, AlertTriangle, User, Calendar, Droplets, History } from 'lucide-react';
 import { documentAnalyzer, type DocumentAnalyzerOutput } from '@/ai/flows/document-analyzer';
-import { mockPatients, updatePatientDocumentHistory } from '@/app/doctor-dashboard/page';
+import { mockPatientStore, updatePatientDocumentHistory, type Patient, type DocumentHistoryItem } from '@/lib/mock-patient-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
-type DocumentHistoryItem = DocumentAnalyzerOutput & {
-  analyzedAt: Date;
-  fileName: string;
-};
 
 export default function PatientRecordPage({ params }: { params: { id: string } }) {
   const [file, setFile] = useState<File | null>(null);
@@ -29,13 +25,30 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
   const [currentResult, setCurrentResult] = useState<DocumentAnalyzerOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [patient, setPatient] = useState<Patient | undefined>(undefined);
   
   // We use a state to force re-render when the mock data is updated.
   const [patientDataVersion, setPatientDataVersion] = useState(0);
 
-  const patient = useMemo(() => {
-    return mockPatients.find(p => p.id === params.id);
+  useEffect(() => {
+    // Fetch patient from our mock store
+    const foundPatient = mockPatientStore.get(params.id);
+    setPatient(foundPatient);
   }, [params.id, patientDataVersion]);
+
+
+  if (patient === undefined) {
+    // Still loading
+    return (
+        <div className="flex flex-col min-h-screen">
+            <Header />
+            <main className="flex-1 flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </main>
+            <Footer />
+        </div>
+    );
+  }
 
   if (!patient) {
     notFound();
@@ -255,7 +268,7 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
 
                 {previewUrl && (
                   <div className="relative aspect-video w-full max-w-md mx-auto rounded-md overflow-hidden border">
-                    <Image src={previewUrl} alt="Document preview" layout="fill" objectFit="contain" />
+                    <Image src={previewUrl} alt="Document preview" fill objectFit="contain" />
                   </div>
                 )}
 
@@ -309,3 +322,5 @@ export default function PatientRecordPage({ params }: { params: { id: string } }
     </div>
   );
 }
+
+    

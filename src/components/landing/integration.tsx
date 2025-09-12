@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import QRCode from "react-qr-code";
+import Link from 'next/link';
 import { ArrowRight, UserPlus, QrCode, Stethoscope, FileText, Loader2, RefreshCw, Search } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTranslation } from '@/hooks/use-translation.tsx';
@@ -165,22 +166,31 @@ export function Integration() {
                <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
             </div>
 
+          {/* Step 3: Scan at Clinic */}
+          <div className="relative flex flex-col items-center">
+            <Card className="w-full text-center">
+              <CardContent className="flex flex-col items-center justify-center p-6 gap-4">
+                {workflowSteps[2].icon}
+                <h3 className="text-lg font-bold">{workflowSteps[2].title}</h3>
+                <p className="text-sm text-muted-foreground">{workflowSteps[2].description}</p>
+                 <Button asChild variant="outline">
+                    <Link href="/scan">Scan Patient ID</Link>
+                  </Button>
+              </CardContent>
+            </Card>
+            <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
+          </div>
 
-          {/* Steps 3, 4 */}
-          {workflowSteps.slice(2).map((step, index) => (
-            <div key={index + 2} className="relative flex flex-col items-center">
+          {/* Step 4: View Records */}
+           <div className="relative flex flex-col items-center">
               <Card className="w-full text-center">
                 <CardContent className="flex flex-col items-center justify-center p-6 gap-4">
-                  {step.icon}
-                  <h3 className="text-lg font-bold">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground">{step.description}</p>
+                  {workflowSteps[3].icon}
+                  <h3 className="text-lg font-bold">{workflowSteps[3].title}</h3>
+                  <p className="text-sm text-muted-foreground">{workflowSteps[3].description}</p>
                 </CardContent>
               </Card>
-              {index < workflowSteps.length - 3 && (
-                <ArrowRight className="absolute top-1/2 -right-6 hidden lg:block h-12 w-12 -translate-y-1/2 text-muted-foreground/50" />
-              )}
             </div>
-          ))}
         </div>
         
         {/* Dynamic Form & Card Area */}
