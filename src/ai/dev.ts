@@ -5,3 +5,4 @@ import '@/ai/flows/abdm-compliance-checker.ts';
 import '@/ai/flows/chat.ts';
 import '@/ai/flows/smart-reminder.ts';
 import '@/ai/flows/fraud-detector.ts';
+import '@/ai/flows/document-analyzer.ts';

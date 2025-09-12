@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,7 +13,7 @@ import { BookUser, Calendar, FilePlus, Filter, Hospital, MapPin, Search, Chevron
 import { format, subDays } from 'date-fns';
 
 // Mock Patient Data
-const mockPatients = Array.from({ length: 28 }, (_, i) => ({
+export const mockPatients = Array.from({ length: 28 }, (_, i) => ({
   id: `HID-2024-10${i < 9 ? '0' : ''}${i + 1}`,
   name: `Ramesh Kumar ${i + 1}`,
   age: 25 + (i % 15),
@@ -166,7 +167,9 @@ export default function DoctorDashboardPage() {
                         <TableCell>{format(patient.lastVisit, 'PPP')}</TableCell>
                         <TableCell>{patient.allergies.length > 0 ? patient.allergies.join(', ') : 'None'}</TableCell>
                         <TableCell className="text-right">
-                          <Button variant="outline" size="sm">View Records</Button>
+                           <Button asChild variant="outline" size="sm">
+                              <Link href={`/patient-record/${patient.id}`}>View Records</Link>
+                           </Button>
                         </TableCell>
                       </TableRow>
                     ))
