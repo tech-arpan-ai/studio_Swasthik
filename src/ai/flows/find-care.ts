@@ -101,13 +101,13 @@ const findCareFlow = ai.defineFlow(
     const { lat, lng } = geocodedCenter;
 
     // 2. Find nearby clinics from the database/mock data.
-    // Here we'll filter clinics within a ~100km radius and sort them.
+    // Here we'll filter clinics within a ~20km radius and sort them.
     const nearbyClinics = clinics
       .map(clinic => ({
         ...clinic,
         distance: haversineDistance(lat, lng, clinic.lat, clinic.lng),
       }))
-      .filter(clinic => clinic.distance < 100) // 100km radius
+      .filter(clinic => clinic.distance < 20) // 20km radius for a more local search
       .sort((a, b) => {
         // Sort primarily by hotspot score (desc), and secondarily by distance (asc)
         if (b.hotspotScore !== a.hotspotScore) {
