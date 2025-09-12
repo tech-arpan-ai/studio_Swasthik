@@ -19,7 +19,8 @@ import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
-export default function PatientRecordPage({ params: { id } }: { params: { id: string } }) {
+export default function PatientRecordPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [currentResult, setCurrentResult] = useState<DocumentAnalyzerOutput | null>(null);
