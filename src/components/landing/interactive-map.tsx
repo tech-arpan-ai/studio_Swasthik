@@ -2,9 +2,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import 'leaflet/dist/leaflet.css';
-import 'leaflet.heat';
 import L from 'leaflet';
+import 'leaflet.heat';
+import 'leaflet/dist/leaflet.css';
 import type { Map, LatLngExpression } from 'leaflet';
 
 // Fix for default icon issue with Webpack
@@ -72,6 +72,14 @@ export default function InteractiveMap() {
 
       mapRef.current = map;
     }
+
+    // Cleanup on unmount
+    return () => {
+        if (mapRef.current) {
+            mapRef.current.remove();
+            mapRef.current = null;
+        }
+    }
   }, []); // Empty dependency array ensures this runs only once on mount
 
 
@@ -79,12 +87,6 @@ export default function InteractiveMap() {
   useEffect(() => {
     const map = mapRef.current;
     if (map && clinics.length > 0) {
-      // Clear existing layers before adding new ones
-      map.eachLayer((layer) => {
-        if (layer instanceof L.Marker || (layer as any)._heat) {
-           map.removeLayer(layer);
-        }
-      });
       
       // Add Heatmap
       const heatLayer = (L as any).heatLayer(
@@ -103,6 +105,19 @@ export default function InteractiveMap() {
           .addTo(map)
           .bindPopup(`<strong>${clinic.name}</strong>`);
       });
+
+      // Cleanup function to remove layers
+      return () => {
+        if (map) {
+             map.eachLayer((layer) => {
+                // Do not remove the tile layer
+                if (!!layer.getTileUrl) {
+                    return;
+                }
+                map.removeLayer(layer);
+            });
+        }
+      }
     }
   }, [clinics]); // Re-run when clinics data changes
 
