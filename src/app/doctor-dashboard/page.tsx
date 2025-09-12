@@ -1,7 +1,6 @@
-
 "use client"
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -10,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BookUser, Calendar, FilePlus, Filter, Hospital, MapPin, Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { BookUser, Calendar, FilePlus, Filter, Hospital, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { format, subDays } from 'date-fns';
 import { mockPatientStore } from '@/lib/mock-patient-data';
 
@@ -20,22 +19,29 @@ const ITEMS_PER_PAGE = 5;
 export default function DoctorDashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
   
   const allPatients = useMemo(() => Array.from(mockPatientStore.values()), []);
 
   const filteredPatients = useMemo(() => {
+    if (!isClient) return [];
     return allPatients.filter(patient =>
       patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       patient.id.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm, allPatients]);
+  }, [searchTerm, allPatients, isClient]);
 
   const totalPages = Math.ceil(filteredPatients.length / ITEMS_PER_PAGE);
 
   const paginatedPatients = useMemo(() => {
+    if (!isClient) return [];
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredPatients.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  }, [filteredPatients, currentPage]);
+  }, [filteredPatients, currentPage, isClient]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
@@ -47,6 +53,11 @@ export default function DoctorDashboardPage() {
       setCurrentPage(newPage);
     }
   };
+
+  const formatLastVisit = (date: Date) => {
+    if (!isClient) return '';
+    return format(date, 'PPP');
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -145,7 +156,7 @@ export default function DoctorDashboardPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {paginatedPatients.length > 0 ? (
+                  {isClient && paginatedPatients.length > 0 ? (
                     paginatedPatients.map((patient) => (
                       <TableRow key={patient.id}>
                         <TableCell>
@@ -153,7 +164,7 @@ export default function DoctorDashboardPage() {
                           <div className="text-sm text-muted-foreground">{patient.id}</div>
                         </TableCell>
                         <TableCell>{patient.age}</TableCell>
-                        <TableCell>{format(patient.lastVisit, 'PPP')}</TableCell>
+                        <TableCell>{formatLastVisit(patient.lastVisit)}</TableCell>
                         <TableCell>{patient.allergies.length > 0 ? patient.allergies.join(', ') : 'None'}</TableCell>
                         <TableCell className="text-right">
                            <Button asChild variant="outline" size="sm">
@@ -165,13 +176,13 @@ export default function DoctorDashboardPage() {
                   ) : (
                     <TableRow>
                       <TableCell colSpan={5} className="text-center h-24">
-                        No patients found.
+                        {isClient ? 'No patients found.' : 'Loading...'}
                       </TableCell>
                     </TableRow>
                   )}
                 </TableBody>
               </Table>
-              {totalPages > 1 && (
+              {isClient && totalPages > 1 && (
                  <div className="flex items-center justify-between pt-4">
                     <div className="text-sm text-muted-foreground">
                         Showing {paginatedPatients.length} of {filteredPatients.length} records.
@@ -209,5 +220,3 @@ export default function DoctorDashboardPage() {
     </div>
   )
 }
-
-    
