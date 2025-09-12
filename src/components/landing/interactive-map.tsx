@@ -1,12 +1,11 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { useState, useEffect, useRef } from 'react';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.heat';
-import type { LatLngExpression } from 'leaflet';
 import L from 'leaflet';
+import type { Map, LatLngExpression } from 'leaflet';
 
 // Fix for default icon issue with Webpack
 if (typeof window !== 'undefined') {
@@ -26,65 +25,18 @@ type Clinic = {
     hotspotScore: number;
 }
 
-const HeatmapLayer = ({ points }: { points: Clinic[] }) => {
-    const map = useMap();
-  
-    useEffect(() => {
-        if (!map || points.length === 0) return;
-
-        const heatLayer = (L as any).heatLayer(
-            points.map(p => [p.lat, p.lng, p.hotspotScore]), 
-            { 
-                radius: 25,
-                blur: 15,
-                maxZoom: 18,
-                gradient: { 0.4: 'blue', 0.65: 'lime', 1: 'red' }
-            }
-        ).addTo(map);
-
-        return () => {
-          if (map.hasLayer(heatLayer)) {
-            map.removeLayer(heatLayer);
-          }
-        };
-
-    }, [map, points]);
-
-    return null;
-};
-
-
-const MapContent = ({ clinics }: { clinics: Clinic[] }) => (
-  <>
-    <TileLayer
-      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-    />
-    <HeatmapLayer points={clinics} />
-    {clinics.map(clinic => (
-      <Marker key={clinic.id} position={[clinic.lat, clinic.lng]}>
-        <Popup>
-          <strong>{clinic.name}</strong>
-        </Popup>
-      </Marker>
-    ))}
-  </>
-);
-
-
 export default function InteractiveMap() {
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<Map | null>(null);
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isClient, setIsClient] = useState(false);
 
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
-
+  // Fetch clinic data
   useEffect(() => {
     const fetchClinics = async () => {
       try {
+        setLoading(true);
         const res = await fetch('/api/clinics');
         if (!res.ok) {
           throw new Error('Failed to fetch clinic data');
@@ -100,23 +52,69 @@ export default function InteractiveMap() {
     fetchClinics();
   }, []);
 
-  const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
-  
-  if (loading) {
-      return <div className="h-[500px] w-full bg-muted" />;
-  }
+  // Initialize map
+  useEffect(() => {
+    if (mapContainerRef.current && !mapRef.current) { // Ensure map is initialized only once
+      const position: LatLngExpression = [10.8505, 76.2711]; // Centered on Kerala
+      
+      const map = L.map(mapContainerRef.current, {
+        center: position,
+        zoom: 7,
+        scrollWheelZoom: false,
+      });
+
+      L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }
+      ).addTo(map);
+
+      mapRef.current = map;
+    }
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+
+  // Add markers and heatmap when clinics data is available
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map && clinics.length > 0) {
+      // Clear existing layers before adding new ones
+      map.eachLayer((layer) => {
+        if (layer instanceof L.Marker || (layer as any)._heat) {
+           map.removeLayer(layer);
+        }
+      });
+      
+      // Add Heatmap
+      const heatLayer = (L as any).heatLayer(
+        clinics.map(p => [p.lat, p.lng, p.hotspotScore]),
+        {
+          radius: 25,
+          blur: 15,
+          maxZoom: 18,
+          gradient: { 0.4: 'blue', 0.65: 'lime', 1: 'red' }
+        }
+      ).addTo(map);
+
+      // Add Markers
+      clinics.forEach(clinic => {
+        L.marker([clinic.lat, clinic.lng])
+          .addTo(map)
+          .bindPopup(`<strong>${clinic.name}</strong>`);
+      });
+    }
+  }, [clinics]); // Re-run when clinics data changes
+
 
   if (error) {
       return <div className="h-[500px] w-full flex items-center justify-center bg-destructive/10 text-destructive">{error}</div>;
   }
-
-  if (!isClient) {
-    return <div className="h-[500px] w-full bg-muted" />;
-  }
-
+  
   return (
-      <MapContainer center={position} zoom={7} scrollWheelZoom={false} className="h-[500px] w-full z-0">
-          <MapContent clinics={clinics} />
-      </MapContainer>
+    <div 
+      ref={mapContainerRef} 
+      className="h-[500px] w-full z-0 bg-muted"
+    />
   );
 }
