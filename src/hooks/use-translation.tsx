@@ -4,7 +4,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import translations from '@/lib/translations.json';
 
-type Language = 'en' | 'hi' | 'bn';
+type Language = 'en' | 'hi' | 'bn' | 'ta' | 'te' | 'mr' | 'gu';
 
 type TranslationKey = keyof typeof translations.en;
 
