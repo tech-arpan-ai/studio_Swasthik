@@ -46,7 +46,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'team-006',
     name: 'Srijita Paul',
-    role: 'Mobile & PWA Engineer',
+    role: 'Frontend Developer',
     bio: 'Sameer specializes in creating our offline-first Progressive Web App, ensuring reliability in low-connectivity areas.',
     imageId: 'team-member-6'
   }
