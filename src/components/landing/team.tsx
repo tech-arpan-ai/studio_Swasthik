@@ -1,6 +1,7 @@
+
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { teamMembers } from '@/lib/team-data';
 import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
@@ -50,9 +51,6 @@ export function Team() {
                 <CardTitle>{member.name}</CardTitle>
                 <CardDescription className="text-primary">{member.role}</CardDescription>
               </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">{member.bio}</p>
-              </CardContent>
             </Card>
           ))}
         </div>
