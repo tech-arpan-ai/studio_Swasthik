@@ -17,8 +17,8 @@ const RegisterWorkerInputSchema = z.object({
   fullName: z.string().describe('The full name of the worker.'),
   aadhaar: z.string().describe('The Aadhaar number of the worker.'),
   phone: z.string().describe('The phone number of the worker.'),
-  age: z.number().describe('The age of the worker.'),
-  allergies: z.string().describe('Any allergies the worker has, as a comma-separated string.'),
+  age: z.number().optional().describe('The age of the worker.'),
+  allergies: z.string().optional().describe('Any allergies the worker has, as a comma-separated string.'),
 });
 export type RegisterWorkerInput = z.infer<typeof RegisterWorkerInputSchema>;
 
@@ -27,8 +27,8 @@ const RegisterWorkerOutputSchema = z.object({
   fullName: z.string(),
   aadhaar: z.string(),
   phone: z.string(),
-  age: z.number(),
-  allergies: z.string(),
+  age: z.number().optional(),
+  allergies: z.string().optional(),
 });
 export type RegisterWorkerOutput = z.infer<typeof RegisterWorkerOutputSchema>;
 
@@ -57,8 +57,8 @@ const registerWorkerFlow = ai.defineFlow(
             fullName: existingWorker.full_name,
             aadhaar: existingWorker.aadhaar,
             phone: existingWorker.phone,
-            age: existingWorker.age,
-            allergies: existingWorker.allergies,
+            age: existingWorker.age ?? undefined,
+            allergies: existingWorker.allergies ?? undefined,
         };
     }
 

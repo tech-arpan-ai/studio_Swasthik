@@ -17,9 +17,9 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: 'team-002',
-    name: 'Raj Patel',
+    name: 'Bitan Chakraborty',
     role: 'Public Health Specialist',
-    bio: 'With a deep understanding of community health, Raj ensures our solutions meet the real-world needs of migrant workers.',
+    bio: 'With a deep understanding of community health, Bitan ensures our solutions meet the real-world needs of migrant workers.',
     imageId: 'team-member-1'
   },
   {
