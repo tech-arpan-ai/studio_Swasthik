@@ -68,7 +68,7 @@ export default function GetHealthIdPage() {
   
   const handlePrint = () => {
     window.print();
-  }
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
