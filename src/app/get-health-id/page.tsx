@@ -55,6 +55,7 @@ export default function GetHealthIdPage() {
       const result = await registerWorker({
           ...formData,
           age: parseInt(formData.age, 10), // Convert age to number
+          allergies: formData.allergies,
       });
       setHealthIdData(result);
     } catch (err) {
