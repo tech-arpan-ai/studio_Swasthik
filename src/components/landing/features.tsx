@@ -12,14 +12,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const featureIcons = [
-  <QrCode key="1" className="w-8 h-8 text-primary" />,
-  <WifiOff key="2" className="w-8 h-8 text-red-500" />,
-  <Languages key="3" className="w-8 h-8 text-accent" />,
-  <GitMerge key="4" className="w-8 h-8 text-blue-500" />,
-  <ShieldCheck key="5" className="w-8 h-8 text-purple-500" />,
-  <Stethoscope key="6" className="w-8 h-8 text-green-500" />,
-];
+const featureIcons = {
+  healthId: <QrCode key="1" className="w-8 h-8 text-primary" />,
+  offline: <WifiOff key="2" className="w-8 h-8 text-red-500" />,
+  language: <Languages key="3" className="w-8 h-8 text-accent" />,
+  interoperability: <GitMerge key="4" className="w-8 h-8 text-blue-500" />,
+  privacy: <ShieldCheck key="5" className="w-8 h-8 text-purple-500" />,
+  symptomChecker: <Stethoscope key="6" className="w-8 h-8 text-green-500" />,
+};
 
 export function Features() {
   const { t } = useTranslation();
@@ -45,29 +45,35 @@ export function Features() {
 
   const features = [
     {
-      icon: featureIcons[0],
+      icon: featureIcons.healthId,
       title: t('feature_1_title'),
       description: t('feature_1_description'),
     },
     {
-      icon: featureIcons[1],
+      icon: featureIcons.offline,
       title: t('feature_2_title'),
       description: t('feature_2_description'),
     },
     {
-      icon: featureIcons[2],
+      icon: featureIcons.language,
       title: t('feature_3_title'),
       description: t('feature_3_description'),
     },
     {
-      icon: featureIcons[3],
+      icon: featureIcons.interoperability,
       title: t('feature_4_title'),
       description: t('feature_4_description'),
     },
     {
-      icon: featureIcons[4],
+      icon: featureIcons.privacy,
       title: t('feature_5_title'),
       description: t('feature_5_description'),
+    },
+    {
+      icon: featureIcons.symptomChecker,
+      title: 'AI Symptom Checker',
+      description: 'Get a preliminary analysis of your symptoms. Not a substitute for medical advice.',
+      href: '/symptom-checker',
     },
   ];
 
@@ -85,28 +91,29 @@ export function Features() {
           </div>
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-12">
-          {features.map((feature, index) => (
-            <Card key={index} className="feature-card transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30">
-              <CardHeader className="gap-4">
+          {features.map((feature, index) => {
+            const cardContent = (
+              <CardHeader className="gap-4 h-full">
                 {feature.icon}
                 <div className="space-y-1">
                   <CardTitle>{feature.title}</CardTitle>
                   <CardDescription>{feature.description}</CardDescription>
                 </div>
               </CardHeader>
-            </Card>
-          ))}
-          <Card className="feature-card transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30 h-full">
-            <Link href="/symptom-checker" className="w-full h-full">
-              <CardHeader className="gap-4">
-                {featureIcons[5]}
-                <div className="space-y-1">
-                  <CardTitle>AI Symptom Checker</CardTitle>
-                  <CardDescription>Get a preliminary analysis of your symptoms. Not a substitute for medical advice.</CardDescription>
-                </div>
-              </CardHeader>
-            </Link>
-          </Card>
+            );
+
+            return (
+              <Card key={index} className="feature-card transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30 h-full">
+                {feature.href ? (
+                  <Link href={feature.href} className="w-full h-full block">
+                    {cardContent}
+                  </Link>
+                ) : (
+                  cardContent
+                )}
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>
