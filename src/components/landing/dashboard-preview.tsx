@@ -8,8 +8,8 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { BarChart } from "lucide-react";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useTranslation } from '@/hooks/use-translation.tsx';
-import ScrollFloat from '../ui/scroll-float';
-import '../ui/scroll-float.css';
+import ScrollFloat from '@/components/ui/scroll-float';
+import '@/components/ui/scroll-float.css';
 
 export function DashboardPreview() {
     const dashboardImages = PlaceHolderImages.filter(img => img.id.startsWith('dashboard-'));

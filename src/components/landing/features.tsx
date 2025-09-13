@@ -4,8 +4,8 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 import { QrCode, WifiOff, Languages, GitMerge, ShieldCheck, Stethoscope } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation.tsx';
 import Link from 'next/link';
-import ScrollFloat from '../ui/scroll-float';
-import '../ui/scroll-float.css';
+import ScrollFloat from '@/components/ui/scroll-float';
+import '@/components/ui/scroll-float.css';
 import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -96,17 +96,17 @@ export function Features() {
               </CardHeader>
             </Card>
           ))}
-           <Link href="/symptom-checker" className="w-full h-full">
-            <Card className="feature-card transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30 h-full">
-                <CardHeader className="gap-4">
-                  {featureIcons[5]}
-                  <div className="space-y-1">
-                    <CardTitle>AI Symptom Checker</CardTitle>
-                    <CardDescription>Get a preliminary analysis of your symptoms. Not a substitute for medical advice.</CardDescription>
-                  </div>
-                </CardHeader>
-              </Card>
-           </Link>
+          <Card className="feature-card transition-all duration-300 hover:shadow-lg hover:-translate-y-2 hover:shadow-primary/30 h-full">
+            <Link href="/symptom-checker" className="w-full h-full">
+              <CardHeader className="gap-4">
+                {featureIcons[5]}
+                <div className="space-y-1">
+                  <CardTitle>AI Symptom Checker</CardTitle>
+                  <CardDescription>Get a preliminary analysis of your symptoms. Not a substitute for medical advice.</CardDescription>
+                </div>
+              </CardHeader>
+            </Link>
+          </Card>
         </div>
       </div>
     </section>

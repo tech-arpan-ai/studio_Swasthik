@@ -8,7 +8,7 @@ import { MapPin, Search, Loader2, XCircle } from "lucide-react";
 import { useTranslation } from '@/hooks/use-translation.tsx';
 import type { Map } from 'leaflet';
 import { findCare, type FindCareOutput, type Clinic } from '@/ai/flows/find-care';
-import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 // Dynamically import the map component to avoid SSR issues with Leaflet
 const InteractiveMap = dynamic(() => import('@/components/landing/interactive-map'), {
