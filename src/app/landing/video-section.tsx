@@ -19,7 +19,7 @@ export function VideoSection() {
         <div className="mx-auto max-w-4xl py-12">
           <div className="aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-2xl border">
             <iframe
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              src="https://www.youtube.com/embed/4IPebAA-ric"
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
