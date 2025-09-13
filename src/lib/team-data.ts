@@ -18,7 +18,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'team-002',
     name: 'Bitan Chakraborty',
-    role: 'Public Health Specialist',
+    role: 'UI/UX Designer',
     bio: 'With a deep understanding of community health, Bitan ensures our solutions meet the real-world needs of migrant workers.',
     imageId: 'team-member-1'
   },
