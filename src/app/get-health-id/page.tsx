@@ -62,10 +62,6 @@ export default function GetHealthIdPage() {
       setIsLoading(false);
     }
   };
-  
-  const handlePrint = () => {
-    window.print();
-  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -147,34 +143,12 @@ export default function GetHealthIdPage() {
                 </CardContent>
               </Card>
               <div className="mt-6 flex justify-center gap-4">
-                <Button onClick={handlePrint}>Print / Save as PDF</Button>
                 <Button variant="outline" onClick={() => setHealthIdData(null)}>Create New ID</Button>              </div>
             </div>
           )}
         </div>
       </main>
       <Footer />
-       <style jsx global>{\`
-          @media print {
-            body {
-              background-color: #fff;
-            }
-            #health-id-card {
-              box-shadow: none;
-              border: 1px solid #ccc;
-              margin: 0;
-              width: 100%;
-              height: 100%;
-            }
-            .flex.flex-col.min-h-screen > *:not(main),
-            .mt-6.flex.justify-center.gap-4 {
-              display: none;
-            }
-            main {
-              padding: 0;
-            }
-          }
-      \`}</style>
     </div>
   );
 }
