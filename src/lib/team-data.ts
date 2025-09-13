@@ -31,7 +31,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: 'team-004',
-    name: 'Vikram Reddy',
+    name: 'Susmit Goswami',
     role: 'AI & Data Scientist',
     bio: 'Vikram leads our AI initiatives, developing intelligent features like the symptom checker and smart reminders.',
     imageId: 'team-member-4'
