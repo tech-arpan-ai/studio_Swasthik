@@ -13,7 +13,6 @@ import { registerWorker, type RegisterWorkerOutput } from '@/ai/flows/register-w
 import { Loader2 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 
-
 type FormData = {
   fullName: string;
   aadhaar: string;
@@ -21,7 +20,6 @@ type FormData = {
   age: string; // Use string for form input
   allergies: string;
 };
-
 
 export default function GetHealthIdPage() {
   const [formData, setFormData] = useState<FormData>({
