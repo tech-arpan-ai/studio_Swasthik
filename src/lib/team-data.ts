@@ -39,7 +39,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'team-005',
     name: 'Melisa Banu',
-    role: 'Community Outreach Coordinator',
+    role: 'Frontend Developer',
     bio: 'Fatima works directly with NGOs and community leaders to ensure our platform reaches those who need it most.',
     imageId: 'team-member-5'
   },
