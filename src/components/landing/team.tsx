@@ -1,9 +1,7 @@
 "use client";
 
-import Image from 'next/image';
-import { Card, CardContent } from "@/components/ui/card";
-import { teamMembers, TeamMember } from '@/lib/team-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { teamMembers } from '@/lib/team-data';
 import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -31,11 +29,6 @@ export function Team() {
     }
   }, []);
 
-  const getImageForMember = (member: TeamMember) => {
-    const image = PlaceHolderImages.find(img => img.id === member.imageId);
-    return image || { imageUrl: `https://picsum.photos/seed/${member.id}/400/400`, description: 'Team member portrait', imageHint: 'person portrait' };
-  };
-
   return (
     <section ref={sectionRef} id="team" className="w-full py-12 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
@@ -51,28 +44,17 @@ export function Team() {
           </div>
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-8 py-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-12">
-          {teamMembers.map((member) => {
-            const memberImage = getImageForMember(member);
-            return (
-              <div key={member.id} className="team-member text-center group">
-                <Card className="overflow-hidden rounded-full w-48 h-48 mx-auto border-4 border-primary/20 shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/30">
-                    <Image
-                      src={memberImage.imageUrl}
-                      alt={memberImage.description}
-                      data-ai-hint={memberImage.imageHint}
-                      width={192}
-                      height={192}
-                      className="w-full h-full object-cover"
-                    />
-                </Card>
-                <div className="mt-4">
-                  <h3 className="text-xl font-bold">{member.name}</h3>
-                  <p className="text-sm text-primary">{member.role}</p>
-                  <p className="text-sm text-muted-foreground mt-2">{member.bio}</p>
-                </div>
-              </div>
-            );
-          })}
+          {teamMembers.map((member) => (
+            <Card key={member.id} className="team-member text-center">
+              <CardHeader>
+                <CardTitle>{member.name}</CardTitle>
+                <CardDescription className="text-primary">{member.role}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">{member.bio}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
