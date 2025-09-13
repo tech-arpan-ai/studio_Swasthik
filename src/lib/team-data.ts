@@ -24,7 +24,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: 'team-003',
-    name: 'Arpan de',
+    name: 'Arpan De',
     role: 'UX/UI Designer',
     bio: 'Priya crafts the user experience, focusing on creating an accessible and intuitive interface for all users, regardless of literacy.',
     imageId: 'team-member-3'
