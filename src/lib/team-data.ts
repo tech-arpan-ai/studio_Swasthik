@@ -10,7 +10,7 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [
   {
     id: 'team-001',
-    name: 'Anika Sharma',
+    name: 'Siddhartha Dutta',
     role: 'Lead Developer & Architect',
     bio: 'Anika is the visionary behind Swasthik, driving the technical strategy and ensuring the platform is robust and secure.',
     imageId: 'team-member-2'
